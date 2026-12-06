@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Year 11 Chemistry Revision Hub</title>
+<meta name="description" content="Year 11 Chemistry revision sites for St Peter’s Diploma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --goldtext:#9A6B00; --red:#E5383B; --blue:#2F6FED; --green:#169C5B; --gold:#F2B705; --purple:#7B3FE4; --rust:#C4622D; --teal:#0E8C8C; --pink:#D6336C; --olive:#5E8C1F;
+  --hex:rgba(23,35,59,.06);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF; --rust:#F0915C; --teal:#3FC9C9; --pink:#F06595; --olive:#9CCB5A;
+    --hex:rgba(232,238,248,.05); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --goldtext:#FFD34D; --red:#FF6B6E; --blue:#6E9BFF; --green:#3FD08A; --gold:#FFD34D; --purple:#B48CFF; --rust:#F0915C; --teal:#3FC9C9; --pink:#F06595; --olive:#9CCB5A;
+  --hex:rgba(232,238,248,.05); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{background:var(--paper);border-bottom:2px solid var(--ink)}
+.top{display:flex;align-items:center;gap:12px;min-height:62px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.themebtn{margin-left:auto;border:2px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+main{padding:48px 0 56px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6vw,4.2rem);line-height:1;margin:0 0 .3em;letter-spacing:-.01em}
+.lede{font-size:1.15rem;color:var(--muted);max-width:36em;margin:0 0 8px}
+.joke{display:inline-block;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:14px 0 30px;font-size:.98rem}
+h2{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--ink);border-radius:22px;padding:22px 22px 20px;text-decoration:none;color:var(--ink);box-shadow:5px 5px 0 var(--ink);border-top:10px solid var(--c);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--paper2);border:1.5px solid var(--line);margin-bottom:10px}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.55rem;margin:0 0 2px;line-height:1.1}
+.sub{font-weight:700;color:var(--ct,var(--c));margin:0 0 10px}
+.card p{margin:0 0 14px;color:var(--muted)}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.feat li{font-size:.82rem;background:var(--paper2);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.go{margin-top:auto;font-weight:700;color:var(--ct,var(--c))}
+footer{color:var(--muted);font-size:.88rem;padding:0 0 40px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.card{box-shadow:4px 4px 0 var(--ink)}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20,3 L35,11.5 V28.5 L20,37 L5,28.5 V11.5 Z" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="20" cy="20" r="6" fill="#169C5B"/></svg>Year 11 Chemistry</div>
+  <button class="themebtn" id="theme" type="button">Theme</button>
+</div></header>
+<main class="wrap">
+  <h1>Kia ora, chemists.</h1>
+  <p class="lede">Revision sites for St Peter’s Diploma Year 11 Chemistry. Pick a unit, read the notes, download the Cornell notes, then test yourself until it sticks.</p>
+  <p class="joke" id="joke">Why are chemists great at solving problems? They have all the <b>solutions</b>.</p>
+  <h2>Choose your unit</h2>
+  <div class="grid">
+    <a class="card" href="acids-bases/" style="--c:var(--green)">
+      <span class="tag">Year 11 · Unit 1</span>
+      <h3>Acid Test</h3>
+      <p class="sub">Acids and Bases</p>
+      <p>Elements, atoms and ions, ionic formulae, bonding and Lewis diagrams, acids, bases and indicators, balancing equations, and BASH₂O, CASH₂OCO₂ and MASHy.</p>
+      <ul class="feat"><li>Notes</li><li>Cornell notes (Word)</li><li>Reaction lab</li><li>Flashcards</li><li>Games</li><li>Quiz</li><li>Test practice</li></ul>
+      <span class="go">Open Acid Test →</span>
+    </a>
+  </div>
+</main>
+<footer class="wrap">Revision resources for St Peter’s Diploma Year 11 Chemistry. Always follow your teacher’s safety instructions in the lab.</footer>
+<script>
+(function () {
+  const root = document.documentElement, btn = document.getElementById('theme');
+  let saved = null; try { saved = localStorage.getItem('stp_theme'); } catch (e) {}
+  if (saved) root.setAttribute('data-theme', saved);
+  btn.addEventListener('click', () => {
+    const dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const next = dark ? 'light' : 'dark'; root.setAttribute('data-theme', next);
+    try { localStorage.setItem('stp_theme', next); } catch (e) {}
+  });
+  const jokes = ['Why are chemists great at solving problems? They have all the <b>solutions</b>.', 'I’d tell you a chemistry joke, but all the good ones <b>argon</b>.', 'Never trust an atom. They make up everything.', 'Why did the acid go to the gym? To become a <b>buffer</b> solution.', 'What did the carbonate say to the acid? “You really know how to make me <b>fizz</b>.”'];
+  document.getElementById('joke').innerHTML = jokes[Math.floor(Math.random() * jokes.length)];
+})();
+</script>
+</body>
+</html>
