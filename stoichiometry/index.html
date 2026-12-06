@@ -1,0 +1,1535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mole Mission · Y11 Stoichiometric Relationships Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(circle at 1px 1px, rgba(136,160,192,.28) 1.2px, transparent 0);background-size:26px 26px;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub,sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto;overflow:visible}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 14s linear infinite;transform-origin:75px 75px}
+  .benzo .ring.r2{animation-duration:19s;animation-direction:reverse}
+  .benzo .ring.r3{animation-duration:23s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.notes-layout>*,.mapwrap>*,.fc-wrap>*{min-width:0}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:20px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol .lab{font-size:13px;fill:var(--ink);font-weight:700}
+.mol .note{font-size:14px;fill:var(--ink)}
+.mol line,.mol path.b{stroke:var(--ink);stroke-width:2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .purple{fill:var(--hl)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+.obox{display:inline-flex;align-items:center;justify-content:center;width:2.3em;height:1.9em;border:2px solid var(--ink);margin-right:-2px;font-weight:700;background:var(--paper);letter-spacing:-.1em;vertical-align:middle}
+.obox.hot{background:var(--sulfur);color:#17233B}
+.orbrow{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.orbrow .el{font-family:var(--display);font-weight:800;min-width:2.4em}
+.orbrow .sub{display:inline-flex;align-items:center;white-space:nowrap}
+.orbrow .sl{font-size:.8rem;color:var(--muted);margin:0 2px 0 10px}
+.ie-el{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.ielist{font-family:var(--display);font-size:1.15rem;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.ielist span{border:2px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--paper2)}
+.ielist span i{font-style:normal;font-size:.75rem;color:var(--muted);margin-right:4px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* spectrum lab */
+.mapwrap{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:640px;width:100%;display:block}
+.mapsvg text{fill:var(--ink);font-family:var(--body);font-size:14px}
+.mapsvg .tiny{font-size:12px;fill:var(--muted)}
+.mapsvg .lvl{stroke:var(--ink);stroke-width:2}
+.mapsvg .lvl.inf{stroke-dasharray:6 5}
+.mapsvg .tr{cursor:pointer}
+.mapsvg .tr .v{stroke-width:3;fill:none}
+.mapsvg .tr .hit{stroke:transparent;stroke-width:18;fill:none}
+.mapsvg .tr.lim .v{stroke-dasharray:5 4}
+.mapsvg .tr:hover .v,.mapsvg .tr.sel .v{stroke-width:6}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.mapinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px}
+.mapinfo dt{color:var(--muted);font-size:.9rem}
+.mapinfo dd{margin:0;font-weight:700}
+.strip{background:#0b1220;border-radius:10px;display:block;width:100%;margin:6px 0}
+.calcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+.calcgrid label{font-weight:700;display:block;margin-bottom:4px}
+.calcgrid input{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.calcout{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.98rem}
+.calcout p{margin:0 0 4px}
+.swatch{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-2px;border:1px solid var(--line);margin-right:4px}
+
+
+.nuc{display:inline-flex;align-items:center;gap:1px;font-weight:700}
+.nuc>span{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.62em;line-height:1.05;font-weight:700}
+.nuc sup,.nuc sub{font-size:1em;line-height:1.05;vertical-align:baseline}
+.ptab{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+.pel{aspect-ratio:1;border:2px solid var(--line);border-radius:6px;background:var(--paper);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;min-width:0}
+.pel b{font-family:var(--display);font-size:clamp(.62rem,1.6vw,1.05rem)}
+.pel i{font-style:normal;font-size:clamp(.5rem,1vw,.7rem);color:var(--muted)}
+.pel.s{border-top:5px solid var(--oxygen)}.pel.p{border-top:5px solid var(--nitrogen)}.pel.d{border-top:5px solid var(--sulfur)}
+.pel[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.pel[aria-pressed="true"] i{color:var(--paper)}
+.cfgbig{font-family:var(--display);font-size:clamp(1.25rem,3.2vw,1.9rem);font-weight:600;line-height:1.3;margin:2px 0 10px;word-break:break-word}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.kv span{display:block;font-size:.82rem;color:var(--muted)}.kv b{font-family:var(--display);font-size:1.3rem}
+.scroll{overflow-x:auto}
+
+.e20{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:8px}
+.e20 span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:.85rem;text-align:center}.e20 b{display:block;font-family:var(--display);font-size:1.05rem}
+.lewisgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.lewisgrid svg{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.testrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.testrow .figure{text-align:center}.testrow svg{max-height:200px;display:block;margin:0 auto 6px}
+.tubes svg{display:block;margin:0 auto}
+.labpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+.labpick h4{margin-bottom:8px}.grp{font-size:.82rem;color:var(--muted);font-weight:700;margin:8px 0 4px}
+.tubes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.tubes .figure{text-align:center;margin:0}.tubes svg{max-height:220px}
+.eqbig{font-family:var(--display);font-size:clamp(1.15rem,2.8vw,1.7rem);font-weight:600;line-height:1.35;margin:2px 0 10px;word-break:break-word}
+.kind{display:inline-block;font-family:var(--display);font-weight:800;font-size:1.2rem;padding:4px 14px;border-radius:999px;color:#fff}
+@media (prefers-reduced-motion:no-preference){.bub{animation:rise 1.8s linear infinite;transform-box:fill-box}@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-110px);opacity:0}}}
+@media (max-width:700px){.labpick{grid-template-columns:1fr}.tubes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.ratelab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.ctrls label{display:block;font-weight:700;margin:10px 0 4px}.ctrls input[type=range]{width:100%;accent-color:var(--oxygen);height:28px}
+#rsim{width:100%;height:auto;border:2px solid var(--ink);border-radius:14px;background:var(--paper2);display:block}
+.dilgrid{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:10px}.dilgrid label{font-weight:700;display:block}.dilgrid input{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;width:140px;background:var(--paper);color:var(--ink)}
+@media (max-width:800px){.ratelab{grid-template-columns:1fr}}
+
+.ltool label{font-weight:700;display:block;margin-bottom:4px}
+.ltool input,.ltool select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:0}
+.lrow{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.lrow>div{flex:1 1 150px}
+.lrow input,.lrow select{width:100%}
+.lout{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+.lout .big{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;margin:4px 0}
+.err{color:var(--bad);font-weight:700}
+.elrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:center}
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FED"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Mole Mission home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7,17 Q20,2 33,17 Z" fill="#F2B705" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="21" r="2.2" fill="currentColor"/><circle cx="25" cy="21" r="2.2" fill="currentColor"/><ellipse cx="20" cy="27" rx="4" ry="3" fill="#E5383B"/></svg>
+      Mole Mission
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#lab">Mole lab</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Test practice</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All Year 11 Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Counting atoms by the mole.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,11 C10,-4 20,26 30,11 S50,-4 60,11 S80,26 90,11 S110,-4 120,11 S140,26 150,11 S170,-4 180,11 S200,26 210,11 S230,-4 240,11 S260,26 270,11 S290,-4 300,11 S320,26 330,11 S350,-4 360,11 S380,26 390,11 S410,-4 420,11" fill="none" stroke="#E5383B" stroke-width="4"/></svg>
+      </h1>
+      <p class="lede">Revision for Year 11 Chemistry: Stoichiometric Relationships. The mole and molar mass, mole calculations, percentage composition, empirical and molecular formulae, waters of crystallisation, concentration and dilution. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Digby, a cartoon mole in a hard hat and safety goggles">
+        <ellipse cx="75" cy="94" rx="50" ry="48" fill="#7A5C49" stroke="#17233B" stroke-width="5"/>
+        <ellipse cx="75" cy="110" rx="29" ry="24" fill="#C9A78E"/>
+        <ellipse cx="32" cy="134" rx="15" ry="8" fill="#F4A6B8" stroke="#17233B" stroke-width="4"/><ellipse cx="118" cy="134" rx="15" ry="8" fill="#F4A6B8" stroke="#17233B" stroke-width="4"/>
+        <path d="M28,56 Q75,4 122,56 Z" fill="#F2B705" stroke="#17233B" stroke-width="5" stroke-linejoin="round"/><rect x="20" y="52" width="110" height="10" rx="5" fill="#F2B705" stroke="#17233B" stroke-width="4"/><rect x="68" y="18" width="14" height="36" rx="4" fill="#FFD34D" stroke="#17233B" stroke-width="3"/>
+        <path d="M32,74 Q75,66 118,74" stroke="#2F6FED" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="59" cy="79" r="13" fill="#DDEBFF" stroke="#2F6FED" stroke-width="4.5"/><circle cx="91" cy="79" r="13" fill="#DDEBFF" stroke="#2F6FED" stroke-width="4.5"/>
+        <circle cx="59" cy="80" r="4.2" fill="#17233B"/><circle cx="91" cy="80" r="4.2" fill="#17233B"/>
+        <ellipse cx="75" cy="99" rx="9" ry="7" fill="#E5383B" stroke="#17233B" stroke-width="3"/>
+        <path d="M62,109 q13,11 26,0" stroke="#17233B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <text x="75" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#17233B" font-family="sans-serif">n = m ÷ M</text>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Multiple choice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Test practice</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. The sections follow your Stoichiometric Relationships workbook.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-lab">
+  <h2>Mole lab</h2>
+  <p class="lead">Four calculators that show the working the way your workbook does. Use them to check answers, not to replace them: try each question on paper first.</p>
+  <div class="chips" id="labTabs" style="margin-bottom:14px"></div>
+  <div class="panel" id="labTool"></div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Twenty-four multiple-choice questions covering the whole workbook. Keep a calculator and periodic table handy. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Test practice</h2>
+  <p class="lead">Structured questions with marks, based on your workbook exercises and Further Questions. Write your answer first, then reveal the marking guide and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Mole Mission is a revision resource for St Peter’s Diploma Year 11 Chemistry: Stoichiometric Relationships. It follows the unit’s workbook. Atomic masses are to two decimal places (H 1.01, C 12.01, O 16.00…); your workbook sometimes rounds molar masses differently, so small differences in the last figure are fine.</div>
+</footer>
+<script>
+/* ===================== helpers ===================== */
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const SUBD = '₀₁₂₃₄₅₆₇₈₉';
+const fm = s => String(s).replace(/\./g, '·').replace(/([A-Za-z)])(\d+)/g, (m, a, d) => a + d.split('').map(x => SUBD[x]).join(''));
+const sf = (x, n) => { if (!isFinite(x)) return '–'; if (x === 0) return '0'; const a = Math.abs(x); if (a >= 1e5 || a < 1e-3) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toPrecision(n) + ' × 10' + String(e).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''); } const s = x.toPrecision(n); return s.includes('e') ? String(Math.round(x)) : s; };
+
+/* ===================== chemistry engine ===================== */
+const AR = { H: 1.01, He: 4.00, Li: 6.94, Be: 9.01, B: 10.81, C: 12.01, N: 14.01, O: 16.00, F: 19.00, Ne: 20.18, Na: 22.99, Mg: 24.31, Al: 26.98, Si: 28.09, P: 30.97, S: 32.07, Cl: 35.45, Ar: 39.95, K: 39.10, Ca: 40.08, Cr: 52.00, Mn: 54.94, Fe: 55.85, Co: 58.93, Ni: 58.69, Cu: 63.55, Zn: 65.38, Br: 79.90, Ag: 107.87, Sn: 118.71, I: 126.90, Ba: 137.33, Au: 196.97, Hg: 200.59, Pb: 207.2 };
+function parseF(f) {
+  const tot = {};
+  String(f).replace(/\s/g, '').split(/[.·*]/).forEach(part => {
+    let k = 1; const mm = part.match(/^(\d+)(.*)$/); if (mm) { k = +mm[1]; part = mm[2]; }
+    const st = [{}]; let i = 0;
+    while (i < part.length) {
+      const c = part[i];
+      if (c === '(' || c === '[') { st.push({}); i++; }
+      else if (c === ')' || c === ']') { i++; let n = ''; while (/\d/.test(part[i] || '')) n += part[i++]; const g = st.pop(); for (const e in g) st[st.length - 1][e] = (st[st.length - 1][e] || 0) + g[e] * +(n || 1); }
+      else if (/[A-Z]/.test(c)) { let e = c; i++; while (/[a-z]/.test(part[i] || '')) e += part[i++]; let n = ''; while (/\d/.test(part[i] || '')) n += part[i++]; st[st.length - 1][e] = (st[st.length - 1][e] || 0) + +(n || 1); }
+      else throw new Error('Unexpected “' + c + '”');
+    }
+    if (st.length !== 1) throw new Error('Brackets don’t match');
+    for (const e in st[0]) tot[e] = (tot[e] || 0) + st[0][e] * k;
+  });
+  for (const e in tot) if (!(e in AR)) throw new Error('Unknown element “' + e + '”');
+  return tot;
+}
+const molar = f => Object.entries(parseF(f)).reduce((a, [e, n]) => a + AR[e] * n, 0);
+const M2 = f => molar(f).toFixed(2);
+/* empirical formula steps, workbook layout */
+function efSolve(d) {
+  const els = Object.keys(d), n = els.map(e => d[e] / AR[e]), sm = Math.min(...n), r = n.map(v => v / sm);
+  let mult = 1; for (const k of [1, 2, 3, 4, 5, 6]) { if (r.every(v => Math.abs(v * k - Math.round(v * k)) < 0.12)) { mult = k; break; } }
+  const whole = r.map(v => Math.round(v * mult));
+  return { els, mass: els.map(e => d[e]), Ms: els.map(e => AR[e]), n, sm, r, mult, whole, formula: els.map((e, i) => e + (whole[i] > 1 ? whole[i] : '')).join('') };
+}
+function efTable(s, unit) {
+  const row = (lab, arr, f) => `<tr><td>${lab}</td>${arr.map(f || (v => `<td>${v}</td>`)).join('')}</tr>`;
+  return `<div class="tablewrap"><table><tr><th></th>${s.els.map(e => `<th>${e}</th>`).join('')}</tr>
+    ${row(unit || '% (or mass)', s.mass)}${row('÷ M', s.Ms)}${row('= n', s.n.map(v => sf(v, 3)))}${row('÷ smallest', s.n.map(() => sf(s.sm, 3)))}
+    ${row('= ratio', s.r.map(v => +v.toFixed(2)))}${s.mult > 1 ? row('× ' + s.mult, s.r.map(v => +(v * s.mult).toFixed(2))) : ''}${row('<b>whole numbers</b>', s.whole.map(v => `<b>${v}</b>`))}</table></div>`;
+}
+
+/* ===================== drawings ===================== */
+function tri(top, bl, br, lab, hide) {
+  const c = k => hide === k ? 'var(--sulfur)' : 'var(--paper2)';
+  return `<path d="M150,16 L270,206 H30 Z" style="fill:var(--paper2);stroke:var(--ink);stroke-width:3"/>` +
+    (hide ? `<path d="${hide === 't' ? 'M150,16 L210,111 H90 Z' : hide === 'l' ? 'M90,111 H150 V206 H30 Z' : 'M150,111 H210 L270,206 H150 Z'}" style="fill:var(--sulfur);opacity:.85"/>` : '') +
+    L(90, 111, 210, 111) + L(150, 111, 150, 206) + T(150, 88, top, '', 'middle').replace('<text', '<text style="font-size:36px;font-weight:800;fill:var(--ink)"') + T(100, 172, bl, '', 'middle').replace('<text', '<text style="font-size:36px;font-weight:800;fill:var(--ink)"') + T(200, 172, br, '', 'middle').replace('<text', '<text style="font-size:36px;font-weight:800;fill:var(--ink)"') + T(150, 236, lab, 'lab', 'middle');
+}
+const triPair = (hideA, txt) => SV(620, 250, tri('m', 'n', 'M', '“Mass Never Moves”', hideA) + `<g transform="translate(300,0)">${(txt || []).map((t, i) => T(20, 60 + i * 30, t, 'note')).join('')}</g>`, 'mnM triangle');
+const ncvPair = (hide, txt) => SV(620, 250, tri('n', 'c', 'V', '“New Car Vroom”', hide) + `<g transform="translate(300,0)">${(txt || []).map((t, i) => T(20, 60 + i * 30, t, 'note')).join('')}</g>`, 'ncv triangle');
+function bar(parts, title) {
+  const tot = parts.reduce((a, p) => a + p[1], 0); let x = 20, b = T(20, 26, title, 'lab');
+  parts.forEach(p => { const w = p[1] / tot * 560; b += `<rect x="${x}" y="40" width="${w}" height="46" style="fill:${p[2]};stroke:var(--ink);stroke-width:1.5"/>` + (w > 70 ? T(x + w / 2, 68, `${p[0]} ${(p[1] / tot * 100).toFixed(1)} %`, '', 'middle').replace('<text', '<text style="fill:#fff;font-weight:700;font-size:15px"') : '') ; x += w; });
+  let lx = 20; parts.forEach(p => { const s = `${p[0]} ${(p[1] / tot * 100).toFixed(1)} %`; b += `<rect x="${lx}" y="98" width="14" height="14" style="fill:${p[2]}"/>` + T(lx + 20, 110, s, 'tiny'); lx += 34 + s.length * 8; });
+  return SV(600, 122, b, title);
+}
+function crucible(stage) {
+  let b = `<path d="M70,90 L90,170 H170 L190,90 Z" style="fill:#E8ECF2;stroke:var(--ink);stroke-width:3"/>` + `<rect x="62" y="80" width="136" height="10" rx="4" style="fill:#CBD3DE;stroke:var(--ink);stroke-width:2"/>`;
+  const col = stage === 0 ? '#3FB27F' : stage === 1 ? '#8FD1AE' : '#F4F4F4';
+  if (stage < 3) b += `<path d="M92,140 L96,160 H164 L168,140 Z" style="fill:${col};stroke:var(--ink)"/>`;
+  if (stage === 1 || stage === 2) b += `<path d="M110,200 q-8,-14 0,-26 q8,12 0,26" style="fill:#2F6FED;opacity:.7"/><path d="M130,206 q-10,-18 0,-34 q10,16 0,34" style="fill:#F2B705"/><path d="M150,200 q-8,-14 0,-26 q8,12 0,26" style="fill:#2F6FED;opacity:.7"/>` + (stage === 1 ? `<path d="M110,70 q-6,-12 0,-24 M130,66 q6,-12 0,-24 M150,70 q-6,-12 0,-24" style="stroke:var(--muted);stroke-width:2;fill:none"/>` + T(170, 50, 'water driven off', 'tiny') : '');
+  b += `<rect x="40" y="216" width="180" height="12" rx="3" style="fill:var(--ink)"/>`;
+  return b;
+}
+const hydFrame = (stage, lines) => SV(600, 240, crucible(stage) + lines.map((t, i) => T(260, 54 + i * 28, t, i === lines.length - 1 && stage === 2 ? 'green' : 'note')).join(''), 'Heating a hydrated salt in a crucible');
+function beakers(c1, v1, c2, v2) {
+  const bk = (x, w, h, n, lab) => { let s = `<path d="M${x},40 V200 H${x + w} V40" style="fill:none;stroke:var(--ink);stroke-width:3"/><rect x="${x + 3}" y="${200 - h}" width="${w - 6}" height="${h - 3}" style="fill:#7FB8FF;opacity:.45"/>`; let r = 7; for (let i = 0; i < n; i++) s += `<circle cx="${x + 14 + (i * 23) % (w - 24)}" cy="${195 - (Math.floor(i * 23 / (w - 24)) * 18 + 10) * (h / 160) - 4}" r="5" style="fill:var(--oxygen);stroke:var(--ink);stroke-width:1"/>`; return s + T(x + w / 2, 222, lab, 'lab', 'middle'); };
+  return SV(620, 240, bk(40, 110, 60, 8, `${v1}: ${c1}`) + `<path d="M170,130 H250" style="stroke:var(--ink);stroke-width:3" marker-end="url(#ah)"/>` + T(210, 118, 'add water', 'tiny', 'middle') + bk(270, 150, 150, 8, `${v2}: ${c2}`) + T(450, 90, 'Same 8 solute particles,', 'note') + T(450, 114, 'more volume:', 'note') + T(450, 138, 'lower concentration.', 'note') + T(450, 176, 'n stays the same, so', 'note') + T(450, 200, 'c₁V₁ = c₂V₂', 'green'), 'Dilution');
+}
+
+/* ===================== step-through animations ===================== */
+const cuParts = [['Cu', 63.55, 1], ['S', 32.07, 1], ['O', 16.00, 4]];
+const MECH = {
+  molar: { title: 'Molar mass of copper(II) sulfate, CuSO₄', frames: [
+    { svg: SV(600, 220, T(20, 50, 'Step 1: multiply each atomic mass by its subscript', 'small') + cuParts.map((p, i) => T(40, 100 + i * 34, `${p[0]}: ${p[2]} × ${p[1].toFixed(2)} = ${(p[1] * p[2]).toFixed(2)}`)).join(''), 'Step 1'), cap: 'Look up each element’s atomic mass on the periodic table and multiply by the number of atoms (the subscript).' },
+    { svg: SV(600, 220, T(20, 50, 'Step 2: add them up', 'small') + T(40, 110, 'M(CuSO₄) = 63.55 + 32.07 + 64.00') + T(40, 164, '= 159.62 g mol⁻¹', 'green'), 'Step 2'), cap: 'Add the totals. The unit of molar mass is <b>g mol⁻¹</b>: the mass in grams of one mole. (Your workbook rounds this to 159.5 or 159.6 in places: use the values you are given.)' },
+    { svg: SV(600, 220, T(20, 50, 'Hydrates: add the water too', 'small') + T(40, 110, 'M(CuSO₄·5H₂O) = 159.62 + 5 × 18.02') + T(40, 164, '= 249.72 g mol⁻¹', 'green'), 'Hydrate'), cap: 'For a hydrated salt, the “·5H₂O” means five water molecules per formula unit: add 5 × M(H₂O).' }
+  ] },
+  mnm: { title: 'Using the mnM triangle', frames: [
+    { svg: triPair('', ['m = mass (g)', 'n = amount (mol)', 'M = molar mass (g mol⁻¹)', 'Cover what you want to find.']), cap: 'Write down what you know and what you want, then cover the unknown in the triangle.' },
+    { svg: triPair('l', ['Want n? Cover n:', 'n = m ÷ M', 'Example 1: 10.0 g of CuSO₄', 'n = 10.0 ÷ 159.62 = 0.0626 mol']), cap: '<b>n = m ÷ M</b>. Moles in 10.0 g of CuSO₄: 10.0 ÷ 159.62 = <b>0.0626 mol</b> (3 s.f.).' },
+    { svg: triPair('t', ['Want m? Cover m:', 'm = n × M', 'Example 2: 0.250 mol of CuSO₄', 'm = 0.250 × 159.62 = 39.9 g']), cap: '<b>m = n × M</b>. Mass of 0.250 mol of CuSO₄: 0.250 × 159.62 = <b>39.9 g</b>.' },
+    { svg: triPair('r', ['Want M? Cover M:', 'M = m ÷ n', 'e.g. 20.0 g is 0.25 mol', 'M = 20.0 ÷ 0.25 = 80.0 g mol⁻¹']), cap: '<b>M = m ÷ n</b>. Watch the units: mass must be in grams (1.50 kg = 1500 g, so Example 3 gives 1500 ÷ 159.62 = 9.40 mol).' }
+  ] },
+  pc: { title: 'Percentage composition of hydrogen in water', frames: [
+    { svg: SV(600, 200, T(20, 50, 'Step 1: molar mass of the compound', 'small') + T(40, 100, 'M(H₂O) = 2 × 1.01 + 16.00 = 18.02 g mol⁻¹'), 'Step 1'), cap: 'Find the molar mass of the whole compound.' },
+    { svg: SV(600, 200, T(20, 50, 'Step 2: (Aᵣ × atoms) ÷ M × 100', 'small') + T(40, 100, '% H = (2 × 1.01) ÷ 18.02 × 100') + T(40, 150, '= 11.2 %', 'green'), 'Step 2'), cap: 'Multiply the element’s atomic mass by the number of its atoms, divide by M of the compound and × 100.' },
+    { svg: bar([['H', 2.02, '#2F6FED'], ['O', 16.00, '#E5383B']], 'Water by mass: hydrogen 11.2 %, oxygen 88.8 %'), cap: 'The percentages add up to 100 %. To find the mass of an element in a sample: mass of sample × % ÷ 100 (e.g. H in 36.0 g of water = 36.0 × 11.2 ÷ 100 = 4.03 g).' }
+  ] },
+  ef: { title: 'Empirical formula (worked example 1)', frames: [
+    { svg: SV(600, 200, T(20, 50, 'Ba 69.54 %, C 6.09 %, O 24.36 %', 'small') + T(20, 100, 'Assume 100 g, so % = mass in g.', 'note') + T(20, 130, 'Then n = m ÷ M for each element.', 'note'), 'Data'), cap: 'Treat each percentage as a mass in a 100 g sample.' },
+    { svg: SV(600, 200, T(20, 46, 'n(Ba) = 69.54 ÷ 137.33 = 0.506', 'note') + T(20, 76, 'n(C) = 6.09 ÷ 12.01 = 0.507', 'note') + T(20, 106, 'n(O) = 24.36 ÷ 16.00 = 1.52', 'note') + T(20, 150, 'Divide by the smallest (0.506): 1 : 1 : 3', 'small') + T(20, 186, 'Empirical formula = BaCO₃', 'green'), 'Moles'), cap: 'Divide each mass by its atomic mass, then divide every answer by the smallest. Round to whole numbers.' },
+    { svg: SV(600, 200, T(20, 46, 'Worked example 2: K, Cr, O → 1 : 1 : 3.5', 'small') + T(20, 96, 'Not whole! × 2 → 2 : 2 : 7', 'note') + T(20, 146, 'Empirical formula = K₂Cr₂O₇', 'green'), 'Multiply'), cap: 'If you get .5, multiply everything by 2; .33 or .67, by 3; .25 or .75, by 4. Never round 3.5 to 4.' }
+  ] },
+  mf: { title: 'Molecular formula (worked example)', frames: [
+    { svg: SV(600, 200, T(20, 50, 'Na 19.3 %, S 26.9 %, O 53.8 %; M = 238 g mol⁻¹', 'small') + T(20, 100, 'Empirical formula first: 1 : 1 : 4 → NaSO₄', 'note'), 'Empirical'), cap: 'Step 1: work out the empirical formula as usual.' },
+    { svg: SV(600, 200, T(20, 50, 'Empirical formula mass:', 'small') + T(20, 100, 'M(NaSO₄) = 22.99 + 32.07 + 64.00 = 119.1') + T(20, 150, 'x = 238 ÷ 119.1 = 2', 'note'), 'Factor'), cap: 'Step 2–3: find the empirical formula mass, then x = molar mass ÷ empirical formula mass.' },
+    { svg: SV(600, 200, T(20, 80, '2 × NaSO₄ =', 'small') + T(20, 140, 'Na₂S₂O₈', '').replace('<text', '<text style="font-size:44px;font-weight:800;fill:var(--chlorine)"'), 'Molecular formula'), cap: 'Step 4: multiply every subscript by x. The molecular formula is the actual number of atoms: Na₂S₂O₈.' }
+  ] },
+  hyd: { title: 'Waters of crystallisation: nickel chloride', frames: [
+    { svg: hydFrame(0, ['Crucible + lid: 21.53 g', 'Crucible + lid + hydrated salt: 24.09 g', 'Green crystals: NiCl₂·xH₂O']), cap: 'Weigh the empty crucible and lid, then with the hydrated salt.' },
+    { svg: hydFrame(1, ['Heat strongly: the water is driven off.', 'Cool, weigh, and heat again', 'until the mass stops changing', '(heat to constant mass).']), cap: 'Heat until the mass is constant, so you know all the water has gone. Green crystals turn into a white powder.' },
+    { svg: hydFrame(2, ['Crucible + lid + anhydrous salt: 23.05 g', 'm(NiCl₂) = 23.05 − 21.53 = 1.52 g', 'm(H₂O) = 24.09 − 23.05 = 1.04 g', 'n: 1.52 ÷ 129.6 = 0.0117; 1.04 ÷ 18.0 = 0.0578', '1 : 4.94 ≈ 1 : 5   → NiCl₂·5H₂O']), cap: 'Treat the salt and the water as two “elements”: masses → moles → divide by the salt’s moles. The ratio is always 1 salt : x water.' }
+  ] },
+  ncv: { title: 'Using the ncv triangle', frames: [
+    { svg: ncvPair('', ['n = amount (mol)', 'c = concentration (mol L⁻¹)', 'V = volume (L)', 'ALWAYS convert mL to L (÷ 1000).']), cap: 'Concentration is the amount of solute in each litre of solution, in <b>mol L⁻¹</b>.' },
+    { svg: ncvPair('r', ['Example 1: 0.00400 mol NaCl in 20 mL', 'V = 20 ÷ 1000 = 0.020 L', 'c = n ÷ V = 0.00400 ÷ 0.020', '= 0.200 mol L⁻¹']), cap: '<b>c = n ÷ V</b>. 20 mL is 0.020 L.' },
+    { svg: ncvPair('t', ['Example 2: 14.0 mL of 0.450 mol L⁻¹ CuSO₄', 'V = 0.0140 L', 'n = c × V = 0.450 × 0.0140', '= 0.00630 mol']), cap: '<b>n = c × V</b>. Then use n = m ÷ M to link to mass (the two triangles share n).' },
+    { svg: ncvPair('', ['Two steps (Example 2b):', '10.5 g CuSO₄ in 50.0 mL', 'n = 10.5 ÷ 159.5 = 0.0658 mol', 'c = 0.0658 ÷ 0.0500 = 1.32 mol L⁻¹']), cap: 'Two-step problems: go through <b>moles</b>. Mass → n (mnM) → concentration (ncv), or concentration → n → mass.' }
+  ] },
+  dil: { title: 'Dilution: c₁V₁ = c₂V₂', frames: [
+    { svg: beakers('1.0 mol L⁻¹', '50 mL', '0.25 mol L⁻¹', '200 mL'), cap: 'Adding water does not change the number of moles of solute; it spreads them through a bigger volume.' },
+    { svg: SV(600, 220, T(20, 50, 'Question 1: 0.2 mol L⁻¹ NaCl → 250 mL of 0.05 mol L⁻¹', 'small') + T(20, 100, 'V₁ = c₂V₂ ÷ c₁ = 0.05 × 250 ÷ 0.2') + T(20, 150, '= 62.5 mL of stock, made up to 250 mL', 'green') + T(20, 196, 'V₁ and V₂: same units (mL here).', 'note'), 'Dilution calculation'), cap: 'Rearrange c₁V₁ = c₂V₂ for the unknown. Then add water up to the final volume V₂ (here 250 − 62.5 = 187.5 mL of water).' }
+  ] }
+};
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'mole', code: '§1', level: 'Moles', color: 'var(--oxygen)', title: 'The mole and molar mass', blurb: 'What a mole is, Avogadro’s number, and calculating molar mass (including hydrates).',
+  quick: `<ul>
+<li>The <b>mole (mol)</b> is the chemist’s counting unit for the <b>amount of substance</b>. One mole contains <b>6.02 × 10²³</b> particles (Avogadro’s number), whether atoms, molecules or ions.</li>
+<li>Particles are far too small to count, so we <b>weigh</b> them instead. The mole is the bridge between the atomic scale and amounts we can measure on a balance.</li>
+<li><b>Molar mass (M)</b>: the mass of one mole of a substance, in <b>g mol⁻¹</b>. It has the same number as the relative molecular (formula) mass.</li>
+<li><b>Steps</b>: (1) multiply the atomic mass of each element by the number of its atoms (the subscript); (2) add them up. M(CuSO₄) = 63.55 + 32.07 + 4(16.00) = 159.62 g mol⁻¹.</li>
+<li>Brackets multiply everything inside: Ca(NO₃)₂ has 1 Ca, 2 N and 6 O.</li>
+<li><b>Hydrates</b>: add the water. M(CuSO₄·5H₂O) = 159.62 + 5(18.02) = 249.72 g mol⁻¹.</li>
+<li>Use the atomic masses from your periodic table (H 1.01, C 12.01, N 14.01, O 16.00, Na 22.99, S 32.07, Cl 35.45…).</li></ul>`,
+  visual: `<div data-mech="molar"></div><div class="tablewrap"><table><tr><th>Exercise 1 (your workbook)</th><th>M / g mol⁻¹</th><th>Exercise 1 part 2</th><th>M / g mol⁻¹</th></tr>
+${[['CH4', 'C2H6'], ['NH3', 'N2O5'], ['CO', 'P4S10'], ['H2SO4', 'SF6'], ['NaCl', 'Cl2O7'], ['CCl4', 'BrF3'], ['NaHCO3', 'C6Cl6'], ['HNO3', 'PCl5'], ['NH4NO3', 'B2H6'], ['C10H15NO', 'KMnO4'], ['', 'CuSO4.5H2O'], ['', 'CaCl2.2H2O']].map(([a, b]) => `<tr><td>${a ? fm(a) : ''}</td><td>${a ? M2(a) : ''}</td><td>${fm(b)}</td><td>${M2(b)}</td></tr>`).join('')}</table></div>
+<p>Work out the molar mass of any formula in the <a href="#lab">Mole lab</a>.</p>`,
+  simple: `A mole is just a chemist’s dozen, only enormous: 602 000 000 000 000 000 000 000. Bakers count eggs by the dozen; chemists count atoms by the mole. Because we can’t count atoms one by one, we weigh them, the way a bank weighs a bag of coins. The molar mass tells you how much one “bag” of 6.02 × 10²³ particles weighs.`,
+  hooks: ['Dozen = 12, mole = <b>6.02 × 10²³</b>.', 'Molar mass: “<b>multiply, then add</b>”.', '<b>Brackets multiply everything inside</b>; the dot in a hydrate means “plus”.', 'Units: <b>g mol⁻¹</b> (“grams per mole”).', 'Joke: what did Avogadro say when he was asked to count his chickens? “<b>That’s a mole lot of work.</b>”'],
+  traps: ['Multiply by the subscript before adding.', 'For Ca(OH)₂ the 2 multiplies both O and H.', 'Don’t forget the water in a hydrate.', 'Use two decimal places for atomic masses unless told otherwise.', 'Molar mass has units, g mol⁻¹.'],
+  practice: [['Calculate M(H₂SO₄).', '2(1.01) + 32.07 + 4(16.00) = 98.09 g mol⁻¹.'], ['Calculate M(NH₄NO₃).', '2(14.01) + 4(1.01) + 3(16.00) = 80.06 g mol⁻¹.'], ['Calculate M(CaCl₂·2H₂O).', '40.08 + 2(35.45) + 2(18.02) = 147.02 g mol⁻¹.'], ['How many particles are in one mole?', '6.02 × 10²³.']],
+  summary: 'A mole is 6.02 × 10²³ particles. Molar mass M (g mol⁻¹) = sum of atomic masses × subscripts. Brackets multiply; hydrates add the water.' },
+
+{ id: 'mnm', code: '§2', level: 'Moles', color: 'var(--nitrogen)', title: 'Mole calculations (mnM)', blurb: 'n = m ÷ M, m = n × M and M = m ÷ n, with units and significant figures.',
+  quick: `<ul>
+<li><b>n = m ÷ M</b>: amount (mol) = mass (g) ÷ molar mass (g mol⁻¹).</li>
+<li>Rearranged: <b>m = n × M</b> and <b>M = m ÷ n</b>. Use the <b>mnM triangle</b> (“Mass Never Moves”): cover the one you want.</li>
+<li><b>Steps</b>: (1) identify the known and unknown quantities; (2) choose the formula that links them; (3) rearrange and solve; (4) give the unit and an appropriate number of significant figures.</li>
+<li>Mass must be in <b>grams</b>: 1.50 kg = 1500 g.</li>
+<li>Give answers to the same number of significant figures as the data (usually 3). Keep full values in your calculator until the end.</li>
+<li>Finding M from data can identify a substance: 20.0 g of something that is 0.25 mol has M = 80.0 g mol⁻¹.</li></ul>`,
+  visual: `<div data-mech="mnm"></div><div class="tablewrap"><table><tr><th>Exercise 2 (your workbook)</th><th>Working</th><th>Answer</th></tr>
+<tr><td>250.0 g of C₆H₁₂O₆ (M = 180.16)</td><td>250.0 ÷ 180.16</td><td>1.388 mol</td></tr>
+<tr><td>10.2 g of NaNO₃ (M = 84.99)</td><td>10.2 ÷ 84.99</td><td>0.120 mol</td></tr>
+<tr><td>3.65 g of MgSO₄·7H₂O (M = 246.48)</td><td>3.65 ÷ 246.48</td><td>0.0148 mol</td></tr>
+<tr><td>0.150 mol CaCl₂ (M = 110.98)</td><td>0.150 × 110.98</td><td>16.6 g</td></tr>
+<tr><td>0.020 mol caffeine (M = 194.19)</td><td>0.020 × 194.19</td><td>3.9 g</td></tr>
+<tr><td>36.2 g of H₂SO₄</td><td>36.2 ÷ 98.09</td><td>0.369 mol</td></tr>
+<tr><td>0.25 mol has a mass of 20.0 g</td><td>M = 20.0 ÷ 0.25</td><td>80 g mol⁻¹</td></tr>
+<tr><td>0.15 mol has a mass of 12.3 g</td><td>M = 12.3 ÷ 0.15</td><td>82 g mol⁻¹</td></tr></table></div>`,
+  simple: `The mnM triangle is like a recipe card for three ingredients. If you know two, you can always find the third. Mass is on top because it never moves; moles and molar mass sit underneath. Cover the one you want, and the other two show you whether to multiply or divide.`,
+  hooks: ['“<b>Mass Never Moves</b>”: m on top, n × M underneath.', 'Cover the unknown: side by side means <b>multiply</b>, one above the other means <b>divide</b>.', '<b>kg × 1000 = g</b> before you start.', 'Answer = number + <b>unit</b> + sensible <b>sig figs</b>.', 'Joke: why did the mole cross the road? To get to the other <b>side of the triangle</b>.'],
+  traps: ['Don’t multiply when you should divide: n = m ÷ M, not m × M.', 'Convert kg to g first.', 'Use the M of the whole formula, including any water of crystallisation.', 'Don’t round in the middle of a calculation.', 'Moles have the unit mol; mass has g.'],
+  practice: [['How many moles are in 85.6 g of C₆H₁₂O₆?', 'n = 85.6 ÷ 180.18 = 0.475 mol.'], ['Calculate the mass of 2.5 mol of NaCl (M = 58.44).', 'm = 2.5 × 58.44 = 146 g (1.5 × 10² g to 2 s.f.).'], ['A compound weighs 48.0 g and contains 0.4 mol. Find M.', 'M = 48.0 ÷ 0.4 = 120 g mol⁻¹.'], ['How many moles are in 1.50 kg of CuSO₄?', '1500 ÷ 159.62 = 9.40 mol.']],
+  summary: 'n = m ÷ M; m = n × M; M = m ÷ n. Mass in grams. Give units and 3 s.f. The mnM triangle: Mass Never Moves.' },
+
+{ id: 'pc', code: '§3', level: 'Formulae', color: 'var(--sulfur)', title: 'Percentage composition', blurb: 'The percentage by mass of an element in a compound, and the mass of an element in a sample.',
+  quick: `<ul>
+<li><b>Percentage by mass</b> of an element = (atomic mass × number of atoms of that element) ÷ molar mass of the compound × 100.</li>
+<li>Step 1: find the molar mass of the compound. Step 2: divide the element’s total mass in the formula by M and multiply by 100.</li>
+<li>Example: % H in H₂O = (2 × 1.01) ÷ 18.02 × 100 = 11.2 %.</li>
+<li>All the percentages in a compound add up to 100 %.</li>
+<li><b>Mass of an element in a sample</b> = mass of sample × percentage ÷ 100. (Or use the fraction: mass × atoms × Aᵣ ÷ M.)</li>
+<li>For a hydrate, use the full molar mass including the water: % S in CuSO₄·5H₂O = 32.07 ÷ 249.72 × 100 = 12.8 %.</li></ul>`,
+  visual: `<div data-mech="pc"></div><div class="tablewrap"><table><tr><th>Your workbook</th><th>Working</th><th>%</th></tr>
+${[['H2S', 'S'], ['SO2', 'S'], ['NI3', 'N'], ['SiCl4', 'Cl'], ['CaCO3', 'Ca'], ['C6H12O6', 'C'], ['C17H19NO3', 'N'], ['Al2(SO4)3', 'S'], ['CuSO4.5H2O', 'S'], ['NH4NO3', 'N']].map(([f, e]) => { const n = parseF(f)[e], m = molar(f); return `<tr><td>${e} in ${fm(f)}</td><td>${n > 1 ? n + ' × ' : ''}${AR[e].toFixed(2)} ÷ ${m.toFixed(2)} × 100</td><td>${(AR[e] * n / m * 100).toFixed(1)} %</td></tr>`; }).join('')}</table></div>`,
+  simple: `Percentage composition is like checking the ingredients label on a cereal box: how much of the total weight is sugar? For a compound, you ask how much of the total molar mass comes from one element. Water is mostly oxygen by mass (88.8 %), even though it has twice as many hydrogen atoms, because oxygen atoms are 16 times heavier.`,
+  hooks: ['<b>Part ÷ whole × 100.</b>', 'Count the atoms: <b>× subscript</b> before dividing.', 'Percentages must add up to <b>100</b>: a quick check.', 'Mass of element = <b>sample mass × % ÷ 100</b>.', 'Joke: why was the oxygen atom so confident? It made up <b>88.8 %</b> of water by mass.'],
+  traps: ['Multiply the atomic mass by the number of atoms of that element.', 'Divide by the molar mass of the <b>compound</b>, not of the element.', 'Include water in a hydrate’s molar mass.', 'Give % to 3 s.f. or 1 d.p.', 'Don’t confuse % by mass with % of atoms.'],
+  practice: [['Calculate the % of carbon in methane, CH₄.', '12.01 ÷ 16.05 × 100 = 74.8 %.'], ['Calculate the % of oxygen in water.', '16.00 ÷ 18.02 × 100 = 88.8 %.'], ['Calculate the % of nitrogen in NH₄NO₃.', '2(14.01) ÷ 80.06 × 100 = 35.0 %.'], ['What mass of calcium is in 50.0 g of CaCO₃?', '% Ca = 40.08 ÷ 100.09 × 100 = 40.0 %; 50.0 × 0.400 = 20.0 g.']],
+  summary: '% element = (Aᵣ × atoms) ÷ M(compound) × 100. Percentages add to 100. Mass of element = sample mass × % ÷ 100.' },
+
+{ id: 'ef', code: '§4', level: 'Formulae', color: 'var(--chlorine)', title: 'Empirical formula', blurb: 'The simplest whole-number ratio, from percentage or mass data.',
+  quick: `<ul>
+<li>The <b>empirical formula</b> is the <b>simplest whole-number ratio</b> of atoms of the elements in a compound.</li>
+<li><b>Method</b> (the table in your workbook): (1) write the % (or mass) of each element; (2) divide by its atomic mass to get n; (3) divide every n by the smallest; (4) make whole numbers.</li>
+<li>Percentages are treated as masses in a 100 g sample.</li>
+<li>If a ratio ends in .5, multiply everything by 2; .33 or .67, by 3; .25 or .75, by 4. Don’t round 1.5 up to 2.</li>
+<li><b>From mass data</b>: find the mass of each element first. Copper oxide reduced to copper: m(O) = mass of oxide − mass of copper.</li>
+<li>Small errors in data give ratios like 2.98 or 1.02: round those to the nearest whole number.</li></ul>`,
+  visual: `<div data-mech="ef"></div><div class="figure"><b>Question 1 (your workbook): C 40.0 %, H 6.7 %, O 53.3 %</b>${efTable(efSolve({ C: 40.0, H: 6.7, O: 53.3 }))}<p style="margin:0">Empirical formula: <b>CH₂O</b></p></div>
+<div class="tablewrap"><table><tr><th>Workbook question</th><th>Empirical formula</th></tr>
+${[[{ N: 46.68, O: 53.32 }, 2], [{ N: 11.64, Cl: 88.36 }, 3], [{ K: 44.87, S: 18.40, O: 36.72 }, 4], [{ C: 63.12, H: 8.85, O: 28.03 }, 5], [{ P: 43.63, O: 56.37 }, 6], [{ Fe: 69.94, O: 30.06 }, 7], [{ Mg: 25.53, Cl: 74.47 }, 8], [{ C: 45.69, H: 8.65, O: 45.66 }, 9], [{ Ca: 51.33, F: 48.67 }, 10], [{ Ag: 2.398, Cl: 0.788 }, 12], [{ Pb: 0.764, I: 0.935 }, 14], [{ Zn: 5.443, S: 2.667 }, 15]].map(([d, q]) => `<tr><td>Q${q}: ${Object.entries(d).map(([e, v]) => `${e} ${v}${q > 11 ? ' g' : ' %'}`).join(', ')}</td><td>${fm(efSolve(d).formula)}</td></tr>`).join('')}</table></div>
+<p>Solve any empirical formula step by step in the <a href="#lab">Mole lab</a>.</p>`,
+  simple: `The empirical formula is a compound’s recipe in its simplest form, like “1 cup flour to 2 eggs” rather than “3 cups flour to 6 eggs”. To find it, you convert grams into moles (so you’re counting atoms, not weighing them), then scale the numbers down until the smallest one is 1.`,
+  hooks: ['“<b>Percent to mass, mass to mole, divide by small, multiply till whole.</b>”', 'Ends in .5? <b>× 2</b>. Ends in .33? <b>× 3</b>.', 'Reduction data: <b>oxide − metal = oxygen</b>.', 'Divide by the <b>atomic</b> mass (O = 16.00), not by O₂.', 'Joke: the empirical formula went to therapy. It had issues with its <b>ratios</b>.'],
+  traps: ['Divide by atomic mass, not molar mass of the diatomic element.', 'Don’t round 1.5 to 2: multiply by 2 instead.', 'Divide every value by the smallest number of moles.', 'For mass data, find the missing element’s mass by subtraction first.', 'Write the formula with the metal first.'],
+  practice: [['A compound is 46.68 % N and 53.32 % O. Find its empirical formula.', 'N 3.332, O 3.333 mol: 1 : 1, so NO.'], ['A compound is 69.94 % Fe and 30.06 % O. Find its empirical formula.', 'Fe 1.252, O 1.879: 1 : 1.5, × 2 = Fe₂O₃.'], ['8.11 g of zinc sulfide gives 5.443 g of zinc. Find its empirical formula.', 'm(S) = 2.667 g. n(Zn) = 0.0833, n(S) = 0.0832: 1 : 1, ZnS.'], ['What is the empirical formula of C₆H₁₂O₆?', 'CH₂O.']],
+  summary: 'Simplest whole-number ratio. % (or mass) ÷ Aᵣ = n; divide by the smallest; multiply to whole numbers if needed.' },
+
+{ id: 'mf', code: '§5', level: 'Formulae', color: 'var(--hl)', title: 'Molecular formula', blurb: 'From the empirical formula and the molar mass: x = M ÷ empirical formula mass.',
+  quick: `<ul>
+<li>The <b>molecular formula</b> is the actual number of atoms of each element in a molecule: a whole-number multiple of the empirical formula.</li>
+<li><b>Steps</b>: (1) calculate the empirical formula; (2) calculate the empirical formula mass; (3) <b>x = molar mass ÷ empirical formula mass</b>; (4) multiply every subscript by x.</li>
+<li>Examples: HO → H₂O₂; CH₂ → C₂H₄; CH → C₂H₂ and C₆H₆; NO₂ → N₂O₄.</li>
+<li>Going backwards, divide a molecular formula by the highest common factor to get the empirical formula: C₆H₁₂O₆ → CH₂O.</li>
+<li>Ionic compounds only have empirical formulae (they are ratios in a lattice).</li></ul>`,
+  visual: `<div data-mech="mf"></div><div class="tablewrap"><table><tr><th>Empirical</th><th>Molecular</th></tr><tr><td>HO</td><td>H₂O₂</td></tr><tr><td>CH₂</td><td>C₂H₄</td></tr><tr><td>CH</td><td>C₂H₂ and C₆H₆</td></tr><tr><td>NO₂</td><td>N₂O₄</td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Workbook question</th><th>Empirical formula (mass)</th><th>x</th><th>Molecular formula</th></tr>
+<tr><td>Q1: C 49.2 %, H 9.67 %, N 19.16 %, O 21.88 %; M = 219</td><td>C₃H₇NO (73.11)</td><td>3</td><td>C₉H₂₁N₃O₃</td></tr>
+<tr><td>Q2: C 15.97 g, H 2.67 g, Cl 47.15 g; M = 198</td><td>CH₂Cl (49.48)</td><td>4</td><td>C₄H₈Cl₄</td></tr>
+<tr><td>Q8: C 59.11 %, H 9.94 %, N 19.71 %, O 11.25 %; M = 284</td><td>C₇H₁₄N₂O (142.23)</td><td>2</td><td>C₁₄H₂₈N₄O₂</td></tr>
+<tr><td>Set A Q25: C 3.00 g, H 1.01 g, O 4 g; M = 32.05</td><td>CH₄O (32.05)</td><td>1</td><td>CH₄O</td></tr>
+<tr><td>Set B Q4: CH₂O; M = 180.18</td><td>CH₂O (30.03)</td><td>6</td><td>C₆H₁₂O₆</td></tr></table></div>`,
+  simple: `The empirical formula is one serving of a recipe; the molecular formula is the full party pack. Glucose, C₆H₁₂O₆, is six servings of CH₂O. To work out how many servings, divide the mass of the whole pack (the molar mass) by the mass of one serving (the empirical formula mass).`,
+  hooks: ['<b>x = M ÷ EFM</b> (molar mass over empirical formula mass).', 'Multiply <b>every</b> subscript by x.', 'Empirical = recipe; molecular = <b>party pack</b>.', 'CH can be C₂H₂ <b>or</b> C₆H₆: you need M to tell.', 'Joke: CH₂O and C₆H₁₂O₆ walk into a bar. The barman says, “You two must be related.” Glucose says, “Six times over.”'],
+  traps: ['x must be a whole number: if it isn’t, recheck the empirical formula.', 'Use the empirical formula mass, not the molar mass of one element.', 'Multiply all subscripts, including any that are 1.', 'Don’t simplify the molecular formula back down.', 'The molar mass is given in the question.'],
+  practice: [['An empirical formula is CH₂O and M = 180.18 g mol⁻¹. Find the molecular formula.', 'EFM = 30.03; x = 6; C₆H₁₂O₆.'], ['Empirical formula NaSO₄, M = 238 g mol⁻¹. Find the molecular formula.', 'EFM = 119.1; x = 2; Na₂S₂O₈.'], ['Empirical formula CH₂Cl, M = 198 g mol⁻¹. Find the molecular formula.', 'EFM = 49.48; x = 4; C₄H₈Cl₄.'], ['Write the empirical formula of N₂O₄.', 'NO₂.']],
+  summary: 'Molecular formula = actual atoms = x × empirical formula, where x = molar mass ÷ empirical formula mass.' },
+
+{ id: 'hyd', code: '§6', level: 'Formulae', color: 'var(--bromine)', title: 'Waters of crystallisation', blurb: 'Hydrated and anhydrous salts, and finding x in salt·xH₂O from crucible data.',
+  quick: `<ul>
+<li><b>Hydrated salt</b>: a salt with water of crystallisation, e.g. CuSO₄·5H₂O. <b>Anhydrous salt</b>: without water, e.g. CuSO₄.</li>
+<li>A <b>crucible</b> is a small container used to heat substances strongly. Heat the hydrated salt until the mass stops changing (heat to constant mass) so all the water is gone.</li>
+<li>These are empirical formula questions, but the “elements” are the <b>whole salt</b> and the <b>whole water</b>.</li>
+<li><b>Mass of anhydrous salt</b> = (crucible + lid + anhydrous salt) − (crucible + lid).</li>
+<li><b>Mass of water</b> = (crucible + lid + hydrated salt) − (crucible + lid + anhydrous salt).</li>
+<li>Then: n = m ÷ M for each; divide by n(salt). The ratio is always <b>1 salt : x water</b>; round x to a whole number.</li></ul>`,
+  visual: `<div data-mech="hyd"></div><div class="tablewrap"><table><tr><th>Workbook question</th><th>m(salt)</th><th>m(H₂O)</th><th>n(salt)</th><th>n(H₂O)</th><th>Formula</th></tr>
+${[['Al2(SO4)3', 342.2, 32.56, 29.88], ['CaCl2', 110.98, 37.16, 35.04], ['FeSO4', 151.9, 35.36, 32.80], ['MgCO3', 84.3, 36.76, 32.50], ['ZnSO4', 161.5, 32.16, 29.28]].map(([s, Ms, h, a]) => { const ms = a - 22.56, mw = h - a, ns = ms / Ms, nw = mw / 18.0, x = Math.round(nw / ns); return `<tr><td>${fm(s)}·xH₂O</td><td>${ms.toFixed(2)} g</td><td>${mw.toFixed(2)} g</td><td>${sf(ns, 3)}</td><td>${sf(nw, 3)}</td><td>${fm(s)}·${x > 1 ? x : ''}H₂O (ratio ${(nw / ns).toFixed(2)})</td></tr>`; }).join('')}</table></div>
+<p>Each sample used a crucible and lid of 22.56 g. Check your own data in the <a href="#lab">Mole lab</a> hydrate solver.</p>`,
+  simple: `Some salt crystals are “wet” on the inside: water molecules are built into the crystal. Heat them and the water escapes as steam, often with a colour change (blue copper sulfate turns white). By weighing before and after, you know how much salt and how much water there was. Turn both into moles and you know how many waters each salt unit was holding.`,
+  hooks: ['<b>Salt is one, water is x.</b>', 'Anhydrous = “<b>without water</b>”.', '<b>Before − after = water lost.</b>', 'Heat to <b>constant mass</b>, or x comes out too small.', 'Joke: why did the hydrated salt feel lighter after the holiday? It finally let go of its <b>emotional baggage</b>… and five waters.'],
+  traps: ['Subtract the crucible and lid mass to get the salt mass.', 'Water = hydrated reading − anhydrous reading.', 'Divide by n(salt), the smaller number, so the salt is 1.', 'Round x to the nearest whole number (4.94 → 5).', 'Use M of the anhydrous salt for the salt’s moles.'],
+  practice: [['Crucible + lid 21.53 g; + hydrated NiCl₂ 24.09 g; + anhydrous 23.05 g. Find x.', 'm(NiCl₂) = 1.52 g, m(H₂O) = 1.04 g; n = 0.0117 and 0.0578; x = 4.94 ≈ 5: NiCl₂·5H₂O.'], ['Define anhydrous.', 'A salt with no water of crystallisation.'], ['Why heat to constant mass?', 'To make sure all the water of crystallisation has been driven off.'], ['Crucible + lid 22.56 g; + hydrated MgCO₃ 36.76 g; + anhydrous 32.50 g. Find x.', 'm(MgCO₃) = 9.94 g, m(H₂O) = 4.26 g; n = 0.118 and 0.237; x = 2: MgCO₃·2H₂O.']],
+  summary: 'Hydrated salt·xH₂O. m(salt) = anhydrous reading − crucible; m(water) = hydrated − anhydrous readings. Moles of each, divide by n(salt): 1 : x.' },
+
+{ id: 'conc', code: '§7', level: 'Solutions', color: 'var(--nitrogen)', title: 'Concentration (ncv) and two-step problems', blurb: 'c = n ÷ V in mol L⁻¹, converting mL to L, and linking mass to concentration.',
+  quick: `<ul>
+<li><b>Concentration</b> is the amount of solute per litre of solution: <b>c = n ÷ V</b>, unit <b>mol L⁻¹</b>.</li>
+<li>Rearranged: <b>n = c × V</b> and <b>V = n ÷ c</b>. Use the <b>ncv triangle</b> (“New Car Vroom”).</li>
+<li><b>Always convert volume to litres</b>: 1000 mL = 1 L, so divide mL by 1000 (20 mL = 0.020 L). 1 cm³ = 1 mL.</li>
+<li><b>Two-step problems</b>: the mnM and ncv triangles are linked by <b>n</b>.</li>
+<li>Mass needed for a solution: n = c × V, then m = n × M. Example: 5 L of 3.95 × 10⁻³ mol L⁻¹ CuSO₄·5H₂O needs n = 0.01975 mol, m = 0.01975 × 249.5 = 4.93 g.</li>
+<li>Concentration from a mass: n = m ÷ M, then c = n ÷ V. Example: 10.5 g CuSO₄ in 50.0 mL: n = 0.0658 mol; c = 0.0658 ÷ 0.0500 = 1.32 mol L⁻¹.</li></ul>`,
+  visual: `<div data-mech="ncv"></div><div class="tablewrap"><table><tr><th>Your workbook</th><th>Working</th><th>Answer</th></tr>
+<tr><td>Moles of HCl in 50.0 mL of 1.25 mol L⁻¹</td><td>1.25 × 0.0500</td><td>0.0625 mol</td></tr>
+<tr><td>Moles of K₂Cr₂O₇ in 200 mL of 0.750 mol L⁻¹</td><td>0.750 × 0.200</td><td>0.150 mol</td></tr>
+<tr><td>Concentration: 0.150 mol HCl in 500 mL</td><td>0.150 ÷ 0.500</td><td>0.300 mol L⁻¹</td></tr>
+<tr><td>Concentration: 0.0250 mol K₂SO₄ in 350 mL</td><td>0.0250 ÷ 0.350</td><td>0.0714 mol L⁻¹</td></tr>
+<tr><td>Volume for 0.225 mol of 1.50 mol L⁻¹ NaOH</td><td>0.225 ÷ 1.50</td><td>0.150 L</td></tr>
+<tr><td>25.0 g KNO₃ made up to 500 mL (M = 101.1)</td><td>n = 0.247 mol; c = 0.247 ÷ 0.500</td><td>0.495 mol L⁻¹</td></tr>
+<tr><td>5.60 g Na₂SO₄ made up to 250 mL (M = 142.0)</td><td>n = 0.0394 mol; c = 0.0394 ÷ 0.250</td><td>0.158 mol L⁻¹</td></tr>
+<tr><td>Mass of K₂Cr₂O₇ for 500 mL of 1.5 × 10⁻² mol L⁻¹</td><td>n = 0.0075 mol; m = 0.0075 × 294.2</td><td>2.2 g</td></tr>
+<tr><td>Mass of Na₂CO₃ for 750 mL of 2.2 mol L⁻¹</td><td>n = 1.65 mol; m = 1.65 × 105.99</td><td>175 g</td></tr></table></div>`,
+  simple: `Concentration is how crowded a swimming pool is: the number of swimmers (moles) divided by the size of the pool (litres). If you know two of the three, you can find the third. For harder questions, use moles as a stepping stone: from grams to moles with one triangle, then from moles to concentration with the other.`,
+  hooks: ['“<b>New Car Vroom</b>”: n = c × V.', '<b>mL ÷ 1000 = L.</b> Say it before every calculation.', 'Two triangles, <b>one shared n</b>.', 'Units: <b>mol L⁻¹</b> (“moles per litre”).', 'Joke: a solution went to the doctor. “I’m feeling a bit weak.” “You just need to <b>concentrate</b>.”'],
+  traps: ['Forgetting to convert mL to L makes the answer 1000 times wrong.', 'The volume is of the solution, not just the water added.', 'Use n = c × V, not c ÷ V.', 'In two-step problems, find n first.', 'Give the unit, mol L⁻¹, and 3 s.f.'],
+  practice: [['Moles of H₂SO₄ in 250.0 mL of 0.75 mol L⁻¹?', '0.75 × 0.2500 = 0.19 mol (0.1875).'], ['Concentration of 0.010 mol NaOH in 500 mL?', '0.010 ÷ 0.500 = 0.020 mol L⁻¹.'], ['Volume of 1.20 mol L⁻¹ H₂SO₄ that contains 3 mol?', '3 ÷ 1.20 = 2.5 L.'], ['Mass of NaOH for 500 mL of 1.80 mol L⁻¹?', 'n = 0.900 mol; m = 0.900 × 40.00 = 36.0 g.']],
+  summary: 'c = n ÷ V (mol L⁻¹), V in litres. n = c × V; V = n ÷ c. Two-step problems go through n: m ↔ n (mnM) ↔ c, V (ncv).' },
+
+{ id: 'dil', code: '§8', level: 'Solutions', color: 'var(--chlorine)', title: 'Dilution (c₁V₁ = c₂V₂)', blurb: 'Adding water keeps the moles the same, so c₁V₁ = c₂V₂.',
+  quick: `<ul>
+<li>When a solution is <b>diluted</b>, water is added: the <b>amount of solute stays the same</b>, but the volume increases, so the concentration decreases.</li>
+<li>Because n = cV and n doesn’t change: <b>c₁V₁ = c₂V₂</b>. c₁, V₁: initial concentration and volume; c₂, V₂: final concentration and volume.</li>
+<li>Rearrange for the unknown: V₁ = c₂V₂ ÷ c₁ (the volume of stock you need).</li>
+<li>V₁ and V₂ can be in mL, as long as <b>both</b> use the same unit.</li>
+<li>To make the solution: measure V₁ of stock, then add water up to the final volume V₂ (water added = V₂ − V₁).</li>
+<li>A <b>stock solution</b> is a concentrated solution that you dilute to make the ones you need.</li></ul>`,
+  visual: `<div data-mech="dil"></div><div class="tablewrap"><table><tr><th>Workbook question</th><th>V₁ = c₂V₂ ÷ c₁</th><th>Stock needed</th></tr>
+${[['0.2 mol L⁻¹ NaCl → 250 mL of 0.05', 0.2, 0.05, 250], ['6 mol L⁻¹ HCl → 500 mL of 1', 6, 1, 500], ['10 mol L⁻¹ glucose → 100 mL of 2', 10, 2, 100], ['0.5 mol L⁻¹ H₂SO₄ → 1 L of 0.05', 0.5, 0.05, 1000], ['2.5 mol L⁻¹ ethanol → 500 mL of 1.0', 2.5, 1.0, 500], ['2 mol L⁻¹ KOH → 250 mL of 0.5', 2, 0.5, 250], ['3.0 mol L⁻¹ H₂O₂ → 150 mL of 1.1', 3.0, 1.1, 150], ['0.8 mol L⁻¹ HNO₃ → 300 mL of 0.2', 0.8, 0.2, 300], ['5 mol L⁻¹ MgCl₂ → 200 mL of 1', 5, 1, 200], ['1.2 mol L⁻¹ HCl → 1 L of 1 × 10⁻³', 1.2, 0.001, 1000]].map(([q, c1, c2, v2]) => `<tr><td>${q}</td><td>${c2} × ${v2} ÷ ${c1}</td><td>${+(c2 * v2 / c1).toFixed(1)} mL</td></tr>`).join('')}</table></div>`,
+  simple: `Diluting is like adding more water to cordial. The amount of flavour (the solute) doesn’t change, but it’s spread through more liquid, so each sip is weaker. Because the amount of solute stays the same before and after, concentration × volume before equals concentration × volume after.`,
+  hooks: ['<b>Moles in = moles out</b>: c₁V₁ = c₂V₂.', 'Same units for <b>both volumes</b>.', 'Water to add = <b>V₂ − V₁</b>.', 'Cordial rule: <b>more water, weaker drink</b>.', 'Joke: I told my solution it was getting weaker. It said, “I’m not diluted, I’m just <b>spreading myself thinner</b>.”'],
+  traps: ['V₂ is the final total volume, not the volume of water added.', 'Keep V₁ and V₂ in the same units.', 'The concentration must go down on dilution: check your answer.', 'Don’t use c₁V₁ = c₂V₂ when a reaction happens; it’s only for dilution.', 'Give the volume of stock with its unit.'],
+  practice: [['How many mL of 6 mol L⁻¹ HCl make 500 mL of 1 mol L⁻¹?', '1 × 500 ÷ 6 = 83.3 mL (then make up to 500 mL with water).'], ['How many mL of 2 mol L⁻¹ KOH make 250 mL of 0.5 mol L⁻¹?', '0.5 × 250 ÷ 2 = 62.5 mL.'], ['25.0 mL of 2.00 mol L⁻¹ HCl is made up to 250 mL. New concentration?', 'c₂ = 2.00 × 25.0 ÷ 250 = 0.200 mol L⁻¹.'], ['Why does dilution not change the number of moles?', 'Only water is added; no solute is added or removed.']],
+  summary: 'Dilution keeps n the same: c₁V₁ = c₂V₂. Same units for both volumes. Measure V₁ of stock and make up to V₂ with water.' }
+];
+
+/* Learning outcomes from the front of your workbook */
+const T20 = [
+  ['Moles', 'Define the mole as a unit of measurement in chemistry.', 'mole'],
+  ['Moles', 'Determine the molar mass of molecular and ionic substances.', 'mole'],
+  ['Moles', 'Use mass and molar mass to calculate the number of moles (mnM).', 'mnm'],
+  ['Moles', 'Use mass and moles to determine molar mass.', 'mnm'],
+  ['Moles', 'Use moles and molar mass to calculate mass.', 'mnm'],
+  ['% comp', 'Calculate the percentage composition of an element by mass, given a chemical formula.', 'pc'],
+  ['% comp', 'Calculate the mass of an element in a given mass of a compound.', 'pc'],
+  ['EF', 'Define empirical formula.', 'ef'],
+  ['EF', 'Determine an empirical formula from percentage composition data.', 'ef'],
+  ['EF', 'Determine an empirical formula from mass data.', 'ef'],
+  ['MF', 'Define molecular formula.', 'mf'],
+  ['MF', 'Determine the molecular formula from the empirical formula and molar mass.', 'mf'],
+  ['MF', 'Interconvert between empirical and molecular formulae.', 'mf'],
+  ['MF', 'Use practical data to determine the formula of a hydrated salt (waters of crystallisation).', 'hyd'],
+  ['Conc', 'Define concentration and give its unit.', 'conc'],
+  ['Conc', 'Calculate concentration given moles and volume (ncv).', 'conc'],
+  ['Conc', 'Calculate volume given moles and concentration.', 'conc'],
+  ['Conc', 'Calculate moles given volume and concentration.', 'conc'],
+  ['Conc', 'Determine the mass required to make a specific concentration and volume of solution.', 'conc'],
+  ['Conc', 'Convert between mass, moles and volume (linking mnM and ncv).', 'conc'],
+  ['Conc', 'Calculate the new concentration of a solution when it is diluted (c₁V₁ = c₂V₂).', 'dil']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['mole', 'What is a mole?', 'The unit for amount of substance: 6.02 × 10²³ particles.'],
+ ['mole', 'What is Avogadro’s number?', '6.02 × 10²³ (particles per mole).'],
+ ['mole', 'Define molar mass.', 'The mass of one mole of a substance, in g mol⁻¹.'],
+ ['mole', 'Two steps to calculate molar mass?', 'Multiply each atomic mass by its subscript, then add them all.'],
+ ['mole', 'M(CuSO₄)?', '159.62 g mol⁻¹.'],
+ ['mole', 'M(CuSO₄·5H₂O)?', '249.72 g mol⁻¹.'],
+ ['mole', 'Atoms of each element in Ca(NO₃)₂?', '1 Ca, 2 N, 6 O.'],
+ ['mnm', 'Formula linking n, m and M?', 'n = m ÷ M.'],
+ ['mnm', 'Rearrange n = m ÷ M for mass.', 'm = n × M.'],
+ ['mnm', 'Rearrange n = m ÷ M for molar mass.', 'M = m ÷ n.'],
+ ['mnm', 'Memory aid for the mnM triangle?', '“Mass Never Moves”: m on top.'],
+ ['mnm', 'Moles in 10.0 g of CuSO₄?', '0.0626 mol.'],
+ ['mnm', 'Convert 1.50 kg to g.', '1500 g.'],
+ ['pc', 'Formula for % composition by mass?', '(Aᵣ × number of atoms) ÷ M(compound) × 100.'],
+ ['pc', '% H in water?', '11.2 %.'],
+ ['pc', '% C in CH₄?', '74.8 %.'],
+ ['pc', 'How do you find the mass of an element in a sample?', 'Sample mass × % ÷ 100.'],
+ ['pc', 'What do all the percentages in a compound add up to?', '100 %.'],
+ ['ef', 'Define empirical formula.', 'The simplest whole-number ratio of atoms of each element in a compound.'],
+ ['ef', 'Steps for an empirical formula?', '% or mass ÷ Aᵣ = n; divide by the smallest; make whole numbers.'],
+ ['ef', 'A ratio comes out as 1 : 1.5. What do you do?', 'Multiply by 2: 2 : 3.'],
+ ['ef', 'A ratio comes out as 1 : 1.33. What do you do?', 'Multiply by 3: 3 : 4.'],
+ ['ef', 'Copper oxide 4.00 g gives 3.20 g Cu. Mass of oxygen?', '0.80 g (oxide − metal).'],
+ ['ef', 'Empirical formula of C₆H₁₂O₆?', 'CH₂O.'],
+ ['mf', 'Define molecular formula.', 'The actual number of atoms of each element in a molecule.'],
+ ['mf', 'How do you find x?', 'x = molar mass ÷ empirical formula mass.'],
+ ['mf', 'Empirical formula CH₂, M = 28.06. Molecular formula?', 'C₂H₄.'],
+ ['mf', 'Empirical formula of H₂O₂?', 'HO.'],
+ ['mf', 'Empirical formula NaSO₄, M = 238. Molecular formula?', 'Na₂S₂O₈.'],
+ ['hyd', 'Define hydrated salt.', 'A salt containing water of crystallisation, e.g. CuSO₄·5H₂O.'],
+ ['hyd', 'Define anhydrous.', 'Without water of crystallisation, e.g. CuSO₄.'],
+ ['hyd', 'Mass of water lost = ?', '(crucible + lid + hydrated salt) − (crucible + lid + anhydrous salt).'],
+ ['hyd', 'Mass of anhydrous salt = ?', '(crucible + lid + anhydrous salt) − (crucible + lid).'],
+ ['hyd', 'Why heat to constant mass?', 'To be sure all the water has been driven off.'],
+ ['hyd', 'Ratio in a hydrate formula?', '1 salt : x water (x a whole number).'],
+ ['conc', 'Define concentration.', 'Amount of solute per litre of solution, in mol L⁻¹.'],
+ ['conc', 'Formula linking n, c and V?', 'n = c × V (c = n ÷ V, V = n ÷ c).'],
+ ['conc', 'Memory aid for the ncv triangle?', '“New Car Vroom”.'],
+ ['conc', 'Convert 250 mL to L.', '0.250 L.'],
+ ['conc', 'What links the two triangles in two-step problems?', 'The number of moles, n.'],
+ ['conc', 'Mass needed for a solution: steps?', 'n = c × V, then m = n × M.'],
+ ['dil', 'Dilution formula?', 'c₁V₁ = c₂V₂.'],
+ ['dil', 'Why does c₁V₁ = c₂V₂ work?', 'The moles of solute stay the same when water is added.'],
+ ['dil', 'What is V₂?', 'The final total volume of the diluted solution.'],
+ ['dil', 'Volume of water to add?', 'V₂ − V₁.'],
+ ['dil', 'Do V₁ and V₂ need to be in litres?', 'No, but they must be in the same units.']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'What did Avogadro say when asked to count his chickens? “<b>That’s a mole lot of work.</b>”',
+ 'Why did the mole cross the road? To get to the other <b>side of the triangle</b>.',
+ 'The empirical formula went to therapy. It had issues with its <b>ratios</b>.',
+ 'A solution went to the doctor. “I’m feeling weak.” “You just need to <b>concentrate</b>.”',
+ 'How much does Avogadro charge for an exterminator job? <b>A mole a mole.</b>',
+ 'Why did the hydrated salt feel lighter after the holiday? It finally let go of its <b>water</b>.',
+ 'What do you call a tooth in a glass of water? A <b>one molar</b> solution.',
+ 'I told my solution it was getting weaker. It said, “I’m not diluted, I’m just <b>spreading myself thinner</b>.”',
+ 'Avogadro’s number walks into a bar. The barman says, “Sorry, we can’t serve <b>that many</b>.”',
+ 'Why are chemists great at solving problems? They have all the <b>solutions</b>.',
+ 'CH₂O and C₆H₁₂O₆ walk into a bar. “You two must be related.” “<b>Six times over.</b>”',
+ 'New Car Vroom: the only car where the passengers are measured in <b>moles</b>.',
+ 'Why was the anhydrous salt so thirsty? It had <b>given up all its water</b>.',
+ 'My mole calculations are like my socks: I always <b>convert</b> before I go out.'
+];
+
+/* ===================== quiz ===================== */
+const QUIZ = [
+ { t: 'mole', q: 'How many particles are in one mole?', o: ['6.02 × 10²³', '6.02 × 10²²', '1.00 × 10²³', '12'], a: 0, e: 'Avogadro’s number.' },
+ { t: 'mole', q: 'What is the molar mass of H₂SO₄?', o: ['98.09 g mol⁻¹', '49.04 g mol⁻¹', '97.08 g mol⁻¹', '66.08 g mol⁻¹'], a: 0, e: '2(1.01) + 32.07 + 4(16.00).' },
+ { t: 'mole', q: 'What is the molar mass of CuSO₄·5H₂O?', o: ['249.72 g mol⁻¹', '159.62 g mol⁻¹', '177.64 g mol⁻¹', '231.70 g mol⁻¹'], a: 0, e: '159.62 + 5 × 18.02.' },
+ { t: 'mnm', q: 'How many moles are in 9.01 g of water (M = 18.02)?', o: ['0.500 mol', '2.00 mol', '162 mol', '0.0500 mol'], a: 0, e: 'n = m ÷ M.' },
+ { t: 'mnm', q: 'What is the mass of 0.250 mol of CuSO₄ (M = 159.62)?', o: ['39.9 g', '638 g', '0.00157 g', '159.6 g'], a: 0, e: 'm = n × M.' },
+ { t: 'mnm', q: '20.0 g of a substance is 0.25 mol. What is its molar mass?', o: ['80 g mol⁻¹', '5.0 g mol⁻¹', '0.0125 g mol⁻¹', '20 g mol⁻¹'], a: 0, e: 'M = m ÷ n.' },
+ { t: 'mnm', q: 'Which formula is correct?', o: ['n = m ÷ M', 'n = m × M', 'n = M ÷ m', 'm = n ÷ M'], a: 0, e: 'Mass Never Moves.' },
+ { t: 'pc', q: 'What is the percentage of hydrogen in water?', o: ['11.2 %', '5.6 %', '66.7 %', '88.8 %'], a: 0, e: '2.02 ÷ 18.02 × 100.' },
+ { t: 'pc', q: 'What is the percentage of calcium in CaCO₃ (M = 100.09)?', o: ['40.0 %', '12.0 %', '48.0 %', '33.3 %'], a: 0, e: '40.08 ÷ 100.09 × 100.' },
+ { t: 'pc', q: 'What mass of oxygen is in 36.0 g of water (88.8 % O)?', o: ['32.0 g', '4.03 g', '16.0 g', '40.5 g'], a: 0, e: '36.0 × 88.8 ÷ 100.' },
+ { t: 'ef', q: 'What is the empirical formula of C₆H₁₂O₆?', o: ['CH₂O', 'C₆H₁₂O₆', 'C₃H₆O₃', 'CHO'], a: 0, e: 'Divide every subscript by 6.' },
+ { t: 'ef', q: 'A compound is 75 % C and 25 % H. What is its empirical formula?', o: ['CH₄', 'C₃H', 'CH₃', 'C₂H₆'], a: 0, e: 'C 6.24, H 24.8: ratio 1 : 4.' },
+ { t: 'ef', q: 'Mole ratio X : Y comes out as 1 : 1.5. The empirical formula is…', o: ['X₂Y₃', 'XY₂', 'XY', 'X₃Y₂'], a: 0, e: 'Multiply by 2.' },
+ { t: 'ef', q: '4.00 g of copper oxide gives 3.20 g of copper. What mass of oxygen was in it?', o: ['0.80 g', '7.20 g', '3.20 g', '1.25 g'], a: 0, e: 'Oxide − metal.' },
+ { t: 'mf', q: 'Empirical formula CH₂, M = 56.12 g mol⁻¹. Molecular formula?', o: ['C₄H₈', 'C₂H₄', 'CH₂', 'C₅H₁₀'], a: 0, e: '56.12 ÷ 14.03 = 4.' },
+ { t: 'mf', q: 'Which pair has the same empirical formula?', o: ['C₂H₂ and C₆H₆', 'CH₄ and C₂H₆', 'H₂O and H₂O₂', 'NO and NO₂'], a: 0, e: 'Both CH.' },
+ { t: 'hyd', q: 'What is an anhydrous salt?', o: ['A salt without water of crystallisation', 'A salt dissolved in water', 'A salt with extra water', 'A salt that absorbs water'], a: 0, e: 'An- means without; hydrous means water.' },
+ { t: 'hyd', q: 'Crucible + lid 20.00 g; + hydrated salt 25.00 g; + anhydrous salt 23.20 g. Mass of water?', o: ['1.80 g', '3.20 g', '5.00 g', '23.20 g'], a: 0, e: '25.00 − 23.20.' },
+ { t: 'hyd', q: 'n(salt) = 0.020 mol and n(H₂O) = 0.100 mol. What is x?', o: ['5', '0.2', '2', '10'], a: 0, e: '0.100 ÷ 0.020.' },
+ { t: 'conc', q: 'What is 250 mL in litres?', o: ['0.250 L', '2.50 L', '25.0 L', '250 000 L'], a: 0, e: '÷ 1000.' },
+ { t: 'conc', q: 'Concentration of 0.250 mol in 500 mL?', o: ['0.500 mol L⁻¹', '0.125 mol L⁻¹', '125 mol L⁻¹', '2.00 mol L⁻¹'], a: 0, e: '0.250 ÷ 0.500.' },
+ { t: 'conc', q: 'Moles in 20.0 mL of 0.100 mol L⁻¹ NaOH?', o: ['2.00 × 10⁻³ mol', '2.00 mol', '5.00 × 10⁻³ mol', '0.200 mol'], a: 0, e: '0.100 × 0.0200.' },
+ { t: 'dil', q: '25.0 mL of 2.00 mol L⁻¹ HCl is diluted to 250 mL. New concentration?', o: ['0.200 mol L⁻¹', '20.0 mol L⁻¹', '0.500 mol L⁻¹', '2.00 mol L⁻¹'], a: 0, e: 'c₂ = 2.00 × 25.0 ÷ 250.' },
+ { t: 'dil', q: 'What stays the same when a solution is diluted?', o: ['The number of moles of solute', 'The concentration', 'The volume', 'The density'], a: 0, e: 'Only water is added.' }
+];
+
+/* ===================== test practice ===================== */
+const EXAM = [
+ { title: 'Molar mass and moles', stem: 'Use the atomic masses H 1.01, C 12.01, O 16.00, Na 22.99, S 32.07, Cu 63.55.',
+   parts: [
+    { q: 'Define the mole.', m: 1, ms: ['The amount of substance containing 6.02 × 10²³ particles'] },
+    { q: 'Calculate the molar mass of NaHCO₃.', m: 1, ms: ['22.99 + 1.01 + 12.01 + 3(16.00) = 84.01 g mol⁻¹'] },
+    { q: 'Calculate the number of moles in 85.6 g of glucose, C₆H₁₂O₆.', m: 2, ms: ['M = 180.18 g mol⁻¹', 'n = 85.6 ÷ 180.18 = 0.475 mol'] },
+    { q: 'Calculate the mass of 2.75 mol of CuSO₄·5H₂O.', m: 2, ms: ['M = 249.72 g mol⁻¹', 'm = 2.75 × 249.72 = 687 g'] },
+    { q: '0.4 mol of a compound has a mass of 48.0 g. Calculate its molar mass.', m: 1, ms: ['M = 48.0 ÷ 0.4 = 120 g mol⁻¹'] }
+   ] },
+ { title: 'Percentage composition', stem: 'Give answers to 1 decimal place.',
+   parts: [
+    { q: 'Calculate the percentage of nitrogen in ammonium nitrate, NH₄NO₃.', m: 2, ms: ['M = 80.06 g mol⁻¹', '% N = 28.02 ÷ 80.06 × 100 = 35.0 %'] },
+    { q: 'Calculate the percentage of sulfur in Al₂(SO₄)₃.', m: 2, ms: ['M = 342.17 g mol⁻¹', '% S = 3(32.07) ÷ 342.17 × 100 = 28.1 %'] },
+    { q: 'Calculate the mass of carbon in 25.0 g of glucose (40.0 % C).', m: 1, ms: ['25.0 × 40.0 ÷ 100 = 10.0 g'] }
+   ] },
+ { title: 'Empirical and molecular formulae', stem: 'Show your working in a table.',
+   parts: [
+    { q: 'A compound is 40.0 % carbon, 6.7 % hydrogen and 53.3 % oxygen. Determine its empirical formula.', m: 3, ms: ['n: C 3.33, H 6.63, O 3.33', 'Divide by smallest (3.33): 1 : 2 : 1', 'CH₂O'] },
+    { q: 'Its molar mass is 180.18 g mol⁻¹. Determine its molecular formula.', m: 2, ms: ['Empirical formula mass = 30.03; x = 180.18 ÷ 30.03 = 6', 'C₆H₁₂O₆'] },
+    { q: 'A compound is 69.94 % iron and 30.06 % oxygen. Determine its empirical formula.', m: 2, ms: ['n: Fe 1.252, O 1.879; ratio 1 : 1.5', '× 2: Fe₂O₃'] },
+    { q: 'Define empirical formula and molecular formula.', m: 2, ms: ['Empirical: simplest whole-number ratio of atoms', 'Molecular: actual number of atoms of each element in a molecule'] }
+   ] },
+ { title: 'Waters of crystallisation', stem: 'A sample of zinc sulfate, ZnSO₄·xH₂O, was heated in a crucible. Crucible and lid: 22.56 g. With hydrated salt: 32.16 g. With anhydrous salt: 29.28 g. M(ZnSO₄) = 161.5 g mol⁻¹; M(H₂O) = 18.0 g mol⁻¹.',
+   parts: [
+    { q: 'Calculate the mass of anhydrous zinc sulfate and the mass of water.', m: 2, ms: ['m(ZnSO₄) = 29.28 − 22.56 = 6.72 g', 'm(H₂O) = 32.16 − 29.28 = 2.88 g'] },
+    { q: 'Calculate the moles of each and determine x.', m: 2, ms: ['n(ZnSO₄) = 0.0416 mol; n(H₂O) = 0.160 mol', 'x = 0.160 ÷ 0.0416 = 3.85 ≈ 4: ZnSO₄·4H₂O'] },
+    { q: 'Explain why the sample should be heated to constant mass.', m: 1, ms: ['To make sure all the water of crystallisation has been removed (otherwise x is too small)'] }
+   ] },
+ { title: 'Concentration', stem: 'Remember to convert mL to L.',
+   parts: [
+    { q: 'Calculate the moles of NaCl in 300 mL of 1.25 mol L⁻¹ solution.', m: 1, ms: ['n = 1.25 × 0.300 = 0.375 mol'] },
+    { q: 'Calculate the concentration of a solution of 0.250 mol HCl in 750 mL.', m: 1, ms: ['c = 0.250 ÷ 0.750 = 0.333 mol L⁻¹'] },
+    { q: 'Calculate the concentration of 8.40 g of Ca(NO₃)₂ in 250 mL of solution (M = 164.09).', m: 2, ms: ['n = 8.40 ÷ 164.09 = 0.0512 mol', 'c = 0.0512 ÷ 0.250 = 0.205 mol L⁻¹'] },
+    { q: 'Calculate the mass of NaOH needed to make 500 mL of a 1.80 mol L⁻¹ solution.', m: 2, ms: ['n = 1.80 × 0.500 = 0.900 mol', 'm = 0.900 × 40.00 = 36.0 g'] }
+   ] },
+ { title: 'Dilution', stem: 'Use c₁V₁ = c₂V₂.',
+   parts: [
+    { q: 'How many mL of 6 mol L⁻¹ HCl are needed to make 500 mL of 1 mol L⁻¹ HCl?', m: 2, ms: ['V₁ = c₂V₂ ÷ c₁ = 1 × 500 ÷ 6', '= 83.3 mL'] },
+    { q: 'Describe how you would make this solution.', m: 2, ms: ['Measure 83.3 mL of the 6 mol L⁻¹ acid', 'Add water to make the total volume up to 500 mL and mix'] },
+    { q: 'Explain why c₁V₁ = c₂V₂ works for dilutions.', m: 1, ms: ['The number of moles of solute does not change when water is added (n = cV before and after)'] }
+   ] }
+];
+
+/* ===================== games data ===================== */
+const PAIRS = [['Mole', '6.02 × 10²³ particles'], ['Molar mass', 'mass of one mole (g mol⁻¹)'], ['n = m ÷ M', 'mnM triangle'], ['n = c × V', 'ncv triangle'], ['c₁V₁ = c₂V₂', 'dilution'], ['Empirical formula', 'simplest whole-number ratio'], ['Molecular formula', 'actual number of atoms'], ['Anhydrous', 'without water'], ['Hydrated', 'with water of crystallisation'], ['Crucible', 'container for strong heating'], ['mol L⁻¹', 'unit of concentration'], ['g mol⁻¹', 'unit of molar mass'], ['mL ÷ 1000', 'volume in litres'], ['x = M ÷ EFM', 'molecular formula factor'], ['CH₂O', 'empirical formula of glucose']];
+const numOpts = (right, wrongs, n) => { const r = sf(right, n || 3); return [r].concat(shuffleArr([...new Set(wrongs.map(w => sf(w, n || 3)))].filter(x => x !== r)).slice(0, 3)); };
+
+const MMQ = ['H2O', 'CO2', 'NaCl', 'CaCO3', 'H2SO4', 'NH3', 'CH4', 'HNO3', 'NaOH', 'MgCl2', 'Ca(OH)2', 'Al2O3', 'KMnO4', 'Na2CO3', 'Mg(NO3)2', 'Al2(SO4)3', 'C6H12O6', 'CuSO4.5H2O', 'NH4NO3', 'Fe2O3', 'K2Cr2O7', 'Ca3(PO4)2'].map(f => {
+  const m = molar(f), p = parseF(f), first = Object.keys(p)[0];
+  const wrong = [m - AR[first] * (p[first] - 1) || m + 16, Object.keys(p).reduce((a, e) => a + AR[e], 0), m + 16.00, m - 1.01 * (p.H || 1), m * 2];
+  return { q: `<p class="bigq" style="margin:0 0 6px">Molar mass of <b>${fm(f)}</b>?</p>`, o: numOpts(m, wrong, 5).map(x => x + ' g mol⁻¹'), a: 0, e: `${Object.entries(p).map(([e, n]) => `${n > 1 ? n + ' × ' : ''}${AR[e].toFixed(2)}`).join(' + ')} = ${m.toFixed(2)} g mol⁻¹.` };
+});
+
+const PCQ = [['H2O', 'H'], ['H2O', 'O'], ['CH4', 'C'], ['NH3', 'N'], ['CO2', 'C'], ['CaCO3', 'Ca'], ['H2SO4', 'S'], ['NaCl', 'Na'], ['MgO', 'Mg'], ['Fe2O3', 'Fe'], ['C6H12O6', 'C'], ['NH4NO3', 'N'], ['SO2', 'S'], ['CuSO4.5H2O', 'Cu']].map(([f, e]) => {
+  const n = parseF(f)[e], m = molar(f), r = AR[e] * n / m * 100;
+  return { q: `<p class="bigq" style="margin:0 0 6px">Percentage by mass of <b>${e}</b> in <b>${fm(f)}</b>?</p>`, o: numOpts(r, [AR[e] / m * 100, 100 - r, n / Object.values(parseF(f)).reduce((a, b) => a + b, 0) * 100, r * 2], 3).map(x => x + ' %'), a: 0, e: `${n > 1 ? n + ' × ' : ''}${AR[e].toFixed(2)} ÷ ${m.toFixed(2)} × 100 = ${r.toFixed(1)} %.` };
+});
+
+const EFQ = [
+ ...[[{ C: 40.0, H: 6.7, O: 53.3 }], [{ N: 46.68, O: 53.32 }], [{ N: 11.64, Cl: 88.36 }], [{ K: 44.87, S: 18.40, O: 36.72 }], [{ P: 43.63, O: 56.37 }], [{ Fe: 69.94, O: 30.06 }], [{ Mg: 25.53, Cl: 74.47 }], [{ Ca: 51.33, F: 48.67 }], [{ C: 75, H: 25 }], [{ Ba: 69.54, C: 6.09, O: 24.36 }], [{ C: 85.6, H: 14.4 }]].map(([d]) => {
+  const s = efSolve(d), alt = [s.els.map((e, i) => e + (Math.max(1, Math.round(s.r[i])) > 1 ? Math.max(1, Math.round(s.r[i])) : '')).join(''), s.els.map((e, i) => e + (i === 0 ? 2 : '')).join(''), s.els.map((e, i) => e + (s.whole[i] + 1 > 1 ? s.whole[i] + 1 : '')).join(''), s.els.slice().reverse().map((e, i) => e + (s.whole[s.els.length - 1 - i] > 1 ? s.whole[s.els.length - 1 - i] : '')).join('')];
+  const opts = [fm(s.formula)].concat(shuffleArr([...new Set(alt.map(fm))].filter(x => x !== fm(s.formula))).slice(0, 3));
+  return { q: `<p class="bigq" style="margin:0 0 6px">${Object.entries(d).map(([e, v]) => `${e} ${v} %`).join(', ')}</p>Empirical formula?`, o: opts, a: 0, e: `Ratio ${s.r.map(v => +v.toFixed(2)).join(' : ')}${s.mult > 1 ? ' × ' + s.mult : ''} → ${fm(s.formula)}.` };
+}),
+ ...[['C6H12O6', 'CH2O'], ['C2H4', 'CH2'], ['H2O2', 'HO'], ['N2O4', 'NO2'], ['C6H6', 'CH'], ['C4H10', 'C2H5'], ['P4O10', 'P2O5'], ['C8H18', 'C4H9']].map(([mf, ef]) => ({ q: `<p class="bigq" style="margin:0 0 6px">Empirical formula of <b>${fm(mf)}</b>?</p>`, o: [fm(ef), fm(mf), fm(ef.replace(/(\d+)$/, m => +m + 1)), fm(mf.replace(/\d+/, '2')), fm(/\d$/.test(ef) ? ef.replace(/\d+$/, '') : ef + '2'), fm(ef.replace(/^([A-Z][a-z]?)/, '$12'))].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4), a: 0, e: `Divide every subscript by the highest common factor: ${fm(ef)}.` })),
+ ...[['CH2', 28.06, 'C2H4'], ['CH2', 56.12, 'C4H8'], ['CH', 78.12, 'C6H6'], ['HO', 34.02, 'H2O2'], ['CH2O', 180.18, 'C6H12O6'], ['NO2', 92.02, 'N2O4'], ['C2H5', 58.14, 'C4H10'], ['CH2Cl', 197.92, 'C4H8Cl4']].map(([ef, M, mf]) => { const x = Math.round(M / molar(ef)); return { q: `<p class="bigq" style="margin:0 0 6px">Empirical formula <b>${fm(ef)}</b>, M = ${M} g mol⁻¹. Molecular formula?</p>`, o: [fm(mf), fm(ef), fm(ef.replace(/([A-Z][a-z]?)(\d*)/g, (m, e, n) => e + ((+n || 1) * (x + 1)))), fm(ef.replace(/([A-Z][a-z]?)(\d*)/g, (m, e, n) => e + ((+n || 1) * Math.max(2, x - 1))))].filter((v, i, a) => a.indexOf(v) === i), a: 0, e: `EFM = ${molar(ef).toFixed(2)}; x = ${M} ÷ ${molar(ef).toFixed(2)} = ${x}; ${fm(mf)}.` }; })
+];
+
+const HYDQ = [['CuSO4', 159.62, 5], ['MgSO4', 120.38, 7], ['CaCl2', 110.98, 2], ['Na2CO3', 105.99, 10], ['FeSO4', 151.92, 7], ['BaCl2', 208.23, 2], ['ZnSO4', 161.45, 7], ['CoCl2', 129.83, 6], ['NiCl2', 129.59, 6], ['Al2(SO4)3', 342.17, 18]].map(([s, Ms, x]) => {
+  const ms = +(Ms * 0.025).toFixed(2), mw = +(18.02 * x * 0.025).toFixed(2), c = 20.00;
+  return { q: `<p style="margin:0 0 6px">${fm(s)}·xH₂O. Crucible + lid ${c.toFixed(2)} g; + hydrated salt ${(c + ms + mw).toFixed(2)} g; + anhydrous salt ${(c + ms).toFixed(2)} g. M(${fm(s)}) = ${Ms}; M(H₂O) = 18.02.</p><p class="bigq" style="margin:0">What is x?</p>`, o: [x, x - 1 || x + 2, x + 1, Math.round(x / 2) === x ? x + 3 : Math.round(x / 2)].filter((v, i, a) => a.indexOf(v) === i).map(String), a: 0, e: `m(salt) = ${ms.toFixed(2)} g → ${sf(ms / Ms, 3)} mol; m(water) = ${mw.toFixed(2)} g → ${sf(mw / 18.02, 3)} mol; x = ${(mw / 18.02 / (ms / Ms)).toFixed(2)} ≈ ${x}.` };
+});
+
+const CONCQ = [];
+[[0.050, 1.25, 'HCl'], [0.200, 0.750, 'K₂Cr₂O₇'], [0.300, 0.400, 'NH₃'], [0.075, 1.80, 'H₂SO₄'], [0.500, 0.250, 'NaOH'], [0.150, 0.600, 'FeCl₃'], [0.080, 0.400, 'CaCl₂'], [0.030, 0.800, 'MgSO₄']].forEach(([v, c, s]) => CONCQ.push({ q: `<p class="bigq" style="margin:0 0 6px">Moles of ${s} in ${v * 1000} mL of ${c} mol L⁻¹?</p>`, o: numOpts(c * v, [c * v * 1000, c / v, v / c, c * v * 10]).map(x => x + ' mol'), a: 0, e: `n = c × V = ${c} × ${v} = ${sf(c * v, 3)} mol.` }));
+[[0.00550, 0.200, 'NaOH'], [0.150, 0.500, 'HCl'], [0.0250, 0.350, 'K₂SO₄'], [1.75, 0.750, 'NH₃'], [0.0120, 0.100, 'NaCl'], [0.0750, 0.300, 'MgCl₂']].forEach(([n, v, s]) => CONCQ.push({ q: `<p class="bigq" style="margin:0 0 6px">Concentration of ${n} mol ${s} in ${v * 1000} mL?</p>`, o: numOpts(n / v, [n * v, n / (v * 1000), v / n, n / v * 10]).map(x => x + ' mol L⁻¹'), a: 0, e: `c = n ÷ V = ${n} ÷ ${v} = ${sf(n / v, 3)} mol L⁻¹.` }));
+[[0.225, 1.50, 'NaOH'], [5, 0.800, 'H₂SO₄'], [2.50, 0.120, 'MgCl₂'], [0.75, 2.50, 'KOH']].forEach(([n, c, s]) => CONCQ.push({ q: `<p class="bigq" style="margin:0 0 6px">Volume of ${c} mol L⁻¹ ${s} containing ${n} mol?</p>`, o: numOpts(n / c, [n * c, c / n, n / c * 1000]).map(x => x + ' L'), a: 0, e: `V = n ÷ c = ${n} ÷ ${c} = ${sf(n / c, 3)} L.` }));
+[[25.0, 101.1, 0.500, 'KNO₃'], [5.60, 142.0, 0.250, 'Na₂SO₄'], [12.0, 105.99, 0.500, 'Na₂CO₃'], [15.0, 119.0, 0.500, 'KBr']].forEach(([m, M, v, s]) => CONCQ.push({ q: `<p class="bigq" style="margin:0 0 6px">${m} g of ${s} (M = ${M}) made up to ${v * 1000} mL. Concentration?</p>`, o: numOpts(m / M / v, [m / M, m / v, m / M * v, m / M / (v * 1000)]).map(x => x + ' mol L⁻¹'), a: 0, e: `n = ${m} ÷ ${M} = ${sf(m / M, 3)} mol; c = ${sf(m / M, 3)} ÷ ${v} = ${sf(m / M / v, 3)} mol L⁻¹.` }));
+[[0.500, 1.80, 40.00, 'NaOH'], [1.50, 0.025, 194.20, 'K₂CrO₄'], [1.0, 2.50, 58.44, 'NaCl'], [0.750, 0.80, 101.11, 'KNO₃']].forEach(([v, c, M, s]) => CONCQ.push({ q: `<p class="bigq" style="margin:0 0 6px">Mass of ${s} (M = ${M}) for ${v * 1000} mL of ${c} mol L⁻¹?</p>`, o: numOpts(c * v * M, [c * v, c * M, c * v * M * 1000, c / v * M]).map(x => x + ' g'), a: 0, e: `n = ${c} × ${v} = ${sf(c * v, 3)} mol; m = ${sf(c * v, 3)} × ${M} = ${sf(c * v * M, 3)} g.` }));
+
+const DILQ = [[0.2, 0.05, 250], [6, 1, 500], [10, 2, 100], [0.5, 0.05, 1000], [2.5, 1.0, 500], [2, 0.5, 250], [3.0, 1.1, 150], [0.8, 0.2, 300], [5, 1, 200], [1.2, 0.001, 1000]].map(([c1, c2, v2]) => ({ q: `<p class="bigq" style="margin:0 0 6px">How many mL of ${c1} mol L⁻¹ stock make ${v2} mL of ${c2} mol L⁻¹?</p>`, o: numOpts(c2 * v2 / c1, [c1 * v2 / c2, c1 * c2 * v2, v2 - c2 * v2 / c1, c2 * v2 * c1 / 10]).map(x => x + ' mL'), a: 0, e: `V₁ = c₂V₂ ÷ c₁ = ${c2} × ${v2} ÷ ${c1} = ${sf(c2 * v2 / c1, 3)} mL.` }))
+ .concat([[2.00, 25.0, 250], [1.0, 50, 200], [0.50, 10, 100], [6.0, 20, 120]].map(([c1, v1, v2]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${v1} mL of ${c1} mol L⁻¹ is diluted to ${v2} mL. New concentration?</p>`, o: numOpts(c1 * v1 / v2, [c1 * v2 / v1, c1 * v1, c1 / v2, c1 * (v2 - v1) / v2]).map(x => x + ' mol L⁻¹'), a: 0, e: `c₂ = c₁V₁ ÷ V₂ = ${c1} × ${v1} ÷ ${v2} = ${sf(c1 * v1 / v2, 3)} mol L⁻¹.` })));
+
+const SPEED = [
+ ['Avogadro’s number?', ['6.02 × 10²³', '6.02 × 10²²', '3.01 × 10²³', '1.00 × 10²³']], ['M(H₂O)?', ['18.02', '17.01', '16.00', '34.02']], ['M(CO₂)?', ['44.01', '28.01', '32.00', '60.01']],
+ ['Unit of molar mass?', ['g mol⁻¹', 'mol L⁻¹', 'mol', 'g']], ['Unit of concentration?', ['mol L⁻¹', 'g mol⁻¹', 'mol', 'L']], ['n = m ÷ ?', ['M', 'c', 'V', 'n']],
+ ['n = c × ?', ['V', 'M', 'm', 'n']], ['500 mL in L?', ['0.500', '5.00', '50.0', '0.0500']], ['Moles in 36.04 g of H₂O?', ['2.000', '0.500', '18.02', '649']],
+ ['Mass of 2.00 mol NaCl (58.44)?', ['116.9 g', '29.2 g', '58.4 g', '0.034 g']], ['Empirical formula of C₂H₄?', ['CH₂', 'C₂H₄', 'CH', 'C₄H₈']], ['Empirical formula of H₂O₂?', ['HO', 'H₂O', 'H₂O₂', 'OH₂']],
+ ['1 : 1.5 becomes…', ['2 : 3', '1 : 2', '1 : 1', '3 : 2']], ['1 : 1.33 becomes…', ['3 : 4', '1 : 1', '1 : 2', '2 : 3']], ['% O in H₂O?', ['88.8 %', '11.2 %', '50.0 %', '66.7 %']],
+ ['c of 0.10 mol in 0.50 L?', ['0.20 mol L⁻¹', '0.050 mol L⁻¹', '5.0 mol L⁻¹', '0.60 mol L⁻¹']], ['c₁V₁ = ?', ['c₂V₂', 'n₂', 'c₂ ÷ V₂', 'M₂']], ['Anhydrous means…', ['without water', 'with water', 'dissolved', 'acidic']],
+ ['n(salt) 0.01, n(H₂O) 0.05: x?', ['5', '0.2', '2', '50']], ['Water lost = hydrated − ?', ['anhydrous', 'crucible', 'lid', 'water']]
+].map(([q, o]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e: `Answer: ${o[0]}.` }));
+
+const SYNTH = [
+ { start: '10.5 g CuSO₄ in 50.0 mL of solution', target: 'concentration', steps: [
+   { product: 'M(CuSO₄) = 159.5 g mol⁻¹', o: ['63.55 + 32.07 + 4 × 16.00', '63.55 + 32.07 + 16.00', '63.55 × 32.07 × 16.00', '4 × (63.55 + 32.07)'], a: 0, e: 'Multiply, then add.' },
+   { product: 'n = 0.0658 mol', o: ['10.5 ÷ 159.5', '10.5 × 159.5', '159.5 ÷ 10.5', '10.5 ÷ 50.0'], a: 0, e: 'n = m ÷ M.' },
+   { product: 'V = 0.0500 L', o: ['50.0 ÷ 1000', '50.0 × 1000', '50.0 ÷ 100', '1000 ÷ 50.0'], a: 0, e: 'mL to L.' },
+   { product: 'c = 1.32 mol L⁻¹', o: ['0.0658 ÷ 0.0500', '0.0658 × 0.0500', '0.0500 ÷ 0.0658', '0.0658 ÷ 50.0'], a: 0, e: 'c = n ÷ V.' } ] },
+ { start: '5 L of 3.95 × 10⁻³ mol L⁻¹ CuSO₄·5H₂O (M = 249.5)', target: 'mass needed', steps: [
+   { product: 'n = 0.01975 mol', o: ['3.95 × 10⁻³ × 5', '3.95 × 10⁻³ ÷ 5', '5 ÷ 3.95 × 10⁻³', '3.95 × 10⁻³ × 5000'], a: 0, e: 'n = c × V.' },
+   { product: 'm = 4.93 g', o: ['0.01975 × 249.5', '0.01975 ÷ 249.5', '249.5 ÷ 0.01975', '0.01975 × 159.5'], a: 0, e: 'm = n × M, using the hydrate’s M.' } ] },
+ { start: 'Ba 69.54 %, C 6.09 %, O 24.36 %', target: 'empirical formula', steps: [
+   { product: 'n: 0.506, 0.507, 1.52', o: ['Divide each % by its atomic mass', 'Multiply each % by its atomic mass', 'Divide each % by 100', 'Divide each % by the molar mass of the compound'], a: 0, e: '% ÷ Aᵣ.' },
+   { product: '1 : 1 : 3', o: ['Divide each by the smallest (0.506)', 'Divide each by the largest', 'Round each to 1 d.p.', 'Multiply each by 2'], a: 0, e: 'The smallest becomes 1.' },
+   { product: 'BaCO₃', o: ['Write Ba₁C₁O₃ without the 1s', 'BaCO', 'Ba₃CO', 'Ba(CO)₃'], a: 0, e: 'Barium carbonate.' } ] },
+ { start: 'Empirical formula NaSO₄; M = 238 g mol⁻¹', target: 'molecular formula', steps: [
+   { product: 'EFM = 119.1', o: ['22.99 + 32.07 + 4 × 16.00', '22.99 + 32.07 + 16.00', '238 ÷ 2', '22.99 × 4'], a: 0, e: 'Molar mass of the empirical formula.' },
+   { product: 'x = 2', o: ['238 ÷ 119.1', '119.1 ÷ 238', '238 − 119.1', '238 × 119.1'], a: 0, e: 'x = M ÷ EFM.' },
+   { product: 'Na₂S₂O₈', o: ['Multiply every subscript by 2', 'Na₂SO₄', 'NaS₂O₈', 'Na₂S₂O₄'], a: 0, e: 'All subscripts × 2.' } ] },
+ { start: 'NiCl₂·xH₂O: crucible 21.53 g; hydrated 24.09 g; anhydrous 23.05 g', target: 'x', steps: [
+   { product: 'm(NiCl₂) = 1.52 g; m(H₂O) = 1.04 g', o: ['23.05 − 21.53 and 24.09 − 23.05', '24.09 − 21.53 and 23.05 − 21.53', '24.09 − 23.05 and 23.05 − 21.53', '23.05 + 21.53 and 24.09 + 23.05'], a: 0, e: 'Salt = anhydrous − crucible; water = hydrated − anhydrous.' },
+   { product: 'n = 0.0117 and 0.0578 mol', o: ['Divide each mass by its molar mass', 'Multiply each by its molar mass', 'Divide each by 100', 'Divide each by 6.02 × 10²³'], a: 0, e: 'n = m ÷ M.' },
+   { product: 'x = 5: NiCl₂·5H₂O', o: ['0.0578 ÷ 0.0117 = 4.94 ≈ 5', '0.0117 ÷ 0.0578 = 0.2', '1.04 ÷ 1.52', '0.0578 + 0.0117'], a: 0, e: 'Divide by n(salt).' } ] },
+ { start: '6 mol L⁻¹ HCl → 500 mL of 1 mol L⁻¹', target: 'how to make it', steps: [
+   { product: 'c₁V₁ = c₂V₂', o: ['Moles stay the same on dilution', 'n = m ÷ M', 'c = n × V', 'x = M ÷ EFM'], a: 0, e: 'Dilution.' },
+   { product: 'V₁ = 83.3 mL', o: ['1 × 500 ÷ 6', '6 × 500 ÷ 1', '6 × 1 ÷ 500', '500 ÷ (6 × 1)'], a: 0, e: 'V₁ = c₂V₂ ÷ c₁.' },
+   { product: 'Add 416.7 mL of water', o: ['500 − 83.3', '500 + 83.3', '83.3 × 6', '500 ÷ 6'], a: 0, e: 'Make up to the final volume.' } ] }
+];
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('mm_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('mm_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topicById = id => TOPICS.find(t => t.id === id);
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+function sci(x, sf) {
+  sf = sf || 3; if (!isFinite(x) || x === 0) return '–';
+  let e = Math.floor(Math.log10(Math.abs(x))), m = (x / Math.pow(10, e)).toPrecision(sf);
+  if (Math.abs(parseFloat(m)) >= 10) { e++; m = (x / Math.pow(10, e)).toPrecision(sf); }
+  return e === 0 ? m : `${m} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
+}
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'lab', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, lab: renderMoleLab, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Digby says: write what you know, pick your triangle, then solve. Units and sig figs every time!</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>test practice marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>checklist statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge hl">${t.level}</span>
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Workbook learning outcomes</h3>
+    <p class="lead" style="margin-bottom:.8em">The learning outcomes from the front of your Stoichiometric Relationships workbook. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(fmt(c[1]), { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(fmt(c[2]))))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('Mole Mission · Y11 Stoichiometric Relationships revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${fmt(t.title)}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(fmt(t.summary)))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'mole', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge hl">${t.code} · ${t.level}</span></div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-Y11-Stoichiometric-Relationships-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3600);
+  };
+  draw();
+}
+
+/* ---------- mole lab ---------- */
+function renderMoleLab() {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const TOOLS = [['mm', 'Molar mass and % composition'], ['ef', 'Empirical and molecular formula'], ['hyd', 'Hydrated salt'], ['sol', 'Concentration and dilution']];
+  let cur = 'mm';
+  const COLS = ['#2F6FED', '#E5383B', '#169C5B', '#F2B705', '#7B3FE4', '#9C3D1C', '#0E8C8C'];
+  $('#labTabs').innerHTML = TOOLS.map(t => `<button class="chip" data-t="${t[0]}">${t[1]}</button>`).join('');
+  const show = () => {
+    $$('#labTabs .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === cur));
+    const P = $('#labTool');
+    if (cur === 'mm') {
+      P.innerHTML = `<div class="ltool"><h3>Molar mass and % composition</h3><div class="lrow"><div><label for="mf">Formula (use . for hydrates, e.g. CuSO4.5H2O)</label><input id="mf" value="CuSO4.5H2O" autocomplete="off" spellcheck="false"></div><div><label for="mmass">Mass (g), optional</label><input id="mmass" type="number" step="any" min="0" placeholder="e.g. 10.0"></div><div><label for="mmol">or moles (mol), optional</label><input id="mmol" type="number" step="any" min="0" placeholder="e.g. 0.250"></div></div><div id="mout"></div></div>`;
+      const go = () => {
+        const f = $('#mf').value.trim(), out = $('#mout');
+        if (!f) { out.innerHTML = ''; return; }
+        try {
+          const p = parseF(f), M = molar(f), els = Object.entries(p);
+          const m = parseFloat($('#mmass').value), n = parseFloat($('#mmol').value);
+          let conv = '';
+          if (m > 0) conv = `<p><b>n = m ÷ M</b> = ${m} ÷ ${M.toFixed(2)} = <b>${sf(m / M, 3)} mol</b></p>`;
+          else if (n > 0) conv = `<p><b>m = n × M</b> = ${n} × ${M.toFixed(2)} = <b>${sf(n * M, 3)} g</b></p>`;
+          out.innerHTML = `<div class="lout"><p style="margin:0">M(${fm(esc(f))})</p><div class="big">${M.toFixed(2)} g mol⁻¹</div>
+            <div class="tablewrap"><table><tr><th>Element</th><th>Atoms</th><th>Atomic mass</th><th>Total</th><th>% by mass</th></tr>${els.map(([e, k]) => `<tr><td>${e}</td><td>${k}</td><td>${AR[e].toFixed(2)}</td><td>${k} × ${AR[e].toFixed(2)} = ${(k * AR[e]).toFixed(2)}</td><td>${(k * AR[e] / M * 100).toFixed(1)} %</td></tr>`).join('')}<tr><td colspan="3"><b>Sum</b></td><td><b>${M.toFixed(2)}</b></td><td>100 %</td></tr></table></div>
+            ${bar(els.map(([e, k], i) => [e, k * AR[e], COLS[i % COLS.length]]), 'Percentage composition by mass')}${conv}</div>`;
+        } catch (err) { out.innerHTML = `<p class="err">${esc(err.message)}. Check capitals: Co is cobalt, CO is carbon monoxide.</p>`; }
+      };
+      ['mf', 'mmass', 'mmol'].forEach(id => $('#' + id).addEventListener('input', e => { if (id === 'mmass' && e.target.value) $('#mmol').value = ''; if (id === 'mmol' && e.target.value) $('#mmass').value = ''; go(); }));
+      go();
+    }
+    if (cur === 'ef') {
+      P.innerHTML = `<div class="ltool"><h3>Empirical and molecular formula</h3><p class="lead">Enter each element and its percentage or mass. Add the molar mass if you want the molecular formula.</p>
+        <div id="erows"></div><div class="row" style="margin:8px 0 12px"><button class="btn small" id="eadd">+ Add element</button><button class="btn small" id="eex">Load worked example 1</button></div>
+        <div class="lrow"><div><label for="eunit">Data are</label><select id="eunit"><option value="%">percentages</option><option value="g">masses (g)</option></select></div><div><label for="emm">Molar mass (g mol⁻¹), optional</label><input id="emm" type="number" step="any" min="0"></div></div><div id="eout"></div></div>`;
+      const opts = Object.keys(AR).map(e => `<option>${e}</option>`).join('');
+      const addRow = (e, v) => { const d = document.createElement('div'); d.className = 'elrow'; d.innerHTML = `<select aria-label="Element">${opts}</select><input type="number" step="any" min="0" aria-label="Percentage or mass" value="${v || ''}"><button class="btn small" aria-label="Remove">✕</button>`; d.querySelector('select').value = e || 'C'; $('#erows').appendChild(d); d.querySelector('button').onclick = () => { d.remove(); go(); }; d.querySelectorAll('select,input').forEach(x => x.addEventListener('input', go)); };
+      const go = () => {
+        const d = {}; let bad = false;
+        $$('#erows .elrow').forEach(r => { const e = r.querySelector('select').value, v = parseFloat(r.querySelector('input').value); if (v > 0) { if (d[e]) bad = true; d[e] = v; } });
+        const out = $('#eout');
+        if (bad) { out.innerHTML = '<p class="err">Each element should appear only once.</p>'; return; }
+        if (Object.keys(d).length < 2) { out.innerHTML = '<p class="lead">Enter at least two elements.</p>'; return; }
+        const s = efSolve(d), M = parseFloat($('#emm').value), unit = $('#eunit').value;
+        const tot = Object.values(d).reduce((a, b) => a + b, 0);
+        let mf = '';
+        if (M > 0) { const efm = molar(s.formula), x = M / efm, xr = Math.round(x); mf = `<p>Empirical formula mass = ${efm.toFixed(2)}; x = ${M} ÷ ${efm.toFixed(2)} = <b>${x.toFixed(2)}</b>${Math.abs(x - xr) > 0.1 ? ' <span class="err">(not close to a whole number: check the data)</span>' : ''}</p><p>Molecular formula = <b style="font-size:1.3rem">${fm(s.els.map((e, i) => e + (s.whole[i] * xr > 1 ? s.whole[i] * xr : '')).join(''))}</b></p>`; }
+        out.innerHTML = `<div class="lout">${unit === '%' && Math.abs(tot - 100) > 1.5 ? `<p class="err">The percentages add up to ${tot.toFixed(2)} %, not 100 %. Check for a typing error.</p>` : ''}${efTable(s, unit === '%' ? '%' : 'mass (g)')}<p>Empirical formula = <b style="font-size:1.3rem">${fm(s.formula)}</b>${s.r.some(v => Math.abs(v * s.mult - Math.round(v * s.mult)) > 0.12) ? ' <span class="err">(ratios are not close to whole numbers: check the data)</span>' : ''}</p>${mf}</div>`;
+      };
+      [['Ba', 69.54], ['C', 6.09], ['O', 24.36]].forEach(([e, v]) => addRow(e, v));
+      $('#eadd').onclick = () => { addRow('H', ''); go(); };
+      $('#eex').onclick = () => { $('#erows').innerHTML = ''; [['Ba', 69.54], ['C', 6.09], ['O', 24.36]].forEach(([e, v]) => addRow(e, v)); $('#eunit').value = '%'; $('#emm').value = ''; go(); };
+      $('#eunit').addEventListener('input', go); $('#emm').addEventListener('input', go);
+      go();
+    }
+    if (cur === 'hyd') {
+      P.innerHTML = `<div class="ltool"><h3>Hydrated salt (waters of crystallisation)</h3><div class="lrow"><div><label for="hs">Anhydrous salt formula</label><input id="hs" value="NiCl2" spellcheck="false"></div><div><label for="hc">Crucible + lid (g)</label><input id="hc" type="number" step="any" value="21.53"></div><div><label for="hh">… + hydrated salt (g)</label><input id="hh" type="number" step="any" value="24.09"></div><div><label for="ha">… + anhydrous salt (g)</label><input id="ha" type="number" step="any" value="23.05"></div></div><div id="hout"></div></div>`;
+      const go = () => {
+        const out = $('#hout');
+        try {
+          const f = $('#hs').value.trim(), Ms = molar(f), c = +$('#hc').value, h = +$('#hh').value, a = +$('#ha').value, ms = a - c, mw = h - a;
+          if (!(ms > 0 && mw > 0)) { out.innerHTML = '<p class="err">Check the masses: hydrated > anhydrous > crucible.</p>'; return; }
+          const ns = ms / Ms, nw = mw / 18.02, x = nw / ns, xr = Math.round(x);
+          out.innerHTML = `<div class="lout"><p>m(${fm(esc(f))}) = ${a} − ${c} = <b>${ms.toFixed(2)} g</b>; m(H₂O) = ${h} − ${a} = <b>${mw.toFixed(2)} g</b></p>
+            <div class="tablewrap"><table><tr><th></th><th>${fm(esc(f))}</th><th>H₂O</th></tr><tr><td>mass (g)</td><td>${ms.toFixed(2)}</td><td>${mw.toFixed(2)}</td></tr><tr><td>÷ M</td><td>${Ms.toFixed(2)}</td><td>18.02</td></tr><tr><td>= n</td><td>${sf(ns, 3)}</td><td>${sf(nw, 3)}</td></tr><tr><td>÷ n(salt)</td><td>1</td><td>${x.toFixed(2)}</td></tr></table></div>
+            <p>Formula = <b style="font-size:1.3rem">${fm(esc(f))}·${xr > 1 ? xr : ''}H₂O</b>${Math.abs(x - xr) > 0.2 ? ' <span class="err">(x is not close to a whole number: was it heated to constant mass?)</span>' : ''}</p></div>`;
+        } catch (err) { out.innerHTML = `<p class="err">${esc(err.message)}</p>`; }
+      };
+      ['hs', 'hc', 'hh', 'ha'].forEach(id => $('#' + id).addEventListener('input', go)); go();
+    }
+    if (cur === 'sol') {
+      P.innerHTML = `<div class="ltool"><h3>Concentration (ncv)</h3><p class="lead">Fill in any two of moles, concentration and volume. Add a formula and mass to go from grams.</p>
+        <div class="lrow"><div><label for="sn">Moles n (mol)</label><input id="sn" type="number" step="any" min="0"></div><div><label for="sc">Concentration c (mol L⁻¹)</label><input id="sc" type="number" step="any" min="0"></div><div><label for="sv">Volume V (mL)</label><input id="sv" type="number" step="any" min="0" value="50.0"></div></div>
+        <div class="lrow"><div><label for="sf">Formula, optional</label><input id="sf" value="CuSO4" spellcheck="false"></div><div><label for="sm">Mass m (g), optional</label><input id="sm" type="number" step="any" min="0" value="10.5"></div></div><div id="sout"></div>
+        <h3 style="margin-top:22px">Dilution: c₁V₁ = c₂V₂</h3><p class="lead">Leave one box empty to find it. Volumes in the same units (mL).</p>
+        <div class="lrow"><div><label for="d1">c₁ (mol L⁻¹)</label><input id="d1" type="number" step="any" value="6"></div><div><label for="d2">V₁ (mL)</label><input id="d2" type="number" step="any"></div><div><label for="d3">c₂ (mol L⁻¹)</label><input id="d3" type="number" step="any" value="1"></div><div><label for="d4">V₂ (mL)</label><input id="d4" type="number" step="any" value="500"></div></div><div id="dout"></div></div>`;
+      const go = () => {
+        const g = id => { const v = parseFloat($('#' + id).value); return v > 0 ? v : null; };
+        let n = g('sn'), c = g('sc'), vml = g('sv'), m = g('sm'); const f = $('#sf').value.trim(); let M = null, lines = [];
+        try { if (f) M = molar(f); } catch (e) { M = null; }
+        if (m && M && !n) { n = m / M; lines.push(`n = m ÷ M = ${m} ÷ ${M.toFixed(2)} = <b>${sf(n, 3)} mol</b>`); }
+        const V = vml ? vml / 1000 : null; if (vml) lines.push(`V = ${vml} mL ÷ 1000 = ${sf(V, 3)} L`);
+        if (n && V && !c) { c = n / V; lines.push(`c = n ÷ V = ${sf(n, 3)} ÷ ${sf(V, 3)} = <b>${sf(c, 3)} mol L⁻¹</b>`); }
+        else if (c && V && !n) { n = c * V; lines.push(`n = c × V = ${c} × ${sf(V, 3)} = <b>${sf(n, 3)} mol</b>`); if (M) lines.push(`m = n × M = ${sf(n, 3)} × ${M.toFixed(2)} = <b>${sf(n * M, 3)} g</b>`); }
+        else if (n && c && !V) { const v = n / c; lines.push(`V = n ÷ c = ${sf(n, 3)} ÷ ${c} = <b>${sf(v, 3)} L</b> (${sf(v * 1000, 3)} mL)`); }
+        $('#sout').innerHTML = `<div class="lout">${lines.length ? lines.map(l => `<p style="margin:0 0 4px">${l}</p>`).join('') : '<p>Enter two values.</p>'}</div>`;
+        const ds = ['d1', 'd2', 'd3', 'd4'].map(g), empty = ds.filter(x => x === null).length; let dt = '';
+        if (empty !== 1) dt = 'Leave exactly one box empty.';
+        else { const [c1, v1, c2, v2] = ds; if (c1 === null) dt = `c₁ = c₂V₂ ÷ V₁ = ${c2} × ${v2} ÷ ${v1} = <b>${sf(c2 * v2 / v1, 3)} mol L⁻¹</b>`; else if (v1 === null) dt = `V₁ = c₂V₂ ÷ c₁ = ${c2} × ${v2} ÷ ${c1} = <b>${sf(c2 * v2 / c1, 3)} mL</b>. Make up to ${v2} mL with ${sf(v2 - c2 * v2 / c1, 4)} mL of water.`; else if (c2 === null) dt = `c₂ = c₁V₁ ÷ V₂ = ${c1} × ${v1} ÷ ${v2} = <b>${sf(c1 * v1 / v2, 3)} mol L⁻¹</b>`; else dt = `V₂ = c₁V₁ ÷ c₂ = ${c1} × ${v1} ÷ ${c2} = <b>${sf(c1 * v1 / c2, 3)} mL</b>`; }
+        $('#dout').innerHTML = `<div class="lout"><p style="margin:0">${dt}</p></div>`;
+      };
+      ['sn', 'sc', 'sv', 'sf', 'sm', 'd1', 'd2', 'd3', 'd4'].forEach(id => $('#' + id).addEventListener('input', go)); go();
+    }
+  };
+  $$('#labTabs .chip').forEach(b => b.addEventListener('click', () => { cur = b.dataset.t; show(); }));
+  show();
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Ka pai!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = body => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Pair Up', desc: 'Memory match: key terms, formulae and units.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'mm', name: 'Molar Mass Mania', desc: 'Pick the correct molar mass, hydrates included.', icon: ICON('<path d="M6,36 H38 L32,16 H12 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="10" r="5" fill="#F2B705" stroke="currentColor" stroke-width="2"/>'), run: () => roundGame({ key: 'mm', title: 'Molar Mass Mania', intro: 'Multiply each atomic mass by its subscript, then add. Brackets multiply; hydrates add water.', items: MMQ }) },
+ { id: 'pc', name: 'Percent Picker', desc: 'Percentage by mass of an element in a compound.', icon: ICON('<circle cx="22" cy="22" r="16" fill="#2F6FED"/><path d="M22,22 V6 A16,16 0 0 1 37,27 Z" fill="#E5383B"/>'), run: () => roundGame({ key: 'pc', title: 'Percent Picker', intro: '(Atomic mass × number of atoms) ÷ M × 100.', items: PCQ }) },
+ { id: 'ef', name: 'Formula Finder', desc: 'Empirical and molecular formulae from data.', icon: ICON('<text x="2" y="28" font-size="18" font-weight="700" fill="currentColor">CH₂O</text>'), run: () => roundGame({ key: 'ef', title: 'Formula Finder', intro: '% ÷ Aᵣ, divide by the smallest, make whole numbers. Molecular: x = M ÷ EFM.', items: EFQ }) },
+ { id: 'hyd', name: 'Hydrate Hunter', desc: 'Find x in salt·xH₂O from crucible readings.', icon: ICON('<path d="M10,14 L14,34 H30 L34,14 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18,10 q-3,-5 0,-8 M24,10 q3,-5 0,-8" stroke="#2F6FED" stroke-width="2" fill="none"/>'), run: () => roundGame({ key: 'hyd', title: 'Hydrate Hunter', intro: 'Salt = anhydrous − crucible. Water = hydrated − anhydrous. Moles, then divide by n(salt).', items: HYDQ }) },
+ { id: 'conc', name: 'Concentration Station', desc: 'n, c, V and two-step problems with grams.', icon: ICON('<path d="M12,6 V16 L4,36 Q3,40 8,40 H36 Q41,40 40,36 L32,16 V6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8,30 H36 L38,36 H6 Z" fill="#2F6FED"/>'), run: () => roundGame({ key: 'conc', title: 'Concentration Station', intro: 'n = c × V with V in litres. Grams? Go through n = m ÷ M.', items: CONCQ }) },
+ { id: 'dil', name: 'Dilution Dash', desc: 'c₁V₁ = c₂V₂ in both directions.', icon: ICON('<path d="M6,10 V36 H18 V10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="8" y="22" width="8" height="12" fill="#2F6FED"/><path d="M24,10 V36 H40 V10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="26" y="14" width="12" height="20" fill="#7FB8FF"/>'), run: () => roundGame({ key: 'dil', title: 'Dilution Dash', intro: 'Moles stay the same: c₁V₁ = c₂V₂.', items: DILQ }) },
+ { id: 'speed', name: 'Mole Sprint', desc: '60 seconds of quick-fire questions.', icon: ICON('<circle cx="22" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V14 M22,24 L29,28" stroke="#E5383B" stroke-width="3"/><path d="M18,5 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'speed', title: 'Mole Sprint', intro: 'Quick-fire questions. You have 60 seconds: go!', items: SPEED, timed: 60 }) },
+ { id: 'synth', name: 'Calculation Escape Room', desc: 'Pick the right step of working to unlock each door.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Ka pai!', 'Tino pai!', 'Mole-tastic!', 'Avogadro would be proud!', 'Spot-on stoichiometry!', 'That’s a mole-in-one!'];
+const groans = ['Not quite.', 'Check your units: mL or L?', 'Multiply or divide? Check the triangle.', 'Close: check the subscripts.'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  const mix = it => { if (it.keep) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  let items = shuffle(cfg.items).map(mix), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items).map(mix)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Pair Up</h3><p class="lead">Turn over two cards at a time. Match each term, formula or unit with its partner in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">mol</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Like electrons in an orbital, these cards are happiest in pairs.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">mol</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.product : '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Calculation Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Get from <b>${room.start}</b> to <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> choose the working that gives <b>${st.product}</b>.</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right step of working opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That working wouldn’t give the value you need. Try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for the test.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your test practice answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+</script>
+</body>
+</html>
