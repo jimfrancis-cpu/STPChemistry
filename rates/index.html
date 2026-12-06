@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collision Course · Y11 Rates of Reaction Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(circle at 1px 1px, rgba(136,160,192,.28) 1.2px, transparent 0);background-size:26px 26px;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub,sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto;overflow:visible}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 14s linear infinite;transform-origin:75px 75px}
+  .benzo .ring.r2{animation-duration:19s;animation-direction:reverse}
+  .benzo .ring.r3{animation-duration:23s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.notes-layout>*,.mapwrap>*,.fc-wrap>*{min-width:0}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:20px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol .lab{font-size:13px;fill:var(--ink);font-weight:700}
+.mol .note{font-size:14px;fill:var(--ink)}
+.mol line,.mol path.b{stroke:var(--ink);stroke-width:2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .purple{fill:var(--hl)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+.obox{display:inline-flex;align-items:center;justify-content:center;width:2.3em;height:1.9em;border:2px solid var(--ink);margin-right:-2px;font-weight:700;background:var(--paper);letter-spacing:-.1em;vertical-align:middle}
+.obox.hot{background:var(--sulfur);color:#17233B}
+.orbrow{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.orbrow .el{font-family:var(--display);font-weight:800;min-width:2.4em}
+.orbrow .sub{display:inline-flex;align-items:center;white-space:nowrap}
+.orbrow .sl{font-size:.8rem;color:var(--muted);margin:0 2px 0 10px}
+.ie-el{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.ielist{font-family:var(--display);font-size:1.15rem;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.ielist span{border:2px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--paper2)}
+.ielist span i{font-style:normal;font-size:.75rem;color:var(--muted);margin-right:4px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* spectrum lab */
+.mapwrap{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:640px;width:100%;display:block}
+.mapsvg text{fill:var(--ink);font-family:var(--body);font-size:14px}
+.mapsvg .tiny{font-size:12px;fill:var(--muted)}
+.mapsvg .lvl{stroke:var(--ink);stroke-width:2}
+.mapsvg .lvl.inf{stroke-dasharray:6 5}
+.mapsvg .tr{cursor:pointer}
+.mapsvg .tr .v{stroke-width:3;fill:none}
+.mapsvg .tr .hit{stroke:transparent;stroke-width:18;fill:none}
+.mapsvg .tr.lim .v{stroke-dasharray:5 4}
+.mapsvg .tr:hover .v,.mapsvg .tr.sel .v{stroke-width:6}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.mapinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px}
+.mapinfo dt{color:var(--muted);font-size:.9rem}
+.mapinfo dd{margin:0;font-weight:700}
+.strip{background:#0b1220;border-radius:10px;display:block;width:100%;margin:6px 0}
+.calcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+.calcgrid label{font-weight:700;display:block;margin-bottom:4px}
+.calcgrid input{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.calcout{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.98rem}
+.calcout p{margin:0 0 4px}
+.swatch{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-2px;border:1px solid var(--line);margin-right:4px}
+
+
+.nuc{display:inline-flex;align-items:center;gap:1px;font-weight:700}
+.nuc>span{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.62em;line-height:1.05;font-weight:700}
+.nuc sup,.nuc sub{font-size:1em;line-height:1.05;vertical-align:baseline}
+.ptab{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+.pel{aspect-ratio:1;border:2px solid var(--line);border-radius:6px;background:var(--paper);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;min-width:0}
+.pel b{font-family:var(--display);font-size:clamp(.62rem,1.6vw,1.05rem)}
+.pel i{font-style:normal;font-size:clamp(.5rem,1vw,.7rem);color:var(--muted)}
+.pel.s{border-top:5px solid var(--oxygen)}.pel.p{border-top:5px solid var(--nitrogen)}.pel.d{border-top:5px solid var(--sulfur)}
+.pel[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.pel[aria-pressed="true"] i{color:var(--paper)}
+.cfgbig{font-family:var(--display);font-size:clamp(1.25rem,3.2vw,1.9rem);font-weight:600;line-height:1.3;margin:2px 0 10px;word-break:break-word}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.kv span{display:block;font-size:.82rem;color:var(--muted)}.kv b{font-family:var(--display);font-size:1.3rem}
+.scroll{overflow-x:auto}
+
+.e20{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:8px}
+.e20 span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:.85rem;text-align:center}.e20 b{display:block;font-family:var(--display);font-size:1.05rem}
+.lewisgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.lewisgrid svg{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.testrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.testrow .figure{text-align:center}.testrow svg{max-height:200px;display:block;margin:0 auto 6px}
+.tubes svg{display:block;margin:0 auto}
+.labpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+.labpick h4{margin-bottom:8px}.grp{font-size:.82rem;color:var(--muted);font-weight:700;margin:8px 0 4px}
+.tubes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.tubes .figure{text-align:center;margin:0}.tubes svg{max-height:220px}
+.eqbig{font-family:var(--display);font-size:clamp(1.15rem,2.8vw,1.7rem);font-weight:600;line-height:1.35;margin:2px 0 10px;word-break:break-word}
+.kind{display:inline-block;font-family:var(--display);font-weight:800;font-size:1.2rem;padding:4px 14px;border-radius:999px;color:#fff}
+@media (prefers-reduced-motion:no-preference){.bub{animation:rise 1.8s linear infinite;transform-box:fill-box}@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-110px);opacity:0}}}
+@media (max-width:700px){.labpick{grid-template-columns:1fr}.tubes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.ratelab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.ctrls label{display:block;font-weight:700;margin:10px 0 4px}.ctrls input[type=range]{width:100%;accent-color:var(--oxygen);height:28px}
+#rsim{width:100%;height:auto;border:2px solid var(--ink);border-radius:14px;background:var(--paper2);display:block}
+.dilgrid{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:10px}.dilgrid label{font-weight:700;display:block}.dilgrid input{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;width:140px;background:var(--paper);color:var(--ink)}
+@media (max-width:800px){.ratelab{grid-template-columns:1fr}}
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FED"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Collision Course home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="22" r="9" fill="#2F6FED" stroke="currentColor" stroke-width="2"/><circle cx="29" cy="22" r="9" fill="#E5383B" stroke="currentColor" stroke-width="2"/><path d="M21,6 l2,6 5,-3 -2,5 6,1 -5,3" fill="none" stroke="#F2B705" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      Collision Course
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#lab">Rate lab</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Test practice</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All Year 11 Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Faster, faster, collide!
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,11 C10,-4 20,26 30,11 S50,-4 60,11 S80,26 90,11 S110,-4 120,11 S140,26 150,11 S170,-4 180,11 S200,26 210,11 S230,-4 240,11 S260,26 270,11 S290,-4 300,11 S320,26 330,11 S350,-4 360,11 S380,26 390,11 S410,-4 420,11" fill="none" stroke="#E5383B" stroke-width="4"/></svg>
+      </h1>
+      <p class="lede">Revision for Year 11 Chemistry: Rates of Reaction. Collision theory, activation energy, the four factors (concentration, surface area, temperature and catalysts), rate graphs, and everything you need for the rates internal investigation. Read the notes, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Dash, a speedy cartoon particle wearing safety goggles">
+        <g class="ring r2" style="transform-origin:75px 80px"><path d="M8,60 H34 M2,80 H30 M10,100 H34" stroke="#F2B705" stroke-width="5" stroke-linecap="round"/></g>
+        <circle cx="84" cy="80" r="46" fill="#F28C28" stroke="#17233B" stroke-width="5"/>
+        <path d="M44,58 Q84,20 124,58" fill="#E5383B" stroke="#17233B" stroke-width="4"/>
+        <path d="M80,30 V50" stroke="#fff" stroke-width="6"/>
+        <path d="M46,72 Q84,64 122,72" stroke="#2F6FED" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="71" cy="76" r="11" fill="#DDEBFF" stroke="#2F6FED" stroke-width="4"/><circle cx="97" cy="76" r="11" fill="#DDEBFF" stroke="#2F6FED" stroke-width="4"/>
+        <circle cx="74" cy="77" r="4" fill="#17233B"/><circle cx="100" cy="77" r="4" fill="#17233B"/>
+        <path d="M70,98 q14,12 28,0" stroke="#17233B" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="84" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif">Eₖ ≥ Eₐ</text>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Multiple choice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Test practice</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. The sections follow your Rates of Reaction write-on notes, worksheet, internal assessment guide and slides.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-lab">
+  <h2>Rate lab</h2>
+  <p class="lead">Zinc + hydrochloric acid, as in the table in your notes. Change one variable at a time, run it, and compare the curves. The times are worked out from your notes’ six experiments, so press the experiment buttons to replay them.</p>
+  <div class="panel">
+    <div class="ratelab">
+      <div class="ctrls">
+        <label for="rc">Concentration of HCl: <b id="rcv"></b></label><input id="rc" type="range" min="0.5" max="4" step="0.5" value="1">
+        <label for="rt">Temperature of acid: <b id="rtv"></b></label><input id="rt" type="range" min="20" max="70" step="5" value="25">
+        <p class="grp">Zinc</p><div class="chips" id="rsa"></div>
+        <p class="grp">Mass of zinc</p><div class="chips" id="rm"></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700"><input type="checkbox" id="rcat" style="width:18px;height:18px"> Add a catalyst (copper(II) sulfate)</label>
+        <div class="row" style="margin-top:14px"><button class="btn primary" id="rrun">▶ Run</button><button class="btn small" id="rclear">Clear graph</button></div>
+        <p class="grp">Your notes’ experiments</p><div class="chips" id="rpre"></div>
+      </div>
+      <div><canvas id="rsim" width="560" height="300" aria-label="Animated particles: acid particles colliding with zinc"></canvas>
+        <div class="kv" id="rstats"></div></div>
+    </div>
+    <div class="figure" style="margin-top:12px" id="rgraph"></div>
+  </div>
+  <div class="panel" style="margin-top:22px" id="dilPanel"></div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Twenty-four multiple-choice questions covering rates theory, graphs and the investigation. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Test practice</h2>
+  <p class="lead">Structured questions with marks, based on your rates worksheet, the zinc table and the internal investigation. Write your answer first, then reveal the marking guide and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Collision Course is a revision resource for St Peter’s Diploma Year 11 Chemistry: Rates of Reaction. It follows the unit’s write-on notes, worksheet, internal assessment guide and slides. The Rate lab is a model fitted to the zinc data in your notes, not a real experiment. Always follow your teacher’s safety instructions in the lab.</div>
+</footer>
+<script>
+/* ===================== helpers ===================== */
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const ball = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${c};stroke:var(--ink);stroke-width:2"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .28}" style="fill:#fff;opacity:.45"/>`;
+
+/* ===================== rate model (fits the zinc table in your notes) ===================== */
+const SA = { foil: [1, 'foil'], granules: [1.35, 'granules'], powder: [1.73, 'powder'] };
+const ZN = { base: 190, EaR: 5700, cat: 3 };
+function tFinish(c, tempC, sa, cat) { return ZN.base / c * Math.exp(ZN.EaR * (1 / (tempC + 273) - 1 / 298)) / SA[sa][0] / (cat ? ZN.cat : 1); }
+const ZTABLE = [[1, 1.0, 25, 'foil', 190], [2, 1.0, 25, 'powder', 110], [3, 1.0, 35, 'powder', 60], [4, 1.0, 50, 'powder', 25], [5, 2.0, 50, 'powder', 13], [6, 4.0, 50, 'powder', 6]];
+
+/* ===================== drawings ===================== */
+function axes(x0, y0, w, h, xl, yl) {
+  return `<path d="M${x0},${y0 - h} V${y0} H${x0 + w}" style="fill:none;stroke:var(--ink);stroke-width:2"/>` + T(x0 + w / 2, y0 + 32, xl, 'tiny', 'middle') + `<text x="${x0 - 48}" y="${y0 - h / 2}" class="tiny" text-anchor="middle" transform="rotate(-90 ${x0 - 48} ${y0 - h / 2})">${yl}</text>`;
+}
+/* energy profile: Ea humps */
+function profileSVG(o) {
+  const x0 = 70, y0 = 220, R = 150, P = o.endo ? 110 : 180;
+  let b = axes(x0, y0, 330, 200, 'reaction progress', 'energy');
+  const hump = (peak, dash, col) => `<path d="M${x0 + 10},${R} H${x0 + 70} C${x0 + 120},${R} ${x0 + 130},${peak} ${x0 + 165},${peak} C${x0 + 200},${peak} ${x0 + 210},${P} ${x0 + 260},${P} H${x0 + 320}" style="fill:none;stroke:${col};stroke-width:3.5${dash ? ';stroke-dasharray:7 5' : ''}"/>`;
+  b += hump(50, false, 'var(--ink)');
+  if (o.cat) b += hump(105, true, 'var(--hl)');
+  b += T(x0 + 40, R - 10, 'reactants', 'lab', 'middle') + T(x0 + 290, P + 22, 'products', 'lab', 'middle');
+  b += `<path d="M${x0 + 165},${R} V58" style="stroke:var(--oxygen);stroke-width:2.5;fill:none" marker-end="url(#ah)"/>` + `<line x1="${x0 + 80}" y1="${R}" x2="${x0 + 200}" y2="${R}" style="stroke:var(--muted);stroke-dasharray:3 3"/>` + T(x0 + 175, 100, 'Eₐ', 'lab');
+  if (o.cat) b += `<path d="M${x0 + 140},${R} V112" style="stroke:var(--hl);stroke-width:2.5;fill:none"/>` + T(x0 + 100, 128, 'lower Eₐ', 'lab', 'end').replace('class="lab"', 'class="lab" style="fill:var(--hl)"');
+  (o.text || []).forEach((t, i) => { b += T(430, 70 + i * 22, t, 'note'); });
+  return SV(620, 262, b, 'Energy profile');
+}
+/* particle box */
+function boxSVG(x, n, seed, label, hits) {
+  let b = `<rect x="${x}" y="30" width="200" height="160" rx="10" style="fill:var(--paper2);stroke:var(--ink);stroke-width:2"/>`;
+  let s = seed; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) { const px = x + 18 + rnd() * 164, py = 48 + rnd() * 124; b += ball(px.toFixed(1), py.toFixed(1), 8, i % 2 ? 'var(--nitrogen)' : 'var(--oxygen)'); }
+  for (let i = 0; i < (hits || 0); i++) { const px = x + 30 + rnd() * 140, py = 60 + rnd() * 100; b += `<path d="M${px},${py - 11} l3,7 8,1 -6,5 2,8 -7,-4 -7,4 2,-8 -6,-5 8,-1z" style="fill:var(--sulfur);stroke:#9A6B00"/>`; }
+  b += T(x + 100, 214, label, 'lab', 'middle');
+  return b;
+}
+/* energy bars for temperature */
+function energyBars(vals, ea, label) {
+  let b = `<line x1="40" y1="${200 - ea}" x2="560" y2="${200 - ea}" style="stroke:var(--oxygen);stroke-width:2.5;stroke-dasharray:7 5"/>` + T(560, 196 - ea, 'activation energy, Eₐ', 'lab', 'end').replace('class="lab"', 'class="lab" style="fill:var(--oxygen)"');
+  vals.forEach((v, i) => { const x = 60 + i * 48, ok = v >= ea; b += `<rect x="${x}" y="${200 - v}" width="30" height="${v}" rx="4" style="fill:${ok ? 'var(--chlorine)' : 'var(--line)'};stroke:var(--ink);stroke-width:1.5"/>` + ball(x + 15, 216, 8, ok ? 'var(--chlorine)' : '#9AA6B8'); });
+  const n = vals.filter(v => v >= ea).length;
+  b += T(40, 22, label, 'small') + T(560, 22, `${n} of ${vals.length} can react`, 'lab', 'end');
+  return SV(600, 236, b, 'Particle energies compared with the activation energy');
+}
+/* cube surface area */
+function cubesSVG(split) {
+  let b = '';
+  const cube = (x, y, s, hot) => `<path d="M${x},${y} l${s},0 l0,${s} l-${s},0z" style="fill:${hot ? '#7FE0A8' : '#C9D0DA'};stroke:var(--ink);stroke-width:1.5"/><path d="M${x},${y} l${s * .4},-${s * .4} l${s},0 l-${s * .4},${s * .4}z" style="fill:${hot ? '#A8F0C6' : '#E2E6EC'};stroke:var(--ink);stroke-width:1.5"/><path d="M${x + s},${y} l${s * .4},-${s * .4} l0,${s} l-${s * .4},${s * .4}z" style="fill:${hot ? '#4CC487' : '#9AA6B8'};stroke:var(--ink);stroke-width:1.5"/>`;
+  if (!split) { b += cube(90, 70, 110) + T(160, 230, 'one 2 cm cube', 'lab', 'middle') + T(340, 90, 'Surface area = 6 faces × (2 × 2)', 'note') + T(340, 116, '= 24 cm²', 'green'); }
+  else { [[60, 60], [150, 60], [60, 140], [150, 140], [100, 40], [190, 40], [100, 120], [190, 120]].forEach(([x, y], i) => { b += cube(x, y, 55, true); }); b += T(160, 230, 'eight 1 cm cubes (same mass)', 'lab', 'middle') + T(340, 90, 'Surface area = 8 × 6 × (1 × 1)', 'note') + T(340, 116, '= 48 cm²: doubled!', 'green') + T(340, 160, 'Same amount of solid, but twice', 'note') + T(340, 182, 'as many particles exposed.', 'note'); }
+  return SV(600, 246, b, 'Crushing a cube increases its surface area');
+}
+/* gas volume graph */
+const WS1 = [[0, 0], [1, 22], [2, 34], [3, 39], [4, 40], [5, 40], [6, 40]];
+function gasGraph(o) {
+  const x0 = 70, y0 = 220, X = t => x0 + t * 70, Y = v => y0 - v * 4.4;
+  let b = axes(x0, y0, 440, 200, 'time (min)', 'volume of hydrogen (mL)');
+  [0, 1, 2, 3, 4, 5, 6].forEach(t => { b += L(X(t), y0, X(t), y0 + 5) + T(X(t), y0 + 18, t, 'tiny', 'middle'); });
+  [10, 20, 30, 40].forEach(v => { b += `<line x1="${x0}" y1="${Y(v)}" x2="${x0 + 440}" y2="${Y(v)}" style="stroke:var(--line)"/>` + T(x0 - 8, Y(v) + 4, v, 'tiny', 'end'); });
+  const curve = (pts, col, dash) => `<path d="M${pts.map(([t, v]) => X(t) + ',' + Y(v)).join(' L')}" style="fill:none;stroke:${col};stroke-width:3.5;stroke-linejoin:round${dash ? ';stroke-dasharray:7 5' : ''}"/>`;
+  if (o.hot) b += curve([[0, 0], [0.5, 22], [1, 34], [1.5, 39], [2, 40], [6, 40]], 'var(--oxygen)', true) + T(X(1.6), Y(44), 'higher temperature', 'lab').replace('class="lab"', 'class="lab" style="fill:var(--oxygen)"');
+  b += curve(WS1, 'var(--nitrogen)');
+  WS1.forEach(([t, v]) => { b += `<circle cx="${X(t)}" cy="${Y(v)}" r="4.5" style="fill:var(--paper);stroke:var(--nitrogen);stroke-width:2.5"/>`; });
+  if (o.tangent) b += `<path d="M${X(0)},${Y(0)} L${X(1)},${Y(22)}" style="stroke:var(--chlorine);stroke-width:3;stroke-dasharray:5 4"/>` + T(X(1.1), Y(15), 'first minute: 22 mL ÷ 1 min = 22 mL min⁻¹', 'lab').replace('class="lab"', 'class="lab" style="fill:var(--chlorine)"');
+  if (o.flat) b += `<rect x="${X(4)}" y="${Y(46)}" width="${X(6) - X(4)}" height="${Y(36) - Y(46)}" rx="6" style="fill:none;stroke:var(--hl);stroke-width:2.5;stroke-dasharray:5 4"/>` + T(X(5), Y(48), 'flat: reaction finished', 'lab', 'middle').replace('class="lab"', 'class="lab" style="fill:var(--hl)"');
+  (o.text || []).forEach((t, i) => { b += T(x0 + 230, Y(18) + i * 20, t, 'note'); });
+  return SV(560, 262, b, 'Volume of hydrogen against time');
+}
+/* marble chip mass-loss graph (axis read as 32.7 to 33.2 g) */
+const MARBLE = [[0, 33.20], [0.5, 32.985], [1, 32.90], [2, 32.83], [2.5, 32.81], [3, 32.80], [3.5, 32.795], [4, 32.795]];
+function massGraph(o) {
+  const x0 = 80, y0 = 220, X = t => x0 + t * 105, Y = m => y0 - (m - 32.7) * 380;
+  let b = axes(x0, y0, 440, 200, 'time (min)', 'mass of dish and contents (g)');
+  [0, 1, 2, 3, 4].forEach(t => { b += L(X(t), y0, X(t), y0 + 5) + T(X(t), y0 + 18, t, 'tiny', 'middle'); });
+  [32.8, 32.9, 33.0, 33.1, 33.2].forEach(m => { b += `<line x1="${x0}" y1="${Y(m)}" x2="${x0 + 440}" y2="${Y(m)}" style="stroke:var(--line)"/>` + T(x0 - 8, Y(m) + 4, m.toFixed(1), 'tiny', 'end'); });
+  const pts = MARBLE.map(([t, m]) => [X(t), Y(m)]);
+  if (o.cold) b += `<path d="M${X(0)},${Y(33.2)} C${X(1)},${Y(33.0)} ${X(2.5)},${Y(32.86)} ${X(4)},${Y(32.80)}" style="fill:none;stroke:var(--nitrogen);stroke-width:3;stroke-dasharray:7 5"/>` + T(X(2.6), Y(32.93), 'chilled acid', 'lab').replace('class="lab"', 'class="lab" style="fill:var(--nitrogen)"');
+  if (o.powder) b += `<path d="M${X(0)},${Y(33.2)} C${X(0.25)},${Y(32.9)} ${X(0.6)},${Y(32.8)} ${X(1.2)},${Y(32.795)} H${X(4)}" style="fill:none;stroke:var(--oxygen);stroke-width:3;stroke-dasharray:7 5"/>` + T(X(0.75), Y(32.76), 'powder', 'lab').replace('class="lab"', 'class="lab" style="fill:var(--oxygen)"');
+  b += `<path d="M${pts.map(p => p.join(',')).join(' L')}" style="fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round"/>`;
+  pts.forEach(p => { b += `<circle cx="${p[0]}" cy="${p[1]}" r="4" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>`; });
+  return SV(560, 262, b, 'Mass of dish and contents against time');
+}
+/* time vs concentration and rate vs concentration */
+function concGraphs() {
+  let b = '';
+  b += `<g>${axes(60, 200, 200, 160, 'concentration', 'time to finish (s)')}<path d="M75,50 C110,140 160,175 255,185" style="fill:none;stroke:var(--nitrogen);stroke-width:3.5"/>${T(160, 20, 'time goes DOWN', 'lab', 'middle')}</g>`;
+  b += `<g>${axes(360, 200, 200, 160, 'concentration', 'rate (1 ÷ time)')}<path d="M362,195 L555,55" style="fill:none;stroke:var(--chlorine);stroke-width:3.5"/>${T(460, 20, 'rate goes UP', 'lab', 'middle')}</g>`;
+  return SV(600, 240, b, 'Time and rate against concentration');
+}
+/* method flow */
+const methodFlow = `<div class="steps"><span class="cmpd">Prepare: measure volumes and mass accurately</span><span class="ar">→</span><span class="cmpd">React: combine and start the timer immediately</span><span class="ar">→</span><span class="cmpd">Observe: cross disappears or bubbles stop</span><span class="ar">→</span><span class="cmpd got">Repeat: 3 trials, then average</span></div>`;
+
+/* ===================== step-through animations ===================== */
+const MECH = {
+  coll: { title: 'Collision theory: the miss, the bunt and the snap', frames: [
+    { svg: SV(640, 220, ball(150, 110, 34, 'var(--nitrogen)') + ball(330, 110, 34, 'var(--oxygen)') + `<path d="M200,70 L270,92" style="stroke:var(--muted);stroke-width:3" marker-end="url(#ahg)"/>` + T(300, 190, 'Particles must collide. No collision, no reaction.', 'note', 'middle'), 'Particles approach'), cap: 'Reactant particles move about randomly. A reaction can only happen when they <b>collide</b>.' },
+    { svg: SV(640, 220, ball(220, 80, 34, 'var(--nitrogen)') + ball(300, 150, 34, 'var(--oxygen)') + `<path d="M180,40 L150,20 M340,190 L380,206" style="stroke:var(--muted);stroke-width:3" marker-end="url(#ahg)"/>` + T(420, 90, 'THE MISS', 'small') + T(420, 116, 'wrong orientation', 'note') + T(420, 138, 'no reaction', 'note'), 'Wrong orientation'), cap: 'They must collide in the <b>correct orientation</b> (the right parts must meet). A glancing blow at the wrong angle: no reaction.' },
+    { svg: SV(640, 220, ball(240, 110, 34, 'var(--nitrogen)') + ball(306, 110, 34, 'var(--oxygen)') + `<path d="M200,80 L170,60 M346,80 L376,60 M200,140 L170,160 M346,140 L376,160" style="stroke:var(--muted);stroke-width:3" marker-end="url(#ahg)"/>` + T(420, 90, 'THE BUNT', 'small') + T(420, 116, 'not enough energy', 'note') + T(420, 138, 'bounce apart: no reaction', 'note'), 'Insufficient energy'), cap: 'They must collide with <b>enough kinetic energy</b> to equal or exceed the <b>activation energy</b> (Eₖ ≥ Eₐ), the minimum energy needed to break bonds. Too gentle: they just bounce off.' },
+    { svg: SV(640, 220, ball(230, 110, 34, 'var(--nitrogen)') + `<path d="M270,70 l14,30 30,-14 -14,30 30,14 -30,14 14,30 -30,-14 -14,30 -14,-30 -30,14 14,-30 -30,-14 30,-14 -14,-30 30,14z" style="fill:var(--sulfur);stroke:#9A6B00;stroke-width:2"/>` + ball(330, 110, 34, 'var(--hl)') + T(420, 90, 'THE SNAP', 'small') + T(420, 116, 'right way + enough energy', 'note') + T(420, 138, 'successful collision!', 'note').replace('class="note"', 'class="note" style="fill:var(--chlorine);font-weight:700"'), 'Successful collision'), cap: 'Collide + correct orientation + enough energy = an <b>effective (successful) collision</b>: bonds break and products form. <b>The more frequent the successful collisions, the faster the rate.</b>' }
+  ] },
+  conc: { title: 'Concentration: the crowded room', frames: [
+    { svg: SV(600, 230, boxSVG(60, 6, 7, 'low concentration (air ≈ 20 % O₂)', 1) + boxSVG(340, 24, 11, 'high concentration (pure O₂)', 5) + `<path d="M272,110 H328" style="stroke:var(--ink);stroke-width:3" marker-end="url(#ah)"/>`, 'Low and high concentration'), cap: 'Higher concentration means <b>more reactant particles in a given volume</b>. Particles are closer together, so they collide <b>more frequently</b>.' },
+    { svg: SV(600, 230, boxSVG(60, 12, 3, '50 mL of 1 mol L⁻¹ acid', 2) + boxSVG(340, 12, 5, '100 mL of 1 mol L⁻¹ acid…', 2).replace('<rect x="340" y="30" width="200" height="160"', '<rect x="340" y="30" width="200" height="160" style="fill:var(--paper2);stroke:var(--ink);stroke-width:2"/><rect x="340" y="30" width="200" height="160" style="opacity:0"') + T(440, 232, 'same crowding, so same rate', 'tiny', 'middle'), 'More volume is not higher concentration'), cap: 'Careful: just adding <b>more</b> of the same solution does <b>not</b> increase the rate: the particles are no more crowded. It only makes more product. Rate depends on collisions <b>in a given volume per unit time</b>.' }
+  ] },
+  sa: { title: 'Surface area: exposing the interior', frames: [
+    { svg: cubesSVG(false), cap: 'Only particles on the <b>surface</b> of a solid can be hit by the other reactant.' },
+    { svg: cubesSVG(true), cap: 'Crushing or grinding exposes <b>new surfaces</b>. More particles are available, so collisions are <b>more frequent</b> and the rate increases. Powdered marble reacts much faster than chips.' }
+  ] },
+  temp: { title: 'Temperature: the double threat', frames: [
+    { svg: energyBars([30, 55, 80, 45, 120, 60, 35, 70, 100, 50], 110, 'Cold: particles move slowly'), cap: 'Each bar is one particle’s kinetic energy. At a low temperature only a few particles have energy above the activation energy line.' },
+    { svg: energyBars([70, 115, 140, 90, 160, 125, 80, 130, 150, 112], 110, 'Hot: particles move faster'), cap: 'Heating gives particles more kinetic energy. <b>Two effects</b>: they move faster and collide <b>more frequently</b>, and many more collisions have energy ≥ Eₐ, so more are <b>successful</b>. That is why temperature has the biggest effect.' }
+  ] },
+  cat: { title: 'Catalysts: the shortcut', frames: [
+    { svg: profileSVG({ text: ['The hump is the activation', 'energy: an energy hill the', 'reactants must climb over', 'before products can form.'] }), cap: 'Without a catalyst, colliding particles need at least the activation energy, Eₐ, to react.' },
+    { svg: profileSVG({ cat: true, text: ['A catalyst provides an', 'alternative pathway with a', 'lower activation energy.', 'More collisions are successful.', 'The catalyst is not used up.'] }), cap: 'A <b>catalyst</b> takes part in the reaction but is <b>not used up</b>. It provides an <b>alternative pathway with a lower Eₐ</b>, so a greater proportion of collisions are successful. It does not change the amount of product.' }
+  ] },
+  graph: { title: 'Reading a rate graph (Worksheet question 1)', frames: [
+    { svg: gasGraph({ text: ['Magnesium + excess', 'hydrochloric acid'] }), cap: 'Volume of hydrogen collected against time. Plot the points and draw a smooth curve of best fit through them.' },
+    { svg: gasGraph({ tangent: true }), cap: 'The <b>steeper</b> the curve, the <b>faster</b> the rate. In the first minute 22 mL of gas formed: rate = 22 ÷ 1 = <b>22 mL min⁻¹</b>. The start is fastest because the reactant concentrations are highest.' },
+    { svg: gasGraph({ flat: true }), cap: 'The curve gets less steep as reactants are used up, and goes <b>flat</b> when the reaction stops: after <b>4 minutes</b> here. The magnesium has run out, so the final volume is 40 mL.' },
+    { svg: gasGraph({ hot: true }), cap: 'Hotter, same amounts: the curve is <b>steeper</b> and finishes sooner, but levels off at the <b>same final volume</b>, because the same mass of magnesium reacts.' }
+  ] },
+  marble: { title: 'Mass-loss graph: marble chips and acid', frames: [
+    { svg: massGraph({}), cap: 'The mass falls because carbon dioxide gas escapes. It falls fastest between 0 and 1 minute, then levels off as the acid is used up.' },
+    { svg: massGraph({ cold: true }), cap: 'Chilled acid: particles have less kinetic energy, so fewer, less successful collisions. The curve is <b>less steep</b> but ends at the <b>same mass</b>.' },
+    { svg: massGraph({ powder: true }), cap: 'Powdered chips: larger surface area, so more frequent collisions. The curve is <b>steeper</b> and flattens sooner at the <b>same final mass</b>.' }
+  ] }
+};
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'rate', code: '§1', level: 'Theory', color: 'var(--oxygen)', title: 'What is rate of reaction?', blurb: 'Fast and slow reactions, ways to measure rate, and why reactions slow down.',
+  quick: `<ul>
+<li>The <b>rate of a chemical reaction</b> describes how fast or slow it is: how quickly a reactant is used up or a product is formed.</li>
+<li>Fast: vinegar + baking soda (seconds), combustion. Slow: concrete setting (hours). Very slow: rusting (weeks or years).</li>
+<li>Ways to measure rate: how fast a <b>colour change</b> happens; the <b>volume of gas</b> produced over time; the <b>decrease in mass</b> as a gas escapes; a <b>change in pH</b> for a neutralisation.</li>
+<li>Example: magnesium + hydrochloric acid → magnesium chloride + hydrogen. We see bubbles; as the reaction slows, the bubbles slow; when they stop, the reaction has finished.</li>
+<li><b>The shorter the time</b> for the magnesium to disappear (with plenty of acid) or for the bubbles to stop, <b>the faster the rate</b>.</li>
+<li><b>Sandpaper the metal first</b>: the oxide coating on the surface can prevent or slow the reaction.</li>
+<li>Metals do <b>not</b> dissolve in acids: they <b>react</b> and disappear.</li>
+<li>Reactions <b>slow down over time</b> (and eventually stop) because the concentrations of the reactants decrease as they are used up.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Measure…</th><th>Use it when…</th><th>Example</th></tr>
+<tr><td>Time for a colour change or a cross to disappear</td><td>a reactant or product is coloured or cloudy</td><td>sodium thiosulfate + HCl goes cloudy (sulfur)</td></tr>
+<tr><td>Volume of gas over time</td><td>a product is a gas</td><td>Mg + HCl → hydrogen, collected in a gas syringe</td></tr>
+<tr><td>Decrease in mass over time</td><td>a gas escapes from an open flask on a balance</td><td>marble chips + HCl → CO₂ escapes</td></tr>
+<tr><td>Change in pH</td><td>a neutralisation reaction</td><td>acid + alkali, with a pH meter</td></tr>
+<tr><td>Time for a solid to disappear</td><td>a metal reacts with excess acid</td><td>zinc or magnesium in HCl</td></tr></table></div>
+<div class="figure">${gasGraph({ text: ['steep = fast', 'flat = finished'] })}<figcaption>Worksheet question 1: the reaction is fastest at the start and stops after about 4 minutes.</figcaption></div>`,
+  simple: `Rate is just speed for chemistry. A fast reaction is a sprinter (fizzing baking soda); a slow one is a snail (a rusting gate). To measure the speed you watch something change: bubbles pile up, mass drops, or a colour appears. Like a runner getting tired, reactions are quickest at the start and slow down as they run out of reactants.`,
+  hooks: ['<b>Shorter time = faster rate.</b> Say it every time.', 'Steep graph = <b>sprint</b>; flat graph = <b>finish line</b>.', 'Metals don’t dissolve, they <b>disappear</b> (react).', '<b>Sand it first</b>: oxide off, reaction on.', 'Joke: I tried to write a joke about rates of reaction, but it took <b>far too long</b> to get going.'],
+  traps: ['A longer time means a <b>slower</b> rate, not a faster one.', 'Don’t say a metal “dissolves” in acid: it reacts.', 'Reactions slow down because reactant concentration falls, not because the particles get tired.', 'Rate has units such as mL min⁻¹ or g s⁻¹.', 'Forgetting to clean the oxide layer off a metal makes results unreliable.'],
+  practice: [['Give three ways to measure the rate of a reaction.', 'Any three: time for a colour change; volume of gas over time; loss of mass over time; change in pH; time for a solid to disappear.'], ['Why is magnesium ribbon sandpapered before it reacts with acid?', 'To remove the magnesium oxide coating, which would slow or prevent the reaction.'], ['Why does the rate of a reaction decrease over time?', 'Reactants are used up, so their concentration falls and collisions become less frequent.'], ['Reaction A finishes in 30 s and reaction B in 90 s. Which is faster?', 'A: the shorter the time, the faster the rate.']],
+  summary: 'Rate is how fast reactants are used up or products formed. Measure colour change, gas volume, mass loss or pH. Shorter time means faster rate. Reactions slow as reactants are used up.' },
+
+{ id: 'coll', code: '§2', level: 'Theory', color: 'var(--nitrogen)', title: 'Collision theory and activation energy', blurb: 'Collide, the right orientation, enough energy: effective collisions and activation energy.',
+  quick: `<ul>
+<li>A reaction occurs when reactant particles <b>collide</b>, but not every collision causes a reaction.</li>
+<li>For a reaction, particles must: (1) <b>collide</b>; (2) collide in the <b>correct orientation</b>; (3) collide with <b>enough kinetic energy</b> to equal or exceed the activation energy (Eₖ ≥ Eₐ).</li>
+<li><b>Activation energy (Eₐ)</b>: the minimum amount of energy needed for a reaction to be successful: the energy needed to break bonds in the reacting particles so products can form.</li>
+<li>A collision with enough energy and the correct orientation is an <b>effective (successful) collision</b>.</li>
+<li><b>The more frequently effective collisions occur in a given volume, the faster the rate.</b></li>
+<li>Rate depends on two things: the <b>frequency</b> of collisions and the <b>success rate</b> (the proportion with enough energy).</li></ul>`,
+  visual: `<div data-mech="coll"></div><div class="figure">${profileSVG({ text: ['Eₐ is the energy hill', 'the particles must climb', 'for a collision to work.'] })}</div>`,
+  simple: `Reacting is like a high five. You have to meet (collide), line your hands up (orientation) and slap hard enough to make a sound (enough energy). Miss, or tap too gently, and nothing happens. The activation energy is the minimum slap strength. The more good high fives per second, the faster the reaction.`,
+  hooks: ['Three must-haves: “<b>Collide, Correctly, with Clout</b>”.', 'Rate = <b>how often</b> × <b>how successful</b>.', '<b>Eₖ ≥ Eₐ</b>: kinetic energy must beat the activation energy.', 'Successful collision = <b>“the snap”</b>; the miss and the bunt don’t count.', 'Joke: two particles collide. One says, “Are you OK?” The other says, “Yes, but I’m not feeling very <b>activated</b> today.”'],
+  traps: ['“More collisions” is not enough: say <b>more frequent successful collisions</b> (per unit time, in a given volume).', 'Activation energy is a minimum energy, not the energy released.', 'Particles bounce off if the collision is too gentle or at the wrong angle.', 'All three conditions are needed.', 'Catalysts and temperature change the success rate; concentration and surface area change the frequency.'],
+  practice: [['State the three conditions for a successful collision.', 'Particles must collide, in the correct orientation, with energy greater than or equal to the activation energy.'], ['Define activation energy.', 'The minimum energy colliding particles need for a reaction to occur (to break bonds in the reactants).'], ['What decides the overall rate of reaction?', 'The frequency of successful (effective) collisions.'], ['Two particles collide in the right orientation but bounce apart. Why?', 'They did not have enough kinetic energy to reach the activation energy.']],
+  summary: 'Particles must collide, in the correct orientation, with energy ≥ Eₐ. Eₐ is the minimum energy to break bonds. Rate = frequency of successful collisions.' },
+
+{ id: 'conc', code: '§3', level: 'Factors', color: 'var(--hl)', title: 'Factor 1: concentration', blurb: 'More particles in a given volume, more frequent collisions, faster rate.',
+  quick: `<ul>
+<li>As concentration increases, the <b>number of reactant particles in a given volume increases</b>.</li>
+<li>So there is a greater chance of collisions: the <b>frequency of collisions increases</b>, and so does the frequency of <b>successful</b> collisions.</li>
+<li>Therefore the <b>rate of reaction increases</b>.</li>
+<li>Air is about 20 % oxygen; pure oxygen is 100 %. A reaction with oxygen (e.g. burning) is much faster in pure oxygen.</li>
+<li>It is <b>not</b> correct just to say “there are more collisions”: there would also be more collisions if you just used more of the same solution, but that only makes more product, not a faster rate.</li>
+<li>Higher concentration gives a <b>shorter</b> time to finish: time goes down as concentration goes up, so rate (1 ÷ time) goes up.</li></ul>`,
+  visual: `<div data-mech="conc"></div><div class="figure"><b>Sequencing chart (your notes)</b><div class="steps"><span class="cmpd">As the concentration of the solution increases</span><span class="ar">→</span><span class="cmpd">the number of reactant particles in a given volume increases</span><span class="ar">→</span><span class="cmpd">so there is an increase in the number of collisions in a given time</span><span class="ar">→</span><span class="cmpd">or an increase in frequency of collisions</span><span class="ar">→</span><span class="cmpd got">therefore the rate of reaction increases</span></div></div>
+<div class="figure">${concGraphs()}</div>`,
+  simple: `Imagine a dance floor. With only a few people on it, you rarely bump into anyone. Pack it full and you’re bumping into people all the time. Concentration is how packed the dance floor is: more particles crammed into the same space means more bumps every second, and more of those bumps turn into reactions.`,
+  hooks: ['<b>Crowded room, more bumps.</b>', 'Key phrase: “<b>more particles per unit volume</b>”.', 'Concentration changes <b>frequency</b>, not the energy of collisions.', '<b>More stuff ≠ more concentrated.</b>', 'Joke: why did the concentrated acid win the race? It had <b>more going for it</b> in every millilitre.'],
+  traps: ['Say “in a given volume” or “per unit volume”.', 'Don’t say concentration gives particles more energy.', 'Using more solution of the same concentration does not speed up the reaction.', 'Doubling the concentration of the limiting reactant can change the amount of product; don’t confuse rate with amount.', 'Use “frequency of successful collisions”, not just “more collisions”.'],
+  practice: [['Explain why magnesium reacts faster with 2 mol L⁻¹ acid than with 1 mol L⁻¹ acid.', 'There are more acid particles per unit volume, so collisions with the magnesium are more frequent; there are more successful collisions per unit time, so the rate increases.'], ['Why does a splint burn more brightly in pure oxygen than in air?', 'Pure oxygen has a higher concentration of oxygen molecules (100 % vs about 20 %), so collisions are more frequent.'], ['Does using 100 mL instead of 50 mL of the same acid change the rate?', 'No: the concentration (particles per unit volume) is the same, so collision frequency is the same. It could make more product if acid is limiting.'], ['Concentration increases. What happens to the time to finish?', 'It decreases (the rate increases).']],
+  summary: 'Higher concentration: more particles per unit volume, more frequent collisions, more successful collisions per unit time, faster rate. More of the same solution is not more concentrated.' },
+
+{ id: 'sa', code: '§4', level: 'Factors', color: 'var(--chlorine)', title: 'Factor 2: surface area', blurb: 'Crushing a solid exposes more particles, giving more frequent collisions.',
+  quick: `<ul>
+<li>If a solid is chopped, crushed or ground into smaller pieces, its <b>surface area increases</b> and more reactant particles are exposed and available for collision.</li>
+<li>So the <b>frequency of collisions increases</b>, and the rate increases. Powdered marble reacts much faster than marble chips.</li>
+<li>Stirring when dissolving a solid increases the surface area of contact, so dissolving is faster.</li>
+<li>Surface area only applies to <b>solids</b>. The total mass stays the same; only the exposed area changes.</li>
+<li>Everyday: crushed antacid tablets work faster; zinc powder burns more vigorously than zinc foil; dust and flour can explode; kindling catches fire faster than a log.</li></ul>`,
+  visual: `<div data-mech="sa"></div><div class="figure"><b>Sequencing chart (your notes)</b><div class="steps"><span class="cmpd">As the number of marble chips increases for the same total mass (smaller chips)</span><span class="ar">→</span><span class="cmpd">the total surface area of all the chips increases</span><span class="ar">→</span><span class="cmpd">so there is an increase in the number of collisions between the acid and chips in a given time</span><span class="ar">→</span><span class="cmpd">or an increase in frequency of collisions</span><span class="ar">→</span><span class="cmpd got">therefore the rate of reaction increases</span></div></div>
+<div class="figure"><b>Antacid tablets (your notes’ exercise):</b> crush them first. Crushing increases the surface area of magnesium hydroxide exposed to the stomach acid, so collisions between acid particles and Mg(OH)₂ are more frequent, the neutralisation is faster, and relief comes sooner.</div>`,
+  simple: `Think of a block of chocolate versus grated chocolate in hot milk. The grated chocolate melts in seconds because so much more of it touches the milk. Crushing a solid does the same thing for a reaction: the inside particles that were hidden are now on the outside, where they can be hit.`,
+  hooks: ['<b>Crush it to rush it.</b>', 'Same mass, <b>more exposed</b>.', 'Surface area changes <b>frequency</b> only.', 'Powder beats chips, chips beat lumps.', 'Joke: why did the marble chip go to the gym? It wanted to <b>increase its surface area</b>. It came back as powder.'],
+  traps: ['Surface area applies to solids, not solutions.', 'Bigger lumps mean <b>smaller</b> surface area for the same mass.', 'It does not give particles more energy.', 'The same mass gives the same amount of product, just faster.', 'Say “more particles exposed”, not just “more surface”.'],
+  practice: [['Should antacid tablets be swallowed whole or crushed for the quickest relief? Explain.', 'Crushed: larger surface area, more Mg(OH)₂ particles exposed, more frequent collisions with acid particles, faster neutralisation.'], ['Explain why zinc powder burns more vigorously in oxygen than zinc foil.', 'Powder has a much larger surface area, so more zinc particles are exposed to oxygen and collisions are more frequent.'], ['A 2 cm cube is cut into eight 1 cm cubes. How does the surface area change?', 'It doubles: 24 cm² to 48 cm².'], ['Why does stirring help a solid dissolve faster?', 'It increases the surface area of contact between the solid and the liquid.']],
+  summary: 'Smaller pieces = larger surface area = more particles exposed = more frequent collisions = faster rate. Same mass gives the same amount of product.' },
+
+{ id: 'temp', code: '§5', level: 'Factors', color: 'var(--sulfur)', title: 'Factor 3: temperature', blurb: 'More kinetic energy: more frequent and more successful collisions.',
+  quick: `<ul>
+<li>When the temperature increases, reactant particles gain <b>kinetic energy</b>. This has <b>two effects</b>.</li>
+<li><b>Firstly</b>, particles move faster, so they collide <b>more frequently</b>.</li>
+<li><b>Secondly</b>, with more kinetic energy, more collisions have energy that equals or exceeds the activation energy (Eₖ ≥ Eₐ), so a <b>greater proportion of collisions are successful</b>.</li>
+<li>The second effect is the more important one. Because temperature increases <b>both</b> frequency and success rate, it has the <b>biggest impact</b> on rate.</li>
+<li>Everyday: food goes off faster on a warm bench than in the fridge; dead animals decay faster in Auckland than in Antarctica; cooking speeds up chemical changes in food.</li>
+<li>Investigation: use water baths at 30, 40, 50, 60 and 70 °C, and say how you will heat the liquid reactant.</li></ul>`,
+  visual: `<div data-mech="temp"></div><div class="figure"><b>Sequencing chart (your notes)</b><div class="steps"><span class="cmpd">As the temperature of the reaction mixture increases</span><span class="ar">→</span><span class="cmpd">the energy of the particles increases</span><span class="ar">→</span><span class="cmpd">so there is an increase in the frequency of collisions AND a greater chance that the collisions will be successful</span><span class="ar">→</span><span class="cmpd got">therefore the rate of reaction increases</span></div></div>
+<div class="figure">${gasGraph({ hot: true })}<figcaption>Higher temperature: steeper curve, same final volume.</figcaption></div>`,
+  simple: `Heat is like turning up the music at a party. Everyone moves faster, so they bump into each other more often. But they also bump harder, and hard bumps are the ones that cause a reaction. That’s a double boost, which is why temperature is the strongest factor of all.`,
+  hooks: ['Temperature: the <b>double threat</b> (frequency + energy).', '<b>Hotter = faster AND harder.</b>', 'Fridges slow food spoiling: <b>cold = slow</b>.', 'Remember “<b>kinetic energy</b>” in every temperature answer.', 'Joke: why did the reaction speed up at the beach? It was finally <b>warmed up</b> and ready to go.'],
+  traps: ['Give <b>both</b> effects: more frequent collisions <b>and</b> more collisions with energy ≥ Eₐ.', 'Temperature does not lower the activation energy (that’s a catalyst).', 'Heating doesn’t change how much product forms from the same amounts.', 'Say “kinetic energy”, not just “energy”.', 'Be specific: name the particles colliding.'],
+  practice: [['Explain, using collision theory, why increasing temperature increases the rate.', 'Particles gain kinetic energy: they move faster, so collisions are more frequent; and more collisions have energy ≥ Eₐ, so a greater proportion are successful. More successful collisions per unit time.'], ['Explain why dead animals decay faster in Auckland than in Antarctica.', 'Auckland is warmer: particles in the decay reactions have more kinetic energy, so collisions are more frequent and more often successful.'], ['Why does temperature have the biggest effect on rate?', 'It increases both the frequency of collisions and the proportion of successful collisions.'], ['How should the temperature be changed in an investigation?', 'Heat the liquid reactant in water baths at, for example, 30, 40, 50, 60 and 70 °C, checking with a thermometer.']],
+  summary: 'Higher temperature: more kinetic energy, so more frequent collisions and a greater proportion with energy ≥ Eₐ. Biggest effect on rate because it affects both.' },
+
+{ id: 'cat', code: '§6', level: 'Factors', color: 'var(--bromine)', title: 'Factor 4: catalysts', blurb: 'An alternative pathway with lower activation energy; not used up.',
+  quick: `<ul>
+<li>A <b>catalyst</b> is a substance that takes part in, but is <b>not used up</b> by, a reaction, and increases the rate.</li>
+<li>It provides an <b>alternative pathway</b> with a <b>lower activation energy</b>.</li>
+<li>So a greater proportion of collisions have enough energy to react: <b>more successful collisions</b>, faster rate.</li>
+<li>A catalyst does not change the frequency of collisions or the amount of product.</li>
+<li>Examples: manganese dioxide speeds up the breakdown of hydrogen peroxide; copper(II) sulfate speeds up zinc + acid; enzymes are biological catalysts; catalytic converters in cars.</li>
+<li><b>Summary</b>: the overall rate is determined by the <b>frequency of successful collisions</b>. Frequency is affected by concentration, surface area and temperature; success rate is affected by temperature and catalysts.</li></ul>`,
+  visual: `<div data-mech="cat"></div><div class="tablewrap"><table><tr><th>Factor</th><th>Particle behaviour</th><th>Effect on collisions</th><th>Effect on rate</th></tr>
+<tr><td>Concentration ↑</td><td>more particles in a given volume</td><td>more frequent</td><td>faster</td></tr><tr><td>Surface area ↑</td><td>more particles exposed</td><td>more frequent</td><td>faster</td></tr>
+<tr><td>Temperature ↑</td><td>faster, more kinetic energy</td><td>more frequent and more successful</td><td><b>much faster</b></td></tr><tr><td>Catalyst</td><td>lower activation energy</td><td>more successful</td><td>faster</td></tr></table></div>`,
+  simple: `Imagine you have to walk over a mountain to get to school. A catalyst is a tunnel through the mountain: you still get to the same place, but the climb is much smaller, so far more people make it each morning. The tunnel is still there tomorrow, too: catalysts aren’t used up.`,
+  hooks: ['Catalyst = <b>the tunnel</b> through the energy mountain.', '<b>Lower Eₐ, same products, not used up.</b>', 'Frequency factors: <b>concentration, surface area, temperature</b>. Success factors: <b>temperature, catalyst</b>.', 'Enzymes are nature’s catalysts.', 'Joke: why did the catalyst never get tired? It was <b>never used up</b>.'],
+  traps: ['A catalyst <b>lowers</b> Eₐ; it does not give particles more energy.', 'It is not used up, so it can be recovered at the end.', 'It does not increase the amount of product.', 'Temperature and catalysts both increase the success rate, by different means.', 'Draw the catalysed hump lower, with the same start and end energies.'],
+  practice: [['Define a catalyst.', 'A substance that increases the rate of a reaction without being used up.'], ['Explain how a catalyst increases the rate.', 'It provides an alternative pathway with a lower activation energy, so more collisions have enough energy to be successful.'], ['Which factors increase the frequency of collisions, and which increase the success rate?', 'Frequency: concentration, surface area, temperature. Success rate: temperature, catalyst.'], ['Does a catalyst change the volume of gas produced?', 'No: only how fast it is produced.']],
+  summary: 'A catalyst gives an alternative pathway with lower Eₐ, so more collisions succeed; it is not used up. Rate = frequency of successful collisions.' },
+
+{ id: 'data', code: '§7', level: 'Data', color: 'var(--nitrogen)', title: 'Rate graphs and data', blurb: 'Gas volume and mass-loss graphs, calculating rate, sketching new curves and the zinc table.',
+  quick: `<ul>
+<li>On a graph of <b>product (or mass lost) against time</b>, the <b>gradient (steepness) shows the rate</b>. Steepest at the start, getting less steep, flat when the reaction has stopped.</li>
+<li><b>Rate = change in amount ÷ time</b>. Worksheet: 22 mL in the first minute, so 22 mL min⁻¹.</li>
+<li>The <b>final amount</b> of product depends on the amount of the <b>limiting reactant</b> (the one that runs out), not on the rate.</li>
+<li>Sketching new curves with the same amounts: faster (hotter, more concentrated acid, powder, catalyst) → <b>steeper</b>, flattens <b>sooner</b>, <b>same</b> final level. Slower (chilled) → less steep, same final level.</li>
+<li>Doubling the amount of the limiting reactant doubles the final amount of product. Doubling an excess reactant does not.</li>
+<li>Mass-loss graphs slope <b>down</b> because gas (e.g. CO₂) escapes. Loss in mass = mass of gas produced.</li>
+<li>For a timed experiment, <b>shorter time = faster rate</b>. Rate can be found as 1 ÷ time.</li>
+<li>Fair comparisons: change <b>one</b> variable at a time and keep the others the same.</li></ul>`,
+  visual: `<div data-mech="graph"></div><div data-mech="marble"></div>
+<div class="tablewrap"><table><tr><th>Expt</th><th>[HCl] / mol L⁻¹</th><th>Temp / °C</th><th>Zinc</th><th>Time / s</th></tr>${ZTABLE.map(r => `<tr><td>${r[0]}</td><td>${r[1].toFixed(1)}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table></div>
+<div class="figure"><b>Using the zinc table (your notes):</b> time measured with a stopwatch from adding the zinc until it disappears (or the bubbles stop). <b>Surface area</b>: compare 1 and 2 (only the state of division changes: powder 110 s vs foil 190 s). <b>Temperature</b>: compare 2, 3 and 4 (25 → 50 °C: 110 → 25 s). <b>Concentration</b>: compare 4, 5 and 6 (1 → 4 mol L⁻¹: 25 → 6 s). Each pair changes only one variable. Try them in the <a href="#lab">Rate lab</a>.</div>`,
+  simple: `A rate graph is a story of a race. At the start the runners are fresh and the line shoots up steeply. They tire (reactants run low) and the line levels off. When it goes flat, the race is over. A faster race climbs more steeply and finishes sooner, but if the same number of runners take part, it ends at the same height.`,
+  hooks: ['<b>Steep = speedy, flat = finished.</b>', 'Faster curve: <b>steeper, sooner, same height</b>.', 'Final amount follows the <b>limiting reactant</b>.', 'Mass goes <b>down</b> when gas goes <b>out</b>.', 'Joke: my rate graph and I have a lot in common. We both start strong and <b>level off</b> by lunchtime.'],
+  traps: ['Don’t make a faster curve finish higher unless more limiting reactant was used.', 'Read the units on each axis before calculating.', 'Compare only experiments where one variable changes.', 'A longer time is a slower rate.', 'Draw smooth curves of best fit; don’t join the dots.'],
+  practice: [['From the worksheet data, what was the rate in the first minute?', '22 mL ÷ 1 min = 22 mL min⁻¹.'], ['How many minutes passed before the reaction was complete?', '4 minutes (the volume stays at 40 mL after that).'], ['Would increasing the concentration of the excess acid change the volume of hydrogen produced?', 'No: the volume depends on the magnesium (limiting reactant); only the rate increases.'], ['Marble chips: mass falls from 33.20 g to 32.79 g. What mass of CO₂ was produced?', 'About 0.41 g.']],
+  summary: 'Gradient = rate: steep at the start, flat when finished. Final amount depends on the limiting reactant. Faster conditions: steeper curve, same final level. Shorter time = faster rate.' },
+
+{ id: 'inv', code: '§8', level: 'Investigation', color: 'var(--chlorine)', title: 'The rates investigation (internal)', blurb: 'Aim, hypothesis, variables, method, dilution tables, tables and graphs, conclusion and evaluation.',
+  quick: `<ul>
+<li>Three periods: <b>1 Plan</b> (aim, hypothesis, method); <b>2 Execute</b> (in pairs; you get a set method); <b>3 Evaluate</b> (conclusion and evaluation). Done individually.</li>
+<li><b>Aim</b>: “To determine how the rate of the reaction between (reactant 1) and (reactant 2) changes as the (independent variable) of (reactant 1) changes.”</li>
+<li><b>Hypothesis</b>: a prediction of the trend that includes the independent and dependent variables (If… then…).</li>
+<li><b>Independent variable</b> (change it): concentration, temperature, surface area, or a catalyst. <b>Dependent variable</b> (measure it): the time taken for the metal to disappear, the bubbles to stop, or the cross to disappear. <b>Controlled variables</b> (keep the same): volumes, mass of solid, other concentrations, temperature, clean dry equipment, and say how.</li>
+<li><b>Method</b>: numbered steps anyone could follow; name all equipment and chemicals. Repeat each test <b>three times</b> (“Repeat steps 1–6 two more times”), then “Repeat steps 1–7 for the following temperatures/concentrations…”. Include cleaning and drying equipment.</li>
+<li><b>Temperature</b>: choose 5 temperatures (30, 40, 50, 60, 70 °C) and explain how you heat the liquid (water bath). <b>Concentration</b>: include a dilution table and make a stock solution of each concentration.</li>
+<li><b>Dilution</b>: volume of reactant = (desired % ÷ 100) × total volume; water = total − reactant. Make enough for three trials plus one spare. Concentration in mol L⁻¹ = original × desired % ÷ 100.</li>
+<li><b>Results table</b>: title with both variables; independent variable (unit) in the left column; three trials and an average for the dependent variable (s); times in <b>seconds</b>.</li>
+<li><b>Graph</b>: detailed title (variables and reactants); independent variable on the x-axis, dependent on the y-axis, both with units; plot <b>averages only</b>; line or smooth curve of best fit.</li>
+<li><b>Conclusion</b>: (1) <b>trend</b>, including both variables; (2) <b>findings</b> with actual average values (highest and lowest), linked to the hypothesis; (3) <b>particle explanation</b>: specific particles, frequency of successful collisions, rate. Then evaluate accuracy, controlled variables, reliability (repeats) and validity (clean equipment, fair test).</li>
+<li>Common experiments: metal in acid (time for the metal to disappear); HCl + sodium thiosulfate (time for the cross to disappear as sulfur clouds the solution).</li>
+<li><b>Safety</b>: safety glasses, ventilation, careful glassware handling.</li></ul>`,
+  visual: `${methodFlow}
+<div class="tablewrap"><table><tr><th>Concentration (%)</th><th>Volume of reactant (mL)</th><th>Volume of water (mL)</th><th>Total volume (mL)</th><th>[HCl] from 2 mol L⁻¹</th></tr>
+${[20, 40, 60, 80, 100].map(p => `<tr><td>${p}</td><td>${p / 100 * 50}</td><td>${50 - p / 100 * 50}</td><td>50</td><td>${(2 * p / 100).toFixed(1)} mol L⁻¹</td></tr>`).join('')}</table></div>
+<p style="font-size:.95rem;color:var(--muted)">This is the completed “make 50 mL of each concentration” task from your notes. Try any total volume in the <a href="#lab">Rate lab</a> dilution calculator.</p>
+<div class="tablewrap"><table><tr><th>Results table must have…</th><th>Graph must have…</th></tr>
+<tr><td>a title with the independent and dependent variables</td><td>a detailed title: variables and reactants</td></tr>
+<tr><td>independent variable (unit) in the left column</td><td>x-axis: independent variable (unit)</td></tr>
+<tr><td>three trials and an average, headed with the dependent variable (s)</td><td>y-axis: dependent variable (s)</td></tr>
+<tr><td>times in seconds, not minutes</td><td>only the averages plotted, with a line or curve of best fit</td></tr></table></div>
+<div class="figure"><b>Conclusion: Claim, Evidence, Reasoning</b><div class="steps"><span class="cmpd">Claim: “As the temperature of the HCl increases, the time for the magnesium to disappear decreases, so the rate increases.”</span><span class="ar">→</span><span class="cmpd">Evidence: “At 30 °C the average time was __ s; at 70 °C it was __ s.”</span><span class="ar">→</span><span class="cmpd got">Reasoning: “Increasing the temperature increases the kinetic energy of the HCl particles, so collisions with the magnesium are more frequent and more forceful: more successful collisions in a given volume per unit time.”</span></div></div>`,
+  simple: `Your investigation is a recipe that a stranger could follow. Change one thing (the independent variable), measure one thing (the dependent variable), keep everything else the same, and do each test three times so you can trust the average. Then tell the story: what happened (with numbers) and why it happened (with particles).`,
+  hooks: ['Variables: <b>“I change, I measure, I keep”</b>: independent, dependent, controlled.', '<b>Three trials, then average.</b>', 'Dilution: “<b>percent over 100, times the total</b>”, then top up with water.', 'Conclusion = <b>C.E.R.</b>: Claim, Evidence, Reasoning.', 'Repeats → <b>reliability</b>; clean, fair test → <b>validity</b>.', 'Joke: why did the student repeat her experiment three times? Because once is luck, twice is coincidence, and three times is <b>science</b>.'],
+  traps: ['Times in <b>seconds</b>, not minutes.', 'Plot only the <b>averages</b>, and use a line or curve of best fit, not dot-to-dot.', 'Independent variable on the <b>x-axis</b>.', 'Say <b>how</b> each controlled variable is kept the same.', 'Make a stock solution for each concentration; don’t make it fresh for every trial.', 'Metals don’t dissolve: they react and disappear.'],
+  practice: [['Write an aim for an investigation into how temperature affects the rate of magnesium + hydrochloric acid.', 'To determine how the rate of the reaction between magnesium and hydrochloric acid changes as the temperature of the hydrochloric acid changes.'], ['How much 2 mol L⁻¹ HCl and water make 50 mL of a 60 % solution? What is its concentration?', '30 mL HCl + 20 mL water; 1.2 mol L⁻¹.'], ['Name three controlled variables for the thiosulfate experiment.', 'Any three: volume of thiosulfate, volume and concentration of HCl, temperature, same flask and cross, clean dry equipment.'], ['Why is each test repeated three times?', 'To check the results are consistent and calculate a reliable average, reducing the effect of random errors.']],
+  summary: 'Aim and hypothesis name the independent and dependent variables. Control everything else. Repeat three times; average. Dilution: % ÷ 100 × total. Tables in seconds; graphs of averages with best fit. Conclusion: claim, evidence, particle reasoning.' }
+];
+
+/* Learning outcomes from the notes and slides */
+const T20 = [
+  ['§1', 'Describe what is meant by the rate of a reaction and give examples of fast and slow reactions.', 'rate'],
+  ['§1', 'Describe ways to measure rate: colour change, gas volume, mass loss and pH.', 'rate'],
+  ['§1', 'Explain why metals are sandpapered and why reactions slow down over time.', 'rate'],
+  ['§2', 'State the three conditions for a successful collision.', 'coll'],
+  ['§2', 'Define activation energy and effective collisions.', 'coll'],
+  ['§3', 'Explain the effect of concentration on rate using collision theory.', 'conc'],
+  ['§4', 'Explain the effect of surface area on rate using collision theory.', 'sa'],
+  ['§5', 'Explain both effects of temperature on rate using collision theory.', 'temp'],
+  ['§6', 'Explain how a catalyst increases rate, using an energy diagram.', 'cat'],
+  ['§6', 'Identify which factors affect collision frequency and which affect success rate.', 'cat'],
+  ['§7', 'Plot rate data and calculate a rate from a graph.', 'data'],
+  ['§7', 'Sketch the curves expected when conditions change, keeping the same final amount.', 'data'],
+  ['§7', 'Use experimental data to show the effect of one variable at a time.', 'data'],
+  ['§8', 'Write an aim and hypothesis, and identify independent, dependent and controlled variables.', 'inv'],
+  ['§8', 'Write a step-by-step method with three repeats, including cleaning equipment.', 'inv'],
+  ['§8', 'Complete a dilution table and calculate concentrations.', 'inv'],
+  ['§8', 'Draw a correct results table and graph.', 'inv'],
+  ['§8', 'Write a conclusion with trend, data and a particle-collision explanation, and evaluate the method.', 'inv']
+];
+
+/* ===================== flashcards ===================== */
+const CARDS = [
+ ['rate', 'What is the rate of reaction?', 'How fast a reaction is: how quickly reactants are used up or products are formed.'],
+ ['rate', 'Give an example of a fast and a slow reaction.', 'Fast: vinegar + baking soda (or combustion). Slow: rusting (or concrete setting).'],
+ ['rate', 'Four ways to measure rate?', 'Colour change, volume of gas, decrease in mass, change in pH.'],
+ ['rate', 'Shorter time to finish means…?', 'A faster rate.'],
+ ['rate', 'Why sandpaper magnesium before reacting it?', 'To remove the oxide coating, which slows or prevents the reaction.'],
+ ['rate', 'Why do reactions slow down over time?', 'Reactants are used up, so their concentrations decrease.'],
+ ['coll', 'Three conditions for a successful collision?', 'Collide, correct orientation, energy ≥ activation energy.'],
+ ['coll', 'Define activation energy.', 'The minimum energy needed for a collision to result in a reaction.'],
+ ['coll', 'What is an effective collision?', 'A collision with enough energy and the correct orientation, which results in a reaction.'],
+ ['coll', 'What determines the overall rate?', 'The frequency of successful collisions.'],
+ ['coll', 'What do Eₖ and Eₐ stand for?', 'Kinetic energy and activation energy.'],
+ ['conc', 'How does concentration affect the particles?', 'More reactant particles in a given volume.'],
+ ['conc', 'How does concentration affect collisions?', 'More frequent collisions (and successful collisions) per unit time.'],
+ ['conc', 'Why do things burn faster in pure oxygen than in air?', 'Higher concentration of O₂ (100 % vs about 20 %), so more frequent collisions.'],
+ ['conc', 'Does using more of the same solution increase the rate?', 'No: same concentration, same collision frequency; it only makes more product.'],
+ ['sa', 'How does crushing a solid affect the rate?', 'Larger surface area, more particles exposed, more frequent collisions, faster rate.'],
+ ['sa', 'Powdered marble or marble chips: which reacts faster?', 'Powder (larger surface area).'],
+ ['sa', 'Should antacid tablets be crushed?', 'Yes: larger surface area, faster neutralisation of stomach acid.'],
+ ['sa', 'Surface area of a 2 cm cube vs eight 1 cm cubes?', '24 cm² vs 48 cm².'],
+ ['temp', 'Two effects of increasing temperature?', 'More frequent collisions, and more collisions with energy ≥ Eₐ (more successful).'],
+ ['temp', 'Why does temperature have the biggest effect on rate?', 'It increases both frequency and success rate of collisions.'],
+ ['temp', 'Why does food last longer in the fridge?', 'Lower temperature: less kinetic energy, fewer and less successful collisions in decay reactions.'],
+ ['temp', 'Temperatures recommended for the investigation?', '30, 40, 50, 60 and 70 °C (water baths).'],
+ ['cat', 'Define a catalyst.', 'A substance that increases the rate of a reaction without being used up.'],
+ ['cat', 'How does a catalyst work?', 'Provides an alternative pathway with a lower activation energy.'],
+ ['cat', 'Which factors increase collision frequency?', 'Concentration, surface area and temperature.'],
+ ['cat', 'Which factors increase collision success rate?', 'Temperature and catalysts.'],
+ ['cat', 'Does a catalyst change the amount of product?', 'No, only the rate.'],
+ ['data', 'What does the gradient of a gas-volume graph show?', 'The rate of reaction.'],
+ ['data', 'What does a flat section of a rate graph mean?', 'The reaction has stopped.'],
+ ['data', 'Rate in the first minute if 22 mL of gas forms?', '22 mL min⁻¹.'],
+ ['data', 'What decides the final amount of product?', 'The amount of the limiting reactant.'],
+ ['data', 'Sketch for a higher temperature (same amounts)?', 'Steeper curve that flattens sooner, at the same final level.'],
+ ['data', 'Why does a mass-loss graph slope down?', 'A gas (e.g. CO₂) escapes from the flask.'],
+ ['inv', 'Define the independent variable.', 'The variable you change.'],
+ ['inv', 'Define the dependent variable.', 'The variable you measure (e.g. time for the cross to disappear).'],
+ ['inv', 'What are controlled variables?', 'Variables kept the same so the test is fair.'],
+ ['inv', 'How many times should each test be done?', 'Three times, then average.'],
+ ['inv', 'Formula for the volume of reactant in a dilution?', '(Desired % ÷ 100) × total volume.'],
+ ['inv', 'Volumes for 50 mL of 40 % solution?', '20 mL reactant + 30 mL water.'],
+ ['inv', 'What goes on the x-axis?', 'The independent variable, with units.'],
+ ['inv', 'What does C.E.R. stand for?', 'Claim, Evidence, Reasoning.'],
+ ['inv', 'Reliability vs validity?', 'Repeated trials give reliability; clean equipment and a fair test give validity.']
+];
+
+/* ===================== jokes ===================== */
+const JOKES = [
+ 'I tried to write a joke about rates of reaction, but it took <b>far too long</b> to get going.',
+ 'Why did the catalyst never get tired? It was <b>never used up</b>.',
+ 'Two particles collide. “Are you OK?” “Yes, but I’m not feeling very <b>activated</b> today.”',
+ 'Why did the marble chip go to the gym? To <b>increase its surface area</b>. It came back as powder.',
+ 'My rate graph and I have a lot in common: we both start strong and <b>level off</b> by lunchtime.',
+ 'Why did the student repeat her experiment three times? Once is luck, twice is coincidence, three times is <b>science</b>.',
+ 'Rust is just iron that has been <b>taking its time</b>.',
+ 'What did the enzyme say to the substrate? “I think we really <b>clicked</b>.”',
+ 'Why are chemists great at solving problems? They have all the <b>solutions</b>.',
+ 'The fridge’s motto: “<b>Keep calm and slow down</b>.”',
+ 'What do you call particles that collide at the wrong angle? <b>Disoriented</b>.',
+ 'Why was the concentrated acid so popular? There were <b>more of them</b> per millilitre to like.',
+ 'Temperature walked into the bar and doubled the party: more people dancing, and dancing <b>harder</b>.',
+ 'I asked the reaction to hurry up. It said it needed a <b>catalyst</b>, not a lecture.'
+];
+
+/* ===================== quiz ===================== */
+const QUIZ = [
+ { t: 'rate', q: 'Which reaction is the slowest?', o: ['Rusting of iron', 'Vinegar with baking soda', 'Burning petrol', 'Magnesium in acid'], a: 0, e: 'Rusting takes weeks or years.' },
+ { t: 'rate', q: 'Which method would NOT measure the rate of magnesium + hydrochloric acid?', o: ['Measuring a colour change', 'Measuring the volume of hydrogen', 'Measuring the time for the magnesium to disappear', 'Measuring the loss in mass'], a: 0, e: 'No coloured reactants or products.' },
+ { t: 'rate', q: 'Reaction A takes 40 s, reaction B takes 120 s. Which is correct?', o: ['A has the faster rate', 'B has the faster rate', 'They have the same rate', 'Rate cannot be compared'], a: 0, e: 'Shorter time, faster rate.' },
+ { t: 'coll', q: 'Which is NOT a condition for a successful collision?', o: ['The particles must be the same size', 'The particles must collide', 'Correct orientation', 'Energy ≥ activation energy'], a: 0, e: 'Size is not one of the three conditions.' },
+ { t: 'coll', q: 'What is activation energy?', o: ['The minimum energy needed for a reaction', 'The energy released by a reaction', 'The kinetic energy of a particle', 'The energy of the products'], a: 0, e: 'Enough energy to break bonds in the reactants.' },
+ { t: 'coll', q: 'The overall rate of reaction is determined by…', o: ['the frequency of successful collisions', 'the total number of particles', 'the mass of the products', 'the size of the container'], a: 0, e: 'Successful collisions per unit time.' },
+ { t: 'conc', q: 'Why does increasing concentration increase the rate?', o: ['More particles per unit volume, so more frequent collisions', 'Particles gain more energy', 'The activation energy is lowered', 'Particles become larger'], a: 0, e: 'Concentration affects frequency.' },
+ { t: 'conc', q: 'Which change will NOT increase the rate of Mg + HCl?', o: ['Using a larger volume of the same acid', 'Using more concentrated acid', 'Heating the acid', 'Using magnesium powder'], a: 0, e: 'Same concentration, same collision frequency.' },
+ { t: 'sa', q: 'Which form of calcium carbonate reacts fastest with acid (same mass)?', o: ['Powder', 'Small chips', 'Large chips', 'One lump'], a: 0, e: 'Largest surface area.' },
+ { t: 'sa', q: 'Crushing a solid increases the rate because…', o: ['more particles are exposed for collisions', 'the particles move faster', 'the activation energy decreases', 'there is more solid'], a: 0, e: 'Same mass, more surface.' },
+ { t: 'temp', q: 'Increasing temperature increases the rate because…', o: ['collisions are more frequent and more are successful', 'the concentration increases', 'the activation energy decreases', 'more product is made'], a: 0, e: 'The double threat.' },
+ { t: 'temp', q: 'Why do dead animals decay faster in Auckland than in Antarctica?', o: ['Higher temperature, so faster reactions', 'More oxygen in Auckland', 'Higher concentration of animals', 'Antarctica has catalysts'], a: 0, e: 'Particles have more kinetic energy.' },
+ { t: 'temp', q: 'Which factor usually has the biggest effect on rate?', o: ['Temperature', 'Surface area', 'Volume of solution', 'Colour of the reactants'], a: 0, e: 'It increases both frequency and success.' },
+ { t: 'cat', q: 'A catalyst increases the rate by…', o: ['providing a pathway with lower activation energy', 'increasing the temperature', 'increasing the concentration', 'giving particles more kinetic energy'], a: 0, e: 'Alternative pathway, lower Eₐ.' },
+ { t: 'cat', q: 'Which statement about catalysts is correct?', o: ['They are not used up in the reaction', 'They increase the amount of product', 'They are always enzymes', 'They raise the activation energy'], a: 0, e: 'They can be recovered at the end.' },
+ { t: 'cat', q: 'Which factors increase the success rate of collisions?', o: ['Temperature and catalysts', 'Concentration and surface area', 'Surface area and catalysts', 'Concentration and temperature'], a: 0, e: 'Concentration and surface area only change frequency.' },
+ { t: 'data', q: 'On a graph of gas volume against time, the reaction is fastest…', o: ['at the start, where the curve is steepest', 'at the end, where it is flat', 'in the middle', 'it is the same throughout'], a: 0, e: 'Reactant concentrations are highest at the start.' },
+ { t: 'data', q: '22 mL of gas forms in the first minute. What is the rate?', o: ['22 mL min⁻¹', '11 mL min⁻¹', '44 mL min⁻¹', '1 mL min⁻¹'], a: 0, e: 'Volume ÷ time.' },
+ { t: 'data', q: 'The temperature is raised but the amounts stay the same. The new curve is…', o: ['steeper, levelling off at the same volume', 'steeper, levelling off higher', 'less steep, same volume', 'the same'], a: 0, e: 'Same limiting reactant, same final volume.' },
+ { t: 'data', q: 'Why does a marble chips + acid experiment on a balance lose mass?', o: ['Carbon dioxide gas escapes', 'Water evaporates only', 'The chips dissolve', 'The acid is used up'], a: 0, e: 'Mass lost = mass of CO₂.' },
+ { t: 'inv', q: 'In the thiosulfate investigation, the time for the cross to disappear is the…', o: ['dependent variable', 'independent variable', 'controlled variable', 'hypothesis'], a: 0, e: 'It is what you measure.' },
+ { t: 'inv', q: 'How much reactant is needed for 80 mL of a 20 % solution?', o: ['16 mL', '20 mL', '64 mL', '4 mL'], a: 0, e: '20 ÷ 100 × 80 = 16 mL (plus 64 mL water).' },
+ { t: 'inv', q: 'Which should be plotted on a graph of results?', o: ['Only the average values', 'All three trials', 'Only the fastest trial', 'Only the first trial'], a: 0, e: 'Averages with a line of best fit.' },
+ { t: 'inv', q: 'Repeating each test three times improves the…', o: ['reliability of the results', 'activation energy', 'temperature', 'surface area'], a: 0, e: 'Consistent, averaged results.' }
+];
+
+/* ===================== test practice ===================== */
+const EXAM = [
+ { title: 'Magnesium and hydrochloric acid', stem: 'Magnesium reacted with excess hydrochloric acid (Worksheet Q1). Volume of hydrogen / mL at 0–6 min: 0, 22, 34, 39, 40, 40, 40.',
+   parts: [
+    { q: 'Calculate the rate of the reaction in the first minute.', m: 1, ms: ['22 mL ÷ 1 min = 22 mL min⁻¹'] },
+    { q: 'How many minutes passed before the reaction was complete?', m: 1, ms: ['4 minutes'] },
+    { q: 'Would increasing the concentration of acid change the volume of hydrogen produced? Explain.', m: 2, ms: ['No: the volume stays at 40 mL', 'The magnesium is the limiting reactant (acid in excess), so the amount of product is set by the magnesium'] },
+    { q: 'Increasing the concentration decreases the time for fizzing to stop. Has the rate increased or decreased? Explain in terms of particle collisions.', m: 3, ms: ['The rate has increased', 'More acid particles per unit volume, so more frequent collisions with the magnesium', 'More successful collisions per unit time'] },
+    { q: 'Describe the curve you would expect at a higher temperature (same amounts).', m: 2, ms: ['Steeper at the start and levels off sooner', 'Levels off at the same final volume (40 mL)'] }
+   ] },
+ { title: 'Explain why…', stem: 'Use collision theory in each answer (Worksheet Q2 and the antacid exercise).',
+   parts: [
+    { q: 'Zinc powder burns more vigorously in oxygen than zinc foil does.', m: 2, ms: ['Powder has a larger surface area: more zinc particles exposed', 'More frequent collisions with oxygen particles, so faster rate'] },
+    { q: 'Dead animals decay more quickly in Auckland than in Antarctica.', m: 2, ms: ['Higher temperature: particles have more kinetic energy, so more frequent collisions', 'More collisions have energy ≥ activation energy, so more successful collisions'] },
+    { q: 'Antacid tablets give faster relief if they are crushed before swallowing.', m: 2, ms: ['Crushing increases the surface area of Mg(OH)₂', 'More frequent collisions with acid particles, so faster neutralisation'] }
+   ] },
+ { title: 'Sodium thiosulfate and the disappearing cross', stem: 'Four concentrations of sodium thiosulfate were reacted with hydrochloric acid and timed until a cross under the flask disappeared. A: 42 s, B: 71 s, C: 124 s, D: 63 s (Worksheet Q3).',
+   parts: [
+    { q: 'State the independent and dependent variables.', m: 2, ms: ['Independent: concentration of sodium thiosulfate', 'Dependent: time for the cross to disappear'] },
+    { q: 'In which experiment was the reaction fastest and slowest?', m: 1, ms: ['Fastest A (42 s); slowest C (124 s)'] },
+    { q: 'In which experiment was the thiosulfate most concentrated? How can you tell?', m: 2, ms: ['A', 'It had the shortest time, so the fastest rate, so the most particles per unit volume'] },
+    { q: 'Name three variables that need to be controlled.', m: 2, ms: ['Two of: volume of thiosulfate, volume of HCl, concentration of HCl', 'One of: temperature, same flask and cross, clean dry equipment'] },
+    { q: 'Write a conclusion and suggest two ways to speed up the reaction.', m: 3, ms: ['As the concentration of thiosulfate increases, the time decreases, so the rate increases', 'Heat the solutions', 'Use more concentrated hydrochloric acid (or stir)'] }
+   ] },
+ { title: 'Marble chips on a balance', stem: 'A small amount of hydrochloric acid was added to a large amount of marble chips in a dish on a balance. The mass fell from 33.20 g at the start to 32.79 g after about 3.5 minutes, then stayed constant.',
+   parts: [
+    { q: 'Explain why the curve slopes down.', m: 1, ms: ['Carbon dioxide gas is produced and escapes, so the mass decreases'] },
+    { q: 'Explain why the slope flattens out with time.', m: 2, ms: ['The acid is used up, so its concentration decreases and collisions are less frequent', 'When the acid runs out the reaction stops'] },
+    { q: 'What mass of carbon dioxide was produced, and when was the reaction most rapid?', m: 2, ms: ['About 0.41 g', 'Between 0 and 1 minute'] },
+    { q: 'What mass of CO₂ would be produced if the quantity of marble chips was doubled? Explain.', m: 2, ms: ['The same, about 0.41 g', 'The acid is the limiting reactant (the chips are in excess)'] },
+    { q: 'Describe the curves for chilled acid and for powdered chips, and suggest apparatus to stop acid splashing out.', m: 3, ms: ['Chilled: less steep, same final mass', 'Powder: steeper, same final mass', 'A conical flask with a cotton wool plug'] }
+   ] },
+ { title: 'Zinc and hydrochloric acid', stem: 'Use the zinc table in your notes (0.2 g zinc, same volume of acid in each experiment).',
+   parts: [
+    { q: 'How could the time of reaction have been measured?', m: 1, ms: ['Start a stopwatch when the zinc is added; stop it when the zinc disappears (or bubbles stop)'] },
+    { q: 'Which experiments show the effect of surface area, and what do they show?', m: 2, ms: ['Experiments 1 and 2', 'Powder (110 s) reacts faster than foil (190 s): larger surface area, faster rate'] },
+    { q: 'Which experiments show the effect of temperature, and what do they show?', m: 2, ms: ['Experiments 2, 3 and 4', 'As temperature increases from 25 to 50 °C, time decreases from 110 to 25 s: faster rate'] },
+    { q: 'Which experiments show the effect of concentration, and what do they show?', m: 2, ms: ['Experiments 4, 5 and 6', 'As concentration increases from 1.0 to 4.0 mol L⁻¹, time decreases from 25 to 6 s: faster rate'] }
+   ] },
+ { title: 'Planning your investigation', stem: 'You will investigate how the concentration of hydrochloric acid affects the rate of its reaction with magnesium ribbon. The stock acid is 2 mol L⁻¹.',
+   parts: [
+    { q: 'Write an aim and a hypothesis.', m: 2, ms: ['Aim: to determine how the rate of the reaction between magnesium and hydrochloric acid changes as the concentration of the acid changes', 'Hypothesis: if the concentration of HCl increases, then the time for the magnesium to disappear will decrease (rate increases)'] },
+    { q: 'Complete a dilution table to make 50 mL of 20 %, 60 % and 100 % acid, with concentrations in mol L⁻¹.', m: 3, ms: ['20 %: 10 mL acid + 40 mL water, 0.4 mol L⁻¹', '60 %: 30 mL acid + 20 mL water, 1.2 mol L⁻¹', '100 %: 50 mL acid + 0 mL water, 2.0 mol L⁻¹'] },
+    { q: 'State three controlled variables and how you would keep each the same.', m: 3, ms: ['Length/mass of magnesium: cut the same length from the same ribbon (sandpapered)', 'Volume of acid: measure with a measuring cylinder', 'Temperature (room temperature / water bath) and clean, dry equipment between trials'] },
+    { q: 'Explain the expected trend using collision theory.', m: 2, ms: ['Higher concentration: more HCl particles per unit volume, so more frequent collisions with magnesium', 'More successful collisions in a given volume per unit time, so faster rate'] }
+   ] }
+];
+
+/* ===================== games data ===================== */
+const PAIRS = [['Activation energy', 'minimum energy to react'], ['Catalyst', 'lower Eₐ, not used up'], ['Concentration ↑', 'more particles per volume'], ['Surface area ↑', 'more particles exposed'], ['Temperature ↑', 'more frequent AND successful'], ['Effective collision', 'right way + enough energy'], ['Independent variable', 'the one you change'], ['Dependent variable', 'the one you measure'], ['Controlled variable', 'kept the same'], ['Steep graph', 'fast rate'], ['Flat graph', 'reaction finished'], ['Repeat ×3', 'reliability'], ['Clean equipment', 'validity'], ['C.E.R.', 'Claim, Evidence, Reasoning'], ['Enzyme', 'biological catalyst']];
+
+const FACTQ = [
+ ['Marble chips are crushed to powder before adding acid.', 0], ['Hydrochloric acid is heated in a water bath to 50 °C.', 1], ['2 mol L⁻¹ acid is used instead of 1 mol L⁻¹.', 2], ['Manganese dioxide is added to hydrogen peroxide.', 3],
+ ['Milk is kept in the fridge so it lasts longer.', 1], ['Antacid tablets are chewed before swallowing.', 0], ['A splint burns brightly in pure oxygen.', 2], ['Enzymes in your saliva break down starch.', 3],
+ ['Kindling catches fire faster than a log.', 0], ['Food cooks faster in a pressure cooker at higher temperature.', 1], ['A car’s catalytic converter cleans exhaust gases.', 3], ['Diluting the acid makes the fizzing slower.', 2],
+ ['Flour dust in a mill can explode.', 0], ['Copper(II) sulfate solution speeds up zinc + acid without being used up.', 3], ['Dead animals decay faster in summer.', 1], ['A pure oxygen mask makes a patient’s blood pick up oxygen faster.', 2]
+].map(([s, k]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${s}</p>Which factor is at work?`, o: ['Surface area', 'Temperature', 'Concentration', 'Catalyst'], a: k, e: ['More particles exposed: more frequent collisions.', 'More kinetic energy: more frequent and more successful collisions.', 'More particles per unit volume: more frequent collisions.', 'Lower activation energy: more successful collisions.'][k], keep: true }));
+
+const FREQQ = [['Increasing the concentration', 0], ['Increasing the surface area', 0], ['Increasing the temperature', 2], ['Adding a catalyst', 1], ['Using powder instead of chips', 0], ['Using pure oxygen instead of air', 0], ['Heating in a water bath', 2], ['Adding an enzyme', 1], ['Chilling the acid in ice', 2], ['Diluting the solution', 0]].map(([s, k]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${s}</p>Changes the frequency of collisions, the success rate, or both?`, o: ['Frequency', 'Success rate', 'Both'], a: k, e: ['Concentration and surface area change how often particles collide.', 'A catalyst lowers Eₐ, so more collisions succeed.', 'Temperature changes how often AND how hard particles collide.'][k], keep: true }));
+
+const VARQ = [
+ ['Investigating how temperature affects the time for magnesium to disappear in HCl. The temperature of the acid is the…', 0], ['Investigating how temperature affects the time for magnesium to disappear in HCl. The time for the magnesium to disappear is the…', 1], ['Investigating how temperature affects the time for magnesium to disappear in HCl. The length of magnesium ribbon is a…', 2],
+ ['Thiosulfate and HCl: changing the thiosulfate concentration. The concentration of thiosulfate is the…', 0], ['Thiosulfate and HCl: changing the thiosulfate concentration. The time for the cross to disappear is the…', 1], ['Thiosulfate and HCl: changing the thiosulfate concentration. The volume of HCl is a…', 2],
+ ['Marble chips: comparing chip sizes. The size of the chips is the…', 0], ['Marble chips: comparing chip sizes. The mass of chips is a…', 2], ['Marble chips: comparing chip sizes. The time for the fizzing to stop is the…', 1],
+ ['Hydrogen peroxide: comparing with and without a catalyst. The presence of the catalyst is the…', 0], ['Any rates investigation. Keeping the equipment clean and dry makes it a…', 2], ['Any rates investigation. The temperature, when you are changing concentration, is a…', 2]
+].map(([s, k]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${s}</p>`, o: ['Independent variable', 'Dependent variable', 'Controlled variable'], a: k, e: ['The independent variable is the one you change.', 'The dependent variable is the one you measure.', 'Controlled variables are kept the same for a fair test.'][k], keep: true }));
+
+const DILQ = [];
+[[20, 100], [40, 100], [60, 50], [80, 50], [20, 80], [40, 80], [60, 80], [80, 80], [30, 50], [25, 40], [50, 60], [10, 50], [70, 100], [90, 50]].forEach(([p, tot]) => {
+  const r = p / 100 * tot, w = tot - r;
+  DILQ.push({ q: `<p class="bigq" style="margin:0 0 6px">Make <b>${tot} mL</b> of a <b>${p} %</b> solution. Volume of reactant?</p>`, o: [r, w, p, tot / p * 10].map(x => +x.toFixed(1)).filter((x, i, a) => a.indexOf(x) === i).map(x => x + ' mL'), a: 0, e: `${p} ÷ 100 × ${tot} = ${r} mL of reactant + ${w} mL of water.` });
+});
+[[20, 2], [40, 2], [60, 2], [80, 2], [50, 1], [25, 2]].forEach(([p, c0]) => {
+  const c = +(c0 * p / 100).toFixed(2);
+  DILQ.push({ q: `<p class="bigq" style="margin:0 0 6px">A ${p} % dilution of ${c0} mol L⁻¹ HCl has what concentration?</p>`, o: [c, +(c0 * (100 - p) / 100).toFixed(2), +(p / 100).toFixed(2), c0].filter((x, i, a) => a.indexOf(x) === i).map(x => x + ' mol L⁻¹'), a: 0, e: `${c0} × ${p} ÷ 100 = ${c} mol L⁻¹.` });
+});
+
+const GRAPHQ = [
+ ['On a gas volume vs time graph, where is the reaction fastest?', ['Where the curve is steepest (the start)', 'Where it is flat', 'At the end', 'Halfway'], 'Steep = fast.'],
+ ['What does the flat part at the end of a gas volume graph mean?', ['The reaction has stopped', 'The reaction is fastest', 'The gas has escaped', 'The temperature dropped'], 'No more gas produced.'],
+ ['Worksheet: 0 → 22 mL in the first minute. Rate?', ['22 mL min⁻¹', '2.2 mL min⁻¹', '44 mL min⁻¹', '11 mL min⁻¹'], 'Volume ÷ time.'],
+ ['Worksheet: 22 → 34 mL in the second minute. Rate in minute 2?', ['12 mL min⁻¹', '34 mL min⁻¹', '17 mL min⁻¹', '22 mL min⁻¹'], 'Slower than the first minute.'],
+ ['Same amounts but a catalyst is added. The new curve…', ['is steeper and levels at the same volume', 'levels off higher', 'is less steep', 'is identical'], 'Catalysts change rate, not amount.'],
+ ['The amount of the limiting reactant is doubled. The final volume…', ['doubles', 'halves', 'stays the same', 'quadruples'], 'Amount of product follows the limiting reactant.'],
+ ['Marble chips graph: 33.20 g to 32.79 g. Mass of CO₂?', ['0.41 g', '32.79 g', '33.20 g', '0.21 g'], 'Mass lost = gas escaped.'],
+ ['Marble chips graph: when was the reaction most rapid?', ['0–1 min', '1–2 min', '2–3 min', '3–4 min'], 'Biggest drop at the start.'],
+ ['Thiosulfate: A 42 s, B 71 s, C 124 s, D 63 s. Fastest?', ['A', 'B', 'C', 'D'], 'Shortest time.'],
+ ['Thiosulfate: which was most dilute?', ['C', 'A', 'B', 'D'], 'Longest time, slowest rate, fewest particles per volume.'],
+ ['Zinc table: which pair shows the effect of surface area?', ['1 and 2', '2 and 3', '4 and 5', '5 and 6'], 'Only the state of division changes.'],
+ ['Zinc table: which experiments show the effect of concentration?', ['4, 5 and 6', '1, 2 and 3', '2, 3 and 4', '1 and 6'], 'Only the concentration changes.'],
+ ['A graph of time against concentration…', ['slopes down', 'slopes up', 'is flat', 'is a vertical line'], 'Higher concentration, shorter time.'],
+ ['Which belongs on the x-axis in your investigation graph?', ['The independent variable', 'The dependent variable', 'The controlled variables', 'The average of trials'], 'Change it, put it on x.']
+].map(([q, o, e]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e }));
+
+const SPEED = [
+ ['Shorter time = … rate', ['faster', 'slower', 'same', 'no']], ['Minimum energy to react?', ['activation energy', 'kinetic energy', 'heat energy', 'bond energy']], ['Not used up, lowers Eₐ?', ['catalyst', 'reactant', 'product', 'solvent']],
+ ['Powder or chips: faster?', ['powder', 'chips', 'same', 'neither']], ['Hot or cold acid: faster?', ['hot', 'cold', 'same', 'neither']], ['2 or 1 mol L⁻¹: faster?', ['2 mol L⁻¹', '1 mol L⁻¹', 'same', 'neither']],
+ ['Temperature affects frequency, success, or both?', ['both', 'frequency', 'success', 'neither']], ['Catalyst affects frequency, success, or both?', ['success', 'frequency', 'both', 'neither']], ['Concentration affects frequency, success, or both?', ['frequency', 'success', 'both', 'neither']],
+ ['Flat graph means…', ['finished', 'fastest', 'starting', 'error']], ['Volume of reactant: 50 mL of 20 %?', ['10 mL', '20 mL', '40 mL', '5 mL']], ['Volume of water: 100 mL of 30 %?', ['70 mL', '30 mL', '100 mL', '3 mL']],
+ ['The variable you change?', ['independent', 'dependent', 'controlled', 'random']], ['The variable you measure?', ['dependent', 'independent', 'controlled', 'random']], ['How many trials?', ['3', '1', '2', '10']],
+ ['Times recorded in…', ['seconds', 'minutes', 'hours', 'mL']], ['Air is about … % oxygen', ['20', '50', '80', '100']], ['Why sandpaper Mg?', ['remove oxide', 'make it shiny', 'cool it', 'weigh it']],
+ ['Gas lost from marble + acid?', ['CO₂', 'H₂', 'O₂', 'N₂']], ['Gas from Mg + acid?', ['H₂', 'CO₂', 'O₂', 'Cl₂']]
+].map(([q, o]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e: `Answer: ${o[0]}.` }));
+
+/* escape rooms: building explanations and calculations */
+const SYNTH = [
+ { start: 'Acid concentration increased', target: 'a full collision-theory explanation', steps: [
+   { product: 'More acid particles per unit volume', o: ['What happens to the particles?', 'Particles gain kinetic energy', 'Activation energy is lowered', 'Particles get bigger'], a: 0, e: 'Concentration is particles per volume.' },
+   { product: 'More frequent collisions', o: ['So collisions are…', 'more energetic', 'less frequent', 'unchanged'], a: 0, e: 'Crowded room, more bumps.' },
+   { product: 'More successful collisions per unit time', o: ['So in a given time there are…', 'fewer successful collisions', 'the same successful collisions', 'no collisions'], a: 0, e: 'Same proportion succeed, but more collisions.' },
+   { product: 'Faster rate of reaction', o: ['Therefore the rate…', 'decreases', 'stays the same', 'stops'], a: 0, e: 'That’s a full-mark chain.' } ] },
+ { start: 'Temperature increased', target: 'a full collision-theory explanation', steps: [
+   { product: 'Particles gain kinetic energy', o: ['What happens to the particles?', 'More particles per volume', 'Lower activation energy', 'More surface exposed'], a: 0, e: 'Heat → kinetic energy.' },
+   { product: 'They move faster: more frequent collisions', o: ['Effect 1', 'They move slower', 'They stop colliding', 'They join together'], a: 0, e: 'First effect: frequency.' },
+   { product: 'More collisions have Eₖ ≥ Eₐ', o: ['Effect 2', 'Eₐ goes up', 'Fewer collisions have enough energy', 'Orientation no longer matters'], a: 0, e: 'Second (more important) effect: success.' },
+   { product: 'Much faster rate', o: ['Therefore…', 'Slower rate', 'Same rate', 'More product'], a: 0, e: 'Double threat.' } ] },
+ { start: 'Make 80 mL of 60 % HCl from 2 mol L⁻¹ stock', target: 'volumes and concentration', steps: [
+   { product: '48 mL of HCl', o: ['60 ÷ 100 × 80', '60 × 80', '80 ÷ 60', '100 ÷ 60 × 80'], a: 0, e: 'Desired % ÷ 100 × total.' },
+   { product: '32 mL of water', o: ['80 − 48', '80 + 48', '48 ÷ 2', '60 − 48'], a: 0, e: 'Top up to the total.' },
+   { product: '1.2 mol L⁻¹', o: ['2 × 60 ÷ 100', '2 × 100 ÷ 60', '60 ÷ 2', '2 − 0.6'], a: 0, e: 'Original × % ÷ 100.' } ] },
+ { start: 'Gas data: 0, 22, 34, 39, 40, 40 mL at 0–5 min', target: 'rate and finishing time', steps: [
+   { product: 'Rate in first minute = 22 mL min⁻¹', o: ['(22 − 0) ÷ 1', '40 ÷ 5', '22 × 60', '34 − 22'], a: 0, e: 'Change in volume ÷ time.' },
+   { product: 'Finished after 4 min', o: ['First time the volume stops changing', 'When volume = 22 mL', 'At 6 min always', 'At 1 min'], a: 0, e: '40 mL at 4 min and after.' },
+   { product: 'Final volume set by the magnesium', o: ['Magnesium is limiting (acid in excess)', 'The acid is limiting', 'The temperature', 'The time'], a: 0, e: 'Limiting reactant decides the amount.' } ] },
+ { start: 'Investigation: temperature vs time for Mg to disappear', target: 'a C.E.R. conclusion', steps: [
+   { product: 'Claim: as temperature increases, time decreases, so rate increases', o: ['State the trend with both variables', 'Describe the equipment', 'List the safety rules', 'Restate the aim word for word'], a: 0, e: 'Claim = trend.' },
+   { product: 'Evidence: “At 30 °C the average was 85 s; at 70 °C it was 12 s.”', o: ['Quote average values (highest and lowest)', 'Quote one trial only', 'Say “it was faster”', 'Give the room temperature'], a: 0, e: 'Use actual averages.' },
+   { product: 'Reasoning: more kinetic energy → more frequent and more successful collisions', o: ['Explain with particles and collisions', 'Explain with colours', 'Say the acid got stronger', 'Say the magnesium dissolved'], a: 0, e: 'Name the particles: HCl and Mg.' } ] },
+ { start: 'Marble chips (excess) + small amount of acid: 33.20 g → 32.79 g', target: 'CO₂ mass and the effect of doubling chips', steps: [
+   { product: 'CO₂ = 0.41 g', o: ['33.20 − 32.79', '33.20 + 32.79', '32.79 ÷ 2', '33.20 × 0.41'], a: 0, e: 'Mass lost = gas escaped.' },
+   { product: 'Acid is the limiting reactant', o: ['Small amount of acid, large amount of chips', 'Chips are limiting', 'Neither is limiting', 'CO₂ is limiting'], a: 0, e: 'The acid runs out first.' },
+   { product: 'Doubling chips: still 0.41 g', o: ['Same mass of CO₂', 'Twice the CO₂', 'Half the CO₂', 'No CO₂'], a: 0, e: 'Extra chips have no acid left to react with.' } ] }
+];
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('rr_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('rr_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topicById = id => TOPICS.find(t => t.id === id);
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+function sci(x, sf) {
+  sf = sf || 3; if (!isFinite(x) || x === 0) return '–';
+  let e = Math.floor(Math.log10(Math.abs(x))), m = (x / Math.pow(10, e)).toPrecision(sf);
+  if (Math.abs(parseFloat(m)) >= 10) { e++; m = (x / Math.pow(10, e)).toPrecision(sf); }
+  return e === 0 ? m : `${m} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
+}
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'lab', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, lab: renderRateLab, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Dash says: revise a little every day. Frequent, successful sessions beat one big cram.</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>test practice marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>checklist statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge hl">${t.level}</span>
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Rates of reaction checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">Everything in your rates notes, worksheet and internal assessment guide. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(fmt(c[1]), { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(fmt(c[2]))))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('Collision Course · Y11 Rates of Reaction revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${fmt(t.title)}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(fmt(t.summary)))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'rate', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge hl">${t.code} · ${t.level}</span></div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-Y11-Rates-of-Reaction-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3600);
+  };
+  draw();
+}
+
+/* ---------- rate lab ---------- */
+let labLoop = null;
+function renderRateLab() {
+  const st = { c: 1, T: 25, sa: 'foil', cat: false, m: 0.2 };
+  const runs = []; let cur = null;
+  const COLS = ['#2F6FED', '#E5383B', '#169C5B', '#7B3FE4', '#F28C28', '#9C3D1C'];
+  const vmaxOf = m => m / 65.38 * 24000;
+  $('#rsa').innerHTML = Object.keys(SA).map(k => `<button class="chip" data-sa="${k}">${k}</button>`).join('');
+  $('#rm').innerHTML = [0.1, 0.2, 0.4].map(m => `<button class="chip" data-m="${m}">${m} g</button>`).join('');
+  $('#rpre').innerHTML = ZTABLE.map(r => `<button class="chip" data-e="${r[0]}">Expt ${r[0]}</button>`).join('');
+  const sync = () => {
+    $('#rc').value = st.c; $('#rt').value = st.T; $('#rcat').checked = st.cat;
+    $('#rcv').textContent = st.c.toFixed(1) + ' mol L⁻¹'; $('#rtv').textContent = st.T + ' °C';
+    $$('#rsa .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.sa === st.sa)); $$('#rm .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === st.m));
+    const tf = tFinish(st.c, st.T, st.sa, st.cat), vm = vmaxOf(st.m), kRel = Math.exp(ZN.EaR * (1 / 298 - 1 / (st.T + 273))) * (st.cat ? ZN.cat : 1);
+    sim.p = Math.min(0.85, 0.07 * kRel); sim.n = Math.round(8 + st.c * 10); sim.speed = 120 * Math.sqrt((st.T + 273) / 298); sim.layout(st.sa); sim.hits = 0; sim.wins = 0;
+    $('#rstats').innerHTML = `<div><span>Time for the zinc to disappear</span><b>${tf < 10 ? tf.toFixed(1) : Math.round(tf)} s</b></div><div><span>Final volume of hydrogen</span><b>${Math.round(vm)} mL</b></div><div><span>Initial rate</span><b>${(vm * 4.6 / tf).toFixed(1)} mL s⁻¹</b></div><div><span>Successful collisions</span><b id="rsucc">–</b></div>`;
+  };
+  /* ---------- particle canvas ---------- */
+  const cv = $('#rsim'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sim = { parts: [], zinc: [], fx: [], bub: [], hits: 0, wins: 0, p: .07, n: 18, speed: 70, prog: 0,
+    layout(sa) {
+      if (sa === 'foil') this.zinc = [[18, 30, 44, 240]];
+      else if (sa === 'granules') this.zinc = [[40, 60, 40, 40], [120, 190, 44, 44], [60, 200, 38, 38], [30, 130, 34, 34]];
+      else { this.zinc = []; for (let i = 0; i < 18; i++) this.zinc.push([20 + (i * 97) % 500, 40 + (i * 61) % 220, 13, 13]); }
+    } };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#000';
+  function spawn() { while (sim.parts.length < sim.n) sim.parts.push({ x: 120 + Math.random() * (W - 140), y: 20 + Math.random() * (H - 40), a: Math.random() * 6.283, k: .6 + Math.random() * .8 }); sim.parts.length = Math.min(sim.parts.length, sim.n); }
+  function step(dt) {
+    spawn();
+    const shrink = 1 - 0.85 * sim.prog;
+    sim.parts.forEach(q => {
+      const v = sim.speed * q.k; q.x += Math.cos(q.a) * v * dt; q.y += Math.sin(q.a) * v * dt;
+      if (q.x < 8 || q.x > W - 8) { q.a = Math.PI - q.a; q.x = Math.max(8, Math.min(W - 8, q.x)); }
+      if (q.y < 8 || q.y > H - 8) { q.a = -q.a; q.y = Math.max(8, Math.min(H - 8, q.y)); }
+      for (const z of sim.zinc) {
+        const zw = z[2] * shrink, zh = z[3] * shrink, zx = z[0] + (z[2] - zw) / 2, zy = z[1] + (z[3] - zh) / 2;
+        if (q.x > zx - 7 && q.x < zx + zw + 7 && q.y > zy - 7 && q.y < zy + zh + 7) {
+          const ok = Math.random() < Math.min(0.85, sim.p * (0.7 + 0.3 * q.k)); sim.hits++; if (ok) { sim.wins++; sim.bub.push({ x: q.x, y: q.y, r: 3 + Math.random() * 3 }); }
+          sim.fx.push({ x: q.x, y: q.y, t: 0, ok });
+          const dx = q.x - (zx + zw / 2), dy = q.y - (zy + zh / 2);
+          if (Math.abs(dx) / (zw + 14) > Math.abs(dy) / (zh + 14)) { q.a = Math.PI - q.a; q.x = dx > 0 ? zx + zw + 8 : zx - 8; } else { q.a = -q.a; q.y = dy > 0 ? zy + zh + 8 : zy - 8; }
+          break;
+        }
+      }
+    });
+    sim.fx.forEach(f => f.t += dt); sim.fx = sim.fx.filter(f => f.t < .35);
+    sim.bub.forEach(b => { b.y -= 60 * dt; }); sim.bub = sim.bub.filter(b => b.y > -10).slice(-60);
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const shrink = 1 - 0.85 * sim.prog;
+    ctx.fillStyle = '#9AA6B8'; ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2;
+    sim.zinc.forEach(z => { const zw = z[2] * shrink, zh = z[3] * shrink; ctx.fillRect(z[0] + (z[2] - zw) / 2, z[1] + (z[3] - zh) / 2, zw, zh); ctx.strokeRect(z[0] + (z[2] - zw) / 2, z[1] + (z[3] - zh) / 2, zw, zh); });
+    sim.bub.forEach(b => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.283); ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1.5; ctx.stroke(); });
+    sim.parts.forEach(q => { ctx.beginPath(); ctx.arc(q.x, q.y, 6, 0, 6.283); ctx.fillStyle = '#E5383B'; ctx.fill(); ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1.5; ctx.stroke(); });
+    sim.fx.forEach(f => { ctx.beginPath(); ctx.arc(f.x, f.y, 6 + f.t * 40, 0, 6.283); ctx.strokeStyle = f.ok ? '#F2B705' : css('--muted'); ctx.lineWidth = f.ok ? 4 : 1.5; ctx.stroke(); });
+    ctx.fillStyle = css('--ink'); ctx.font = '13px sans-serif'; ctx.fillText('● acid particles   ■ zinc   yellow flash = successful collision   grey = bounce off', 12, H - 10);
+    const s = $('#rsucc'); if (s) s.textContent = sim.hits >= 15 ? `${Math.round(sim.wins / sim.hits * 100)} % (${sim.wins} of ${sim.hits})` : sim.hits ? 'counting…' : '–';
+  }
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if ($('#v-lab').classList.contains('on')) {
+      if (!reduce) step(dt);
+      if (cur) { cur.el += dt; const frac = Math.min(1, cur.el / cur.dur); cur.tNow = frac * cur.axis; sim.prog = Math.min(1, cur.tNow / cur.tf); drawGraph(); if (frac >= 1) { runs.push(cur); cur = null; drawGraph(); } }
+      draw();
+    }
+    labLoop = requestAnimationFrame(frame);
+  }
+  /* ---------- graph ---------- */
+  const nice = v => { const s = [10, 20, 30, 50, 100, 150, 200, 300, 400, 600]; return s.find(x => x >= v) || Math.ceil(v / 100) * 100; };
+  function axesMax() { const all = runs.concat(cur ? [cur] : []); return { tx: nice(Math.max(20, ...all.map(r => r.tf * 1.15))), vy: Math.max(...all.map(r => r.vm), 73) > 80 ? 160 : 80 }; }
+  function drawGraph() {
+    const all = runs.concat(cur ? [cur] : []), { tx, vy } = axesMax(), x0 = 60, y0 = 230, w = 470, h = 200, X = t => x0 + t / tx * w, Y = v => y0 - v / vy * h;
+    let b = `<path d="M${x0},${y0 - h} V${y0} H${x0 + w}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
+    for (let i = 0; i <= 5; i++) { const t = tx * i / 5; b += L(X(t), y0, X(t), y0 + 5) + T(X(t), y0 + 18, Math.round(t), 'tiny', 'middle'); }
+    for (let i = 1; i <= 4; i++) { const v = vy * i / 4; b += `<line x1="${x0}" y1="${Y(v)}" x2="${x0 + w}" y2="${Y(v)}" style="stroke:var(--line)"/>` + T(x0 - 8, Y(v) + 4, v, 'tiny', 'end'); }
+    b += T(x0 + w / 2, y0 + 36, 'time (s)', 'tiny', 'middle') + `<text x="18" y="${y0 - h / 2}" class="tiny" text-anchor="middle" transform="rotate(-90 18 ${y0 - h / 2})">volume of hydrogen (mL)</text>`;
+    all.forEach(r => {
+      const end = r === cur ? r.tNow : tx, pts = [];
+      for (let i = 0; i <= 80; i++) { const t = end * i / 80; pts.push(X(t).toFixed(1) + ',' + Y(r.vm * (1 - Math.exp(-4.6 * t / r.tf))).toFixed(1)); }
+      b += `<polyline points="${pts.join(' ')}" style="fill:none;stroke:${r.col};stroke-width:3.5;stroke-linejoin:round"/>`;
+    });
+    if (!all.length) b += T(x0 + w / 2, y0 - h / 2, 'Press Run to start a reaction', 'note', 'middle');
+    $('#rgraph').innerHTML = `<b>Volume of hydrogen against time</b>${SV(560, 274, b, 'Volume of hydrogen against time for each run')}<div class="legend" style="display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem">${all.map(r => `<span><span class="swatch" style="background:${r.col}"></span>${r.label}</span>`).join('')}</div>`;
+  }
+  function run() {
+    if (cur) { runs.push(cur); cur = null; }
+    if (runs.length >= 6) runs.shift();
+    const tf = tFinish(st.c, st.T, st.sa, st.cat);
+    cur = { tf, vm: vmaxOf(st.m), col: COLS[(runs.length + (run.n = (run.n || 0) + 1)) % COLS.length], label: `${st.c.toFixed(1)} mol L⁻¹, ${st.T} °C, ${st.sa}, ${st.m} g${st.cat ? ', catalyst' : ''}: ${tf < 10 ? tf.toFixed(1) : Math.round(tf)} s`, el: 0, tNow: 0 };
+    cur.axis = axesMax().tx; cur.dur = reduce ? 0.01 : 3.5; sim.bub = []; sim.prog = 0;
+  }
+  $('#rc').addEventListener('input', e => { st.c = +e.target.value; sync(); });
+  $('#rt').addEventListener('input', e => { st.T = +e.target.value; sync(); });
+  $('#rcat').addEventListener('change', e => { st.cat = e.target.checked; sync(); });
+  $$('#rsa .chip').forEach(b => b.addEventListener('click', () => { st.sa = b.dataset.sa; sync(); }));
+  $$('#rm .chip').forEach(b => b.addEventListener('click', () => { st.m = +b.dataset.m; sync(); }));
+  $$('#rpre .chip').forEach(b => b.addEventListener('click', () => { const r = ZTABLE[+b.dataset.e - 1]; Object.assign(st, { c: r[1], T: r[2], sa: r[3], cat: false, m: 0.2 }); sync(); run(); }));
+  $('#rrun').addEventListener('click', run);
+  $('#rclear').addEventListener('click', () => { runs.length = 0; cur = null; sim.prog = 0; drawGraph(); });
+  sync(); drawGraph(); labLoop = requestAnimationFrame(frame);
+
+  /* ---------- dilution calculator ---------- */
+  $('#dilPanel').innerHTML = `<h3>Dilution table calculator</h3><p class="lead">Volume of reactant = desired % ÷ 100 × total volume. Make enough for three trials plus a spare.</p>
+    <div class="dilgrid"><div><label for="dtot">Total volume (mL)</label><input id="dtot" type="number" min="5" step="5" value="50"></div><div><label for="dc0">Stock concentration (mol L⁻¹)</label><input id="dc0" type="number" min="0.1" step="0.1" value="2"></div></div><div class="tablewrap" id="dtab"></div>`;
+  const dil = () => { const tot = +$('#dtot').value || 0, c0 = +$('#dc0').value || 0; $('#dtab').innerHTML = `<table><tr><th>Concentration (%)</th><th>Concentration (mol L⁻¹)</th><th>Volume of reactant (mL)</th><th>Volume of water (mL)</th><th>Total volume (mL)</th></tr>${[20, 40, 60, 80, 100].map(p => `<tr><td>${p}</td><td>${+(c0 * p / 100).toFixed(2)}</td><td>${+(p / 100 * tot).toFixed(1)}</td><td>${+(tot - p / 100 * tot).toFixed(1)}</td><td>${tot}</td></tr>`).join('')}</table>`; };
+  $('#dtot').addEventListener('input', dil); $('#dc0').addEventListener('input', dil); dil();
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Ka pai!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = body => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Pair Up', desc: 'Memory match: key terms and what they mean.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'fact', name: 'Factor Detective', desc: 'Concentration, surface area, temperature or catalyst? Name the factor.', icon: ICON('<circle cx="18" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26,26 L38,38" stroke="currentColor" stroke-width="4"/><circle cx="18" cy="18" r="4" fill="#F28C28"/>'), run: () => roundGame({ key: 'fact', title: 'Factor Detective', intro: 'Crushed: surface area. Heated: temperature. Stronger solution: concentration. Not used up: catalyst.', items: FACTQ }) },
+ { id: 'freq', name: 'How Often or How Hard?', desc: 'Does each change affect collision frequency, success rate, or both?', icon: ICON('<circle cx="12" cy="22" r="8" fill="#2F6FED"/><circle cx="32" cy="22" r="8" fill="#E5383B"/><path d="M20,10 l2,6 4,-3 -1,5 5,1" fill="none" stroke="#F2B705" stroke-width="2.5"/>'), run: () => roundGame({ key: 'freq', title: 'How Often or How Hard?', intro: 'Concentration and surface area: frequency. Catalyst: success. Temperature: both.', items: FREQQ }) },
+ { id: 'var', name: 'Variable Sorter', desc: 'Independent, dependent or controlled?', icon: ICON('<rect x="4" y="8" width="10" height="28" rx="3" fill="#2F6FED"/><rect x="17" y="14" width="10" height="22" rx="3" fill="#E5383B"/><rect x="30" y="20" width="10" height="16" rx="3" fill="#169C5B"/>'), run: () => roundGame({ key: 'var', title: 'Variable Sorter', intro: 'I change it (independent), I measure it (dependent), I keep it the same (controlled).', items: VARQ }) },
+ { id: 'dil', name: 'Dilution Station', desc: 'Volumes and concentrations for dilution tables.', icon: ICON('<path d="M8,10 V34 Q8,38 12,38 H20 Q24,38 24,34 V10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="10" y="24" width="12" height="12" fill="#2F6FED"/><path d="M28,12 V34 Q28,38 32,38 H36 Q40,38 40,34 V12" fill="none" stroke="currentColor" stroke-width="3"/><rect x="30" y="30" width="8" height="6" fill="#2F6FED"/>'), run: () => roundGame({ key: 'dil', title: 'Dilution Station', intro: 'Reactant = % ÷ 100 × total. Water = total − reactant. Concentration = stock × % ÷ 100.', items: DILQ }) },
+ { id: 'graph', name: 'Graph Reader', desc: 'Read rate graphs and data tables from your worksheet.', icon: ICON('<path d="M6,38 H40 M6,38 V6" stroke="currentColor" stroke-width="3" fill="none"/><path d="M8,36 C14,14 24,10 38,10" stroke="#E5383B" stroke-width="3" fill="none"/>'), run: () => roundGame({ key: 'graph', title: 'Graph Reader', intro: 'Steep = fast, flat = finished. Shorter time = faster. Final amount follows the limiting reactant.', items: GRAPHQ }) },
+ { id: 'speed', name: 'Rate Race', desc: '60 seconds of quick-fire questions.', icon: ICON('<circle cx="22" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V14 M22,24 L29,28" stroke="#E5383B" stroke-width="3"/><path d="M18,5 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'speed', title: 'Rate Race', intro: 'Quick-fire questions. You have 60 seconds: go!', items: SPEED, timed: 60 }) },
+ { id: 'synth', name: 'Explanation Escape Room', desc: 'Build full-mark explanations and calculations one door at a time.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Ka pai!', 'Tino pai!', 'Successful collision!', 'You beat the activation energy!', 'Full speed ahead!', 'Catalytic!'];
+const groans = ['Not quite.', 'Wrong orientation!', 'Not enough energy that time.', 'Bounced off: try again.'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  const mix = it => { if (it.keep) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  let items = shuffle(cfg.items).map(mix), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items).map(mix)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Pair Up</h3><p class="lead">Turn over two cards at a time. Match each term with its meaning in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">⚡</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Like electrons in an orbital, these cards are happiest in pairs.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">⚡</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.product : '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Explanation Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Get from <b>${room.start}</b> to <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> choose the step that gives <b>${st.product}</b>.</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right step of working opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That step wouldn’t get you there. Try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for the test.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your test practice answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+</script>
+</body>
+</html>
