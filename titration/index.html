@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drop by Drop · Y11 Titration Skills Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F8; --paper:#FFFFFF; --paper2:#F6F9FC; --ink:#17233B; --muted:#56637A; --line:#D3DCE8;
+  --carbon:#2B2F36; --oxygen:#E5383B; --nitrogen:#2F6FED; --chlorine:#169C5B; --sulfur:#F2B705; --bromine:#9C3D1C;
+  --hl:#7B3FE4; --hlbg:#F1EAFF; --ok:#169C5B; --okbg:#E3F6EC; --bad:#D62F33; --badbg:#FDE7E7;
+  --shadow:0 2px 0 rgba(23,35,59,.08);
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+    --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+    --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+    --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --paper:#16223A; --paper2:#1B2944; --ink:#E8EEF8; --muted:#A3B1C7; --line:#2C3D5E;
+  --carbon:#C9D2E0; --oxygen:#FF6B6E; --nitrogen:#6E9BFF; --chlorine:#3FD08A; --sulfur:#FFD34D; --bromine:#E08660;
+  --hl:#B48CFF; --hlbg:#2A2150; --ok:#3FD08A; --okbg:#143A2A; --bad:#FF6B6E; --badbg:#3E1A22;
+  --shadow:0 2px 0 rgba(0,0,0,.3); color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(circle at 1px 1px, rgba(136,160,192,.28) 1.2px, transparent 0);background-size:26px 26px;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--nitrogen)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--nitrogen);outline-offset:2px;border-radius:6px}
+img,svg{max-width:100%}
+sub,sup{font-size:.72em;line-height:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:800}
+h4{font-size:1.08rem;font-weight:600}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.topin{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:34px;height:34px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.93rem;border:2px solid transparent}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.themebtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem}
+.hubbtn{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 10px;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}.hubbtn:hover{border-color:var(--ink)}
+
+main{padding:40px 0 60px}
+.view{display:none}
+.view.on{display:block}
+
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;line-height:.98;margin-bottom:.35em}
+.hero h1 .chain{display:block;height:22px;margin-top:8px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:34em}
+.mascotbox{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.mascotbox svg.benzo{width:150px;height:150px;display:block;margin:0 auto;overflow:visible}
+.bubble{background:var(--paper2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:5.2em;font-size:1rem}
+.bubble small{display:block;color:var(--muted);margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .benzo .ring{animation:spin 14s linear infinite;transform-origin:75px 75px}
+  .benzo .ring.r2{animation-duration:19s;animation-direction:reverse}
+  .benzo .ring.r3{animation-duration:23s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:9px 16px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.toc button span:last-child{flex:1}
+.btn.small{padding:6px 11px;font-size:.9rem;box-shadow:2px 2px 0 var(--ink);border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.path{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:10px 0 36px}
+.path a{flex:1 1 150px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px 14px 12px;min-width:140px}
+.path a b{font-family:var(--display);font-size:1.15rem;display:block}
+.path a span{font-size:.9rem;color:var(--muted)}
+.path .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;color:var(--muted);font-size:.78rem;min-width:62px}
+.path .arr svg{width:54px;height:14px}
+@media (max-width:760px){.path .arr{display:none}.path{gap:10px}}
+
+.syl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c,var(--carbon));border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%}
+.topic:hover{border-color:var(--ink);border-left-color:var(--c)}
+.topic .code{font-size:.82rem;color:var(--muted);font-weight:700}
+.topic h4{margin:.2em 0 .3em}
+.topic p{font-size:.92rem;color:var(--muted);margin:0}
+.badge{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted)}
+.badge.hl{background:var(--hlbg);color:var(--hl);border-color:transparent}
+.done-tick{float:right;font-size:.8rem;color:var(--ok);font-weight:700}
+.progress{display:flex;gap:18px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 30px}
+.progress div{min-width:120px}
+.progress b{font-family:var(--display);font-size:1.6rem;display:block;line-height:1.1}
+.progress span{font-size:.88rem;color:var(--muted)}
+
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:46em}
+
+.notes-layout{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.notes-layout>*,.mapwrap>*,.fc-wrap>*{min-width:0}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;gap:6px}
+.toc button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:.93rem;display:flex;gap:8px;align-items:center}
+.toc button .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.toc button[aria-selected="true"]{border-color:var(--ink);background:var(--paper2)}
+.methods{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.methods button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 13px;font-weight:700;font-size:.9rem}
+.methods button[aria-selected="true"]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.note-body ul{padding-left:1.2em;margin:0 0 1em}
+.note-body li{margin-bottom:.45em}
+.note-body table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tablewrap{overflow-x:auto;margin:0 0 1em}
+.note-body th,.note-body td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.note-body th{background:var(--paper2);font-family:var(--display)}
+.cornell{display:grid;grid-template-columns:.8fr 1.4fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.cornell .cue,.cornell .ans{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cornell .cue{background:var(--paper2);font-weight:700;border-right:2px solid var(--ink)}
+.cornell .ans.hidden{color:transparent;background:repeating-linear-gradient(45deg,var(--paper2),var(--paper2) 8px,var(--paper) 8px,var(--paper) 16px);cursor:pointer}
+.cornell .sum{grid-column:1/-1;padding:12px 14px;background:var(--hlbg)}
+.hook{border-left:6px solid var(--sulfur);background:var(--paper2);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.trap{border-left:6px solid var(--oxygen);background:var(--badbg);padding:10px 14px;border-radius:0 12px 12px 0;margin-bottom:10px}
+.simple{font-size:1.08rem;max-width:40em}
+.figure{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.mol text{fill:var(--ink);font-family:var(--body);font-size:20px}
+.mol .small{font-size:15px}
+.mol .tiny{font-size:13px;fill:var(--muted)}
+.mol .lab{font-size:13px;fill:var(--ink);font-weight:700}
+.mol .note{font-size:14px;fill:var(--ink)}
+.mol line,.mol path.b{stroke:var(--ink);stroke-width:2;fill:none}
+.mol .dash{stroke-dasharray:5 4}
+.mol .red{fill:var(--oxygen)}
+.mol .blue{fill:var(--nitrogen)}
+.mol .green{fill:var(--chlorine)}
+.mol .purple{fill:var(--hl)}
+.mech{border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--paper)}
+.mech .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--paper2);border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.mech .mhead h4{margin:0}
+.mech .stage{padding:10px;overflow-x:auto}
+.mech .stage svg{min-width:460px;width:100%;height:auto;display:block}
+.mech .cap{padding:10px 14px;border-top:1px solid var(--line);min-height:4.2em}
+.mech .dots{display:flex;gap:6px}
+.mech .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mech .dots i.on{background:var(--oxygen)}
+.obox{display:inline-flex;align-items:center;justify-content:center;width:2.3em;height:1.9em;border:2px solid var(--ink);margin-right:-2px;font-weight:700;background:var(--paper);letter-spacing:-.1em;vertical-align:middle}
+.obox.hot{background:var(--sulfur);color:#17233B}
+.orbrow{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.orbrow .el{font-family:var(--display);font-weight:800;min-width:2.4em}
+.orbrow .sub{display:inline-flex;align-items:center;white-space:nowrap}
+.orbrow .sl{font-size:.8rem;color:var(--muted);margin:0 2px 0 10px}
+.ie-el{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+
+.fc-wrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:start}
+.flash{perspective:1200px;height:300px;cursor:pointer;margin-bottom:14px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.flash .inner{transition:none}}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);box-shadow:6px 6px 0 var(--ink);overflow:auto}
+.flash .back{transform:rotateY(180deg);background:var(--paper2)}
+.flash .face .tagline{position:absolute;top:12px;left:16px;font-size:.8rem;color:var(--muted);font-weight:700}
+.flash .face .q{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;line-height:1.25}
+.flash .face .a{font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:.87rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--chlorine);width:0}
+
+.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.gamecard{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.gamecard:hover{transform:translate(-1px,-1px)}
+.gamecard .gi{font-size:0;margin-bottom:6px}
+.gamecard .gi svg{width:44px;height:44px}
+.gamecard h4{margin:.1em 0 .25em;font-size:1.15rem}
+.gamecard p{font-size:.9rem;color:var(--muted);margin:0}
+.gamecard[aria-pressed="true"]{background:var(--paper2);outline:3px solid var(--sulfur)}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{aspect-ratio:1.25;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.95rem}
+.mcard.up{background:var(--paper);color:var(--ink)}
+.mcard.matched{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.mcard .back-hex{opacity:.55;font-family:var(--display);font-size:1.6rem}
+@media (max-width:560px){.memory{grid-template-columns:repeat(3,1fr)}.mcard{font-size:.82rem}}
+.bigq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;margin:6px 0 16px;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;text-align:left;font-weight:700}
+.opt:hover:not([disabled]){background:var(--paper2)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);border:1px solid var(--line);min-height:3em}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.statbar{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;margin-bottom:10px;color:var(--muted)}
+.statbar b{color:var(--ink)}
+.ielist{font-family:var(--display);font-size:1.15rem;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.ielist span{border:2px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--paper2)}
+.ielist span i{font-style:normal;font-size:.75rem;color:var(--muted);margin-right:4px}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 16px}
+.steps .cmpd{border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:var(--paper);font-weight:700}
+.steps .cmpd.target{border-style:dashed;color:var(--muted)}
+.steps .cmpd.got{background:var(--okbg);border-color:var(--ok)}
+.steps .ar{color:var(--muted);font-size:.85rem;text-align:center;max-width:180px}
+
+.qnum{color:var(--muted);font-weight:700;font-size:.9rem}
+.mcq .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mcq .opt b{font-family:var(--display);min-width:1.4em}
+.reviewlist{list-style:none;padding:0;margin:0}
+.reviewlist li{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;background:var(--paper)}
+.reviewlist li.r{border-left:6px solid var(--ok)} .reviewlist li.w{border-left:6px solid var(--bad)}
+.timer{font-variant-numeric:tabular-nums}
+
+.exq{margin-bottom:26px}
+.exq .stem{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.part{border-top:1px dashed var(--line);padding:12px 0}
+.part .ph{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.part .mk{white-space:nowrap;color:var(--muted)}
+.part textarea{width:100%;min-height:74px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+.ms{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-top:6px}
+.ms.show{display:block}
+.ms label{display:flex;gap:8px;align-items:flex-start;margin-bottom:4px;cursor:pointer}
+.ms input{margin-top:5px;width:18px;height:18px;flex:none}
+.ms .note{font-size:.88rem;color:var(--muted);margin-top:4px}
+.scorepill{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 12px;font-weight:700}
+
+/* spectrum lab */
+.mapwrap{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.mapsvg{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow-x:auto;padding:6px}
+.mapsvg svg{min-width:640px;width:100%;display:block}
+.mapsvg text{fill:var(--ink);font-family:var(--body);font-size:14px}
+.mapsvg .tiny{font-size:12px;fill:var(--muted)}
+.mapsvg .lvl{stroke:var(--ink);stroke-width:2}
+.mapsvg .lvl.inf{stroke-dasharray:6 5}
+.mapsvg .tr{cursor:pointer}
+.mapsvg .tr .v{stroke-width:3;fill:none}
+.mapsvg .tr .hit{stroke:transparent;stroke-width:18;fill:none}
+.mapsvg .tr.lim .v{stroke-dasharray:5 4}
+.mapsvg .tr:hover .v,.mapsvg .tr.sel .v{stroke-width:6}
+.mapinfo{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+.mapinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px}
+.mapinfo dt{color:var(--muted);font-size:.9rem}
+.mapinfo dd{margin:0;font-weight:700}
+.strip{background:#0b1220;border-radius:10px;display:block;width:100%;margin:6px 0}
+.calcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+.calcgrid label{font-weight:700;display:block;margin-bottom:4px}
+.calcgrid input{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.calcout{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.98rem}
+.calcout p{margin:0 0 4px}
+.swatch{display:inline-block;width:1em;height:1em;border-radius:3px;vertical-align:-2px;border:1px solid var(--line);margin-right:4px}
+
+
+.nuc{display:inline-flex;align-items:center;gap:1px;font-weight:700}
+.nuc>span{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.62em;line-height:1.05;font-weight:700}
+.nuc sup,.nuc sub{font-size:1em;line-height:1.05;vertical-align:baseline}
+.ptab{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+.pel{aspect-ratio:1;border:2px solid var(--line);border-radius:6px;background:var(--paper);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;min-width:0}
+.pel b{font-family:var(--display);font-size:clamp(.62rem,1.6vw,1.05rem)}
+.pel i{font-style:normal;font-size:clamp(.5rem,1vw,.7rem);color:var(--muted)}
+.pel.s{border-top:5px solid var(--oxygen)}.pel.p{border-top:5px solid var(--nitrogen)}.pel.d{border-top:5px solid var(--sulfur)}
+.pel[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.pel[aria-pressed="true"] i{color:var(--paper)}
+.cfgbig{font-family:var(--display);font-size:clamp(1.25rem,3.2vw,1.9rem);font-weight:600;line-height:1.3;margin:2px 0 10px;word-break:break-word}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.kv span{display:block;font-size:.82rem;color:var(--muted)}.kv b{font-family:var(--display);font-size:1.3rem}
+.scroll{overflow-x:auto}
+
+.e20{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:8px}
+.e20 span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:.85rem;text-align:center}.e20 b{display:block;font-family:var(--display);font-size:1.05rem}
+.lewisgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.lewisgrid svg{background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.testrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.testrow .figure{text-align:center}.testrow svg{max-height:200px;display:block;margin:0 auto 6px}
+.tubes svg{display:block;margin:0 auto}
+.labpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+.labpick h4{margin-bottom:8px}.grp{font-size:.82rem;color:var(--muted);font-weight:700;margin:8px 0 4px}
+.tubes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.tubes .figure{text-align:center;margin:0}.tubes svg{max-height:220px}
+.eqbig{font-family:var(--display);font-size:clamp(1.15rem,2.8vw,1.7rem);font-weight:600;line-height:1.35;margin:2px 0 10px;word-break:break-word}
+.kind{display:inline-block;font-family:var(--display);font-weight:800;font-size:1.2rem;padding:4px 14px;border-radius:999px;color:#fff}
+@media (prefers-reduced-motion:no-preference){.bub{animation:rise 1.8s linear infinite;transform-box:fill-box}@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-110px);opacity:0}}}
+@media (max-width:700px){.labpick{grid-template-columns:1fr}.tubes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.ratelab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.ctrls label{display:block;font-weight:700;margin:10px 0 4px}.ctrls input[type=range]{width:100%;accent-color:var(--oxygen);height:28px}
+#rsim{width:100%;height:auto;border:2px solid var(--ink);border-radius:14px;background:var(--paper2);display:block}
+.dilgrid{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:10px}.dilgrid label{font-weight:700;display:block}.dilgrid input{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;width:140px;background:var(--paper);color:var(--ink)}
+@media (max-width:800px){.ratelab{grid-template-columns:1fr}}
+
+.ltool label{font-weight:700;display:block;margin-bottom:4px}
+.ltool input,.ltool select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:0}
+.lrow{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.lrow>div{flex:1 1 150px}
+.lrow input,.lrow select{width:100%}
+.lout{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+.lout .big{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;margin:4px 0}
+.err{color:var(--bad);font-weight:700}
+.tlab{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:700px){.tlab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.tl-left .tctl .btn{padding:6px 8px}}
+.tl-left #tView svg{max-height:520px;width:100%}
+.tctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hold{touch-action:none;user-select:none;-webkit-user-select:none}
+.zoomwrap{max-width:200px;margin:0 auto 10px;border:2px solid var(--line);border-radius:12px;padding:6px;background:var(--paper)}
+.tmsg{background:var(--paper2);border:1px solid var(--line);border-left:5px solid var(--nitrogen);border-radius:10px;padding:10px 12px;margin-bottom:10px;min-height:3em}
+.tmsg.warn{border-left-color:var(--bad)}.tmsg.good{border-left-color:var(--good)}
+.ttab input{width:72px;font:inherit;padding:5px 6px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);text-align:center}
+.ttab input:disabled{opacity:.55;background:transparent}.ttab input.ok,.ltool input.ok,#tCalc input.ok{border-color:var(--good)}.ttab input.bad,#tCalc input.bad{border-color:var(--bad)}
+#tCalc input,#tAvg input:not([type=checkbox]),#tTitle{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+.elrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-bottom:6px;align-items:center}
+footer{border-top:2px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .notes-layout,.fc-wrap,.mapwrap{grid-template-columns:1fr}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap}
+  .toc button{flex:1 1 200px}
+  .mapinfo{position:static}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .cornell{grid-template-columns:1fr}
+  .cornell .cue{border-right:none}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  nav.tabs a{white-space:nowrap}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E5383B"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FED"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7D8AA0"/></marker>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home" aria-label="Drop by Drop home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16,4 V14 L6,34 Q5,37 9,37 H31 Q35,37 34,34 L24,14 V4" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M10,27 H30 L33,34 H7 Z" fill="#FF8CC6"/><path d="M20,0 q-3,4 0,6 q3,-2 0,-6" fill="#2F6FED"/></svg>
+      Drop by Drop
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#notes">Notes</a>
+      <a href="#lab">Titration lab</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#games">Games</a>
+      <a href="#test">Quiz</a>
+      <a href="#exam">Test practice</a>
+    </nav>
+    <a class="hubbtn" href="../" aria-label="All Year 11 Chemistry revision sites">← All sites</a>
+    <button class="themebtn" id="themeBtn" aria-label="Switch colour theme">◐ Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>One drop makes all the difference.
+        <svg class="chain" viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0,11 C10,-4 20,26 30,11 S50,-4 60,11 S80,26 90,11 S110,-4 120,11 S140,26 150,11 S170,-4 180,11 S200,26 210,11 S230,-4 240,11 S260,26 270,11 S290,-4 300,11 S320,26 330,11 S350,-4 360,11 S380,26 390,11 S410,-4 420,11" fill="none" stroke="#E5383B" stroke-width="4"/></svg>
+      </h1>
+      <p class="lede">Revision for Year 11 Chemistry: Titration Skills. Pipettes, burettes, reading the meniscus, finding the end point, the data table (half your marks!), concordant results and titration calculations. Read the notes, practise in the lab, then test yourself until it sticks.</p>
+      <div class="row"><a class="btn primary" href="#notes">Start with the notes</a><a class="btn" href="#test">Take the quiz</a></div>
+    </div>
+    <div class="mascotbox">
+      <svg class="benzo" viewBox="0 0 150 150" role="img" aria-label="Phenny, a cartoon conical flask blushing pink, with a drop falling in">
+        <path d="M66,52 q-6,-10 0,-16 q6,6 0,16" fill="#2F6FED" stroke="#17233B" stroke-width="2.5"/>
+        <path d="M58,58 V80 L26,134 Q22,142 32,142 H118 Q128,142 124,134 L92,80 V58" fill="#FFFFFF" stroke="#17233B" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="52" y="52" width="46" height="10" rx="4" fill="#FFFFFF" stroke="#17233B" stroke-width="4"/>
+        <path d="M40,112 L30,132 Q28,138 34,138 H116 Q122,138 120,132 L110,112 Z" fill="#FF8CC6"/>
+        <circle cx="62" cy="100" r="6" fill="#17233B"/><circle cx="88" cy="100" r="6" fill="#17233B"/><circle cx="64" cy="98" r="2" fill="#fff"/><circle cx="90" cy="98" r="2" fill="#fff"/>
+        <ellipse cx="50" cy="114" rx="8" ry="5" fill="#FF3EA5" opacity=".7"/><ellipse cx="100" cy="114" rx="8" ry="5" fill="#FF3EA5" opacity=".7"/>
+        <path d="M66,116 q9,8 18,0" stroke="#17233B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <rect x="18" y="142" width="114" height="6" rx="2" fill="#FFFFFF" stroke="#17233B" stroke-width="2.5"/>
+      </svg>
+      <div class="bubble" id="joke" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px;justify-content:center"><button class="btn small" id="jokeBtn">Another joke</button></div>
+    </div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <h3>Suggested study path</h3>
+  <div class="path">
+    <a href="#notes"><b>Notes</b><span>Seven ways to learn each topic</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>read</div>
+    <a href="#flashcards"><b>Flashcards</b><span>Retrieval practice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>recall</div>
+    <a href="#games"><b>Games</b><span>Apply it quickly</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>apply</div>
+    <a href="#test"><b>Quiz</b><span>Multiple choice</span></a>
+    <div class="arr"><svg viewBox="0 0 54 14"><path d="M0,7 H48 M42,1 L52,7 L42,13" stroke="currentColor" stroke-width="2" fill="none"/></svg>check</div>
+    <a href="#exam"><b>Test practice</b><span>Structured questions</span></a>
+  </div>
+
+  <h3>Syllabus coverage</h3>
+  <p class="lead">Tap a topic to open its notes. The sections follow your Titration Skills notes and the two formative practical tasks.</p>
+  <div class="syl" id="syl"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <h2>Study notes</h2>
+  <p class="lead">Each topic comes seven ways. Use quick notes to learn, Cornell notes to self-test, the visual for the big picture, and the traps before an exam.</p>
+  <div class="notes-layout">
+    <div class="toc" id="toc" role="tablist" aria-label="Topics"></div>
+    <div class="panel" id="notePanel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-lab">
+  <h2>Titration lab</h2>
+  <p class="lead">A virtual titration with your formative tasks. Fill the burette, read the meniscus, titrate to a faint pink end point, fill in a proper data table, get three concordant titres, then do the calculation. Each run uses a slightly different mystery concentration.</p>
+  <div class="chips" id="labTabs" style="margin-bottom:14px"></div>
+  <div class="panel" id="labTool"></div>
+</section>
+
+<section class="view" id="v-flashcards">
+  <h2>Flashcards</h2>
+  <p class="lead">Say the answer out loud before you flip. Cards you mark “Got it” are saved in this browser, so the deck shrinks as you learn.</p>
+  <div class="fc-wrap">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="inner">
+          <div class="face front"><span class="tagline" id="fcTagF"></span><div class="q" id="fcQ"></div></div>
+          <div class="face back"><span class="tagline" id="fcTagB"></span><div class="a" id="fcA"></div></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn small" id="fcPrev">Previous</button>
+        <button class="btn small" id="fcFlip">Flip</button>
+        <button class="btn small" id="fcAgain">Again</button>
+        <button class="btn small primary" id="fcGot">Got it</button>
+        <button class="btn small" id="fcNext">Next</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Deck</h4>
+      <div class="chips" id="fcChips"></div>
+      <p style="margin-top:12px" id="fcCount"></p>
+      <div class="meter"><i id="fcMeter"></i></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn small" id="fcShuffle">Shuffle</button>
+        <label style="font-size:.92rem"><input type="checkbox" id="fcHide" checked> Hide cards I’ve got</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn small" id="fcReset">Reset progress</button></div>
+      <p style="font-size:.86rem;color:var(--muted);margin-top:12px">Keys: space flips, arrows move, G marks “Got it”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-games">
+  <h2>Games</h2>
+  <p class="lead">Short, fast and a little bit competitive. Best scores are saved in this browser.</p>
+  <div class="gamegrid" id="gameMenu"></div>
+  <div class="panel" id="gameStage"></div>
+</section>
+
+<section class="view" id="v-test">
+  <h2>Quiz</h2>
+  <p class="lead">Twenty-four multiple-choice questions on the equipment, readings, results and calculations. Each answer is explained straight away.</p>
+  <div class="panel" id="testStage"></div>
+</section>
+
+<section class="view" id="v-exam">
+  <h2>Test practice</h2>
+  <p class="lead">Structured questions with marks, based on your notes and the two formative titration tasks. Write your answer first, then reveal the marking guide and tick the points you earned to score yourself honestly.</p>
+  <div id="examStage"></div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">Drop by Drop is a revision resource for St Peter’s Diploma Year 11 Chemistry: Titration Skills. It follows the unit’s notes and formative practical tasks. The Titration lab is a simulation, not a substitute for real practice: always follow your teacher’s safety instructions in the lab.</div>
+</footer>
+<script>
+/* ===================== helpers ===================== */
+const SV = (w, h, body, label) => `<svg class="mol" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label || 'diagram'}">${body}</svg>`;
+const T = (x, y, s, cls, anchor) => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+const L = (x1, y1, x2, y2, cls) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${cls ? ` class="${cls}"` : ''}/>`;
+function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const sf = (x, n) => { if (!isFinite(x)) return '–'; if (x === 0) return '0'; const a = Math.abs(x); if (a >= 1e5 || a < 1e-3) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toPrecision(n) + ' × 10' + String(e).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''); } const s = x.toPrecision(n); return s.includes('e') ? String(Math.round(x)) : s; };
+const r1 = x => Math.round(x * 10 + 1e-9) / 10;
+const f2 = x => (Math.round(x * 20 + 1e-9) / 20).toFixed(2);
+const INK = 'style="stroke:var(--ink);fill:none;stroke-width:2"';
+
+/* ===================== drawings ===================== */
+/* zoomed burette scale: level = burette reading (mL). Numbers read DOWNWARDS. */
+function zoom(level, opt) {
+  opt = opt || {}; const W = opt.w || 200, H = opt.h || 260, ppm = opt.ppm || 100, cy = H / 2, x0 = 50, x1 = 122;
+  let s = `<rect x="${x0}" y="0" width="${x1 - x0}" height="${H}" style="fill:var(--paper)"/>`;
+  const ym = cy;
+  s += `<path d="M${x0 + 1},${ym - 9} Q${(x0 + x1) / 2},${ym + 9} ${x1 - 1},${ym - 9} L${x1 - 1},${H} L${x0 + 1},${H} Z" style="fill:#7FB8FF;opacity:.55"/>`;
+  s += `<path d="M${x0 + 1},${ym - 9} Q${(x0 + x1) / 2},${ym + 9} ${x1 - 1},${ym - 9}" style="fill:none;stroke:#2F6FED;stroke-width:2.5"/>`;
+  const lo = Math.floor((level - H / 2 / ppm) * 10) - 1, hi = Math.ceil((level + H / 2 / ppm) * 10) + 1;
+  for (let k = lo; k <= hi; k++) {
+    if (k < 0 || k > 500) continue;
+    const v = k / 10, y = cy + (v - level) * ppm; if (y < -10 || y > H + 10) continue;
+    const major = k % 10 === 0, half = k % 5 === 0;
+    s += `<line x1="${x0}" y1="${y}" x2="${x0 + (major ? 46 : half ? 32 : 20)}" y2="${y}" style="stroke:var(--ink);stroke-width:${major ? 2.4 : 1.4}"/>`;
+    if (major) s += T(x0 + 50, y + 6, String(k / 10), '', '').replace('<text', '<text style="font-size:17px;font-weight:800;fill:var(--ink)"');
+  }
+  s += `<line x1="${x0}" y1="0" x2="${x0}" y2="${H}" style="stroke:var(--ink);stroke-width:3"/><line x1="${x1}" y1="0" x2="${x1}" y2="${H}" style="stroke:var(--ink);stroke-width:3"/>`;
+  if (opt.eye !== false) s += `<line x1="8" y1="${ym}" x2="${W - 4}" y2="${ym}" style="stroke:var(--chlorine);stroke-width:1.5;stroke-dasharray:5 4"/><g transform="translate(6,${ym - 9})"><path d="M0,9 Q14,-3 28,9 Q14,21 0,9 Z" style="fill:#fff;stroke:var(--ink);stroke-width:1.6"/><circle cx="14" cy="9" r="4.5" style="fill:var(--ink)"/></g>`;
+  if (opt.label) s += `<rect x="0" y="${H - 28}" width="${W}" height="28" style="fill:var(--paper2)"/>` + T(W / 2, H - 9, opt.label, 'lab', 'middle');
+  return s;
+}
+const zoomSV = (level, label, opt) => SV(200, 260, zoom(level, Object.assign({ label }, opt || {})), 'Close-up of a burette scale reading ' + (label || ''));
+/* conical flask with colour */
+function flask(x, y, col, tile) {
+  let s = tile !== false ? `<rect x="${x - 60}" y="${y + 92}" width="120" height="10" rx="2" style="fill:#fff;stroke:var(--ink);stroke-width:1.5"/>` : '';
+  s += `<path d="M${x - 12},${y} V${y + 30} L${x - 46},${y + 90} H${x + 46} L${x + 12},${y + 30} V${y}" style="fill:var(--paper);stroke:var(--ink);stroke-width:3;stroke-linejoin:round"/>`;
+  s += `<path d="M${x - 30},${y + 62} L${x - 44},${y + 87} H${x + 44} L${x + 30},${y + 62} Z" style="fill:${col};stroke:none"/>`;
+  return s;
+}
+/* simple burette with stand */
+function bur(x, top, h, frac, tapOpen, drip) {
+  let s = `<rect x="${x - 9}" y="${top}" width="18" height="${h}" rx="3" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.5"/>`;
+  s += `<rect x="${x - 7}" y="${top + h * frac}" width="14" height="${Math.max(0, h * (1 - frac) - 2)}" style="fill:#7FB8FF;opacity:.7"/>`;
+  for (let i = 1; i < 10; i++) s += `<line x1="${x - 9}" y1="${top + h * i / 10}" x2="${x - 2}" y2="${top + h * i / 10}" style="stroke:var(--ink);stroke-width:1"/>`;
+  s += `<path d="M${x - 5},${top + h} L${x - 2},${top + h + 26} H${x + 2} L${x + 5},${top + h} Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>`;
+  s += `<rect x="${x - 15}" y="${top + h + 6}" width="30" height="7" rx="3" transform="rotate(${tapOpen ? 0 : 90} ${x} ${top + h + 9.5})" style="fill:var(--sulfur);stroke:var(--ink);stroke-width:1.5"/>`;
+  if (drip) s += `<path d="M${x},${top + h + 32} q-4,7 0,10 q4,-3 0,-10" style="fill:#7FB8FF;stroke:#2F6FED"/>`;
+  return s;
+}
+/* Diji-style piston pipette */
+function pip(x, y, red, fill, note) {
+  let s = `<rect x="${x - 6}" y="${y - 40}" width="12" height="44" rx="3" style="fill:#CBD3DE;stroke:var(--ink);stroke-width:2"/><rect x="${x - 14}" y="${y - 48}" width="28" height="10" rx="4" style="fill:var(--ink)"/>`;
+  s += `<rect x="${x - 14}" y="${y}" width="28" height="150" rx="5" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.5"/>`;
+  for (let i = 0; i <= 10; i++) s += `<line x1="${x + 4}" y1="${y + 12 + i * 12}" x2="${x + 14}" y2="${y + 12 + i * 12}" style="stroke:var(--ink);stroke-width:${i % 5 ? 1 : 2}"/>`;
+  s += T(x + 18, y + 16, '10', 'tiny') + T(x + 18, y + 136, '0', 'tiny');
+  if (fill > 0) s += `<rect x="${x - 11}" y="${y + 150 - fill}" width="22" height="${fill - 2}" style="fill:#7FB8FF;opacity:.7"/>`;
+  s += `<rect x="${x - 13}" y="${y + red - 2}" width="26" height="4" style="fill:var(--chlorine)"/>`;
+  s += `<path d="M${x - 8},${y + 150} L${x - 2},${y + 190} H${x + 2} L${x + 8},${y + 150}" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/>`;
+  if (note) s += T(x + 40, y + red + 5, '← red line', 'tiny');
+  return s;
+}
+const capT = (lines, x, y, cls) => lines.map((t, i) => T(x, y + i * 28, t, cls && i === lines.length - 1 ? cls : 'note')).join('');
+function tableSV(cols, rows, title, hi) {
+  const cw = 92, x0 = 150, rh = 34; let s = T(10, 22, title, 'small');
+  s += `<rect x="10" y="34" width="${x0 - 10 + cw * cols.length}" height="${rh * (rows.length + 1)}" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"/>`;
+  cols.forEach((c, i) => s += T(x0 + cw * i + cw / 2, 56, c, 'lab', 'middle'));
+  rows.forEach((r, j) => { const y = 34 + rh * (j + 1); s += L(10, y, x0 + cw * cols.length, y); s += T(18, y + 22, r[0], 'tiny'); r.slice(1).forEach((v, i) => { const on = hi && hi(j, i); s += (on ? `<rect x="${x0 + cw * i + 3}" y="${y + 3}" width="${cw - 6}" height="${rh - 6}" rx="4" style="fill:var(--sulfur);opacity:.45"/>` : '') + T(x0 + cw * i + cw / 2, y + 22, v, '', 'middle'); }); });
+  for (let i = 0; i <= cols.length; i++) s += L(x0 + cw * i - (i === 0 ? 0 : 0), 34, x0 + cw * i, 34 + rh * (rows.length + 1));
+  return SV(x0 + cw * cols.length + 20, 50 + rh * (rows.length + 1), s, title);
+}
+
+/* ===================== step-through animations ===================== */
+const PINK0 = 'rgba(255,255,255,.6)', PALE = '#FFC2DD', HOT = '#FF3EA5';
+const MECH = {
+  read: { title: 'Reading a burette (2 d.p., ending in 0 or 5)', frames: [
+    { svg: SV(600, 260, zoom(4.5, { label: 'Initial' }) + capT(['Numbers read DOWNWARDS (0 at the top).', 'Each small line is 0.1 mL.', 'Meniscus bottom sits ON the 4.5 line,', 'so the 2nd decimal place is 0:', '4.50 mL'], 230, 50, 'green'), 'Reading 4.50'), cap: 'Read the <b>bottom of the meniscus</b> at eye level. It sits exactly on a line, so add a <b>0</b>: <b>4.50 mL</b>.' },
+    { svg: SV(600, 260, zoom(17.85, { label: 'Final' }) + capT(['Now the meniscus bottom is BETWEEN', 'the 17.8 and 17.9 lines,', 'so the 2nd decimal place is 5:', '17.85 mL'], 230, 60, 'green'), 'Reading 17.85'), cap: 'Between two lines? Add a <b>5</b>: <b>17.85 mL</b>. A burette reading always has <b>two decimal places</b> and ends in <b>0 or 5</b>.' },
+    { svg: SV(600, 260, zoom(17.85, { eye: false }) + `<g transform="translate(6,60)"><path d="M0,9 Q14,-3 28,9 Q14,21 0,9 Z" style="fill:#fff;stroke:var(--ink);stroke-width:1.6"/><circle cx="14" cy="9" r="4.5" style="fill:var(--ink)"/></g><line x1="34" y1="70" x2="122" y2="130" style="stroke:var(--chlorine);stroke-width:2;stroke-dasharray:5 4"/>` + capT(['Eye too high or too low?', 'That is PARALLAX ERROR: the reading', 'looks bigger or smaller than it is.', 'Get down to eye level.'], 230, 60), 'Parallax'), cap: 'Always read at <b>eye level</b>. Looking from above or below shifts the meniscus against the scale: parallax error.' },
+    { svg: SV(600, 220, T(20, 50, 'Titre = final − initial', 'small') + T(20, 100, '17.85 − 4.50 = 13.35') + T(20, 150, '= 13.4 mL (1 d.p.)', 'green') + T(20, 194, 'Readings: 2 d.p.   Titre: 1 d.p.', 'note'), 'Titre'), cap: 'Subtract to get the <b>titre</b>, then round to <b>one decimal place</b> (two readings, two lots of error).' }
+  ] },
+  pip: { title: 'Using the Diji pipette', frames: [
+    { svg: SV(600, 260, pip(110, 50, 20, 0) + `<rect x="60" y="210" width="100" height="44" style="fill:#7FB8FF;opacity:.35;stroke:var(--ink)"/>` + capT(['1. Tip below the liquid surface.', 'Thumb on the piston rod: move the seal', 'rapidly up and down to remove most', 'of the air from below the seal.'], 230, 70), 'Remove air'), cap: 'Step 1: tip under the surface, thumb on the piston rod, pump the seal up and down to clear the air bubbles.' },
+    { svg: SV(600, 260, pip(110, 50, 6, 146, true) + `<rect x="60" y="210" width="100" height="44" style="fill:#7FB8FF;opacity:.35;stroke:var(--ink)"/>` + capT(['2. Fill to just ABOVE the volume', 'you want.'], 230, 90), 'Fill'), cap: 'Step 2: once the bubbles are gone, fill to just above the volume you need.' },
+    { svg: SV(600, 260, pip(110, 30, 12, 140, true) + `<path d="M150,214 q10,8 24,2" style="stroke:var(--muted);stroke-width:2;fill:none"/>` + T(178, 222, 'paper towel', 'tiny') + capT(['3. Out of the liquid: push the piston', 'down to set the red line EXACTLY', 'on the volume. Wipe drops off the tip', 'with a paper towel.'], 260, 60), 'Set volume'), cap: 'Step 3: lift out, set the red line exactly on the graduation mark, and wipe the tip.' },
+    { svg: SV(600, 260, pip(110, 10, 130, 22, true) + flask(115, 150, PINK0, false) + capT(['4. Tip touching the side of the flask,', 'near the liquid surface. Dispense until', 'the red line is exactly on 0.', 'Keep it vertical; thumb only.'], 260, 60), 'Dispense'), cap: 'Step 4: dispense with the tip against the side of the flask until the red line is exactly on the 0 mark. Clean with tap water then distilled water afterwards.' }
+  ] },
+  bur: { title: 'Setting up the burette', frames: [
+    { svg: SV(600, 260, `<g transform="rotate(180 110 120)">${bur(110, 20, 170, 1, true)}</g>` + capT(['Stored upside down, tap open.', 'Turn it the right way up', '(pointy end down) and close the tap.'], 230, 80), 'Stored'), cap: 'The burette is stored inverted with the stopcock open. Turn it up the right way and close the tap.' },
+    { svg: SV(600, 260, bur(110, 20, 170, .7, false) + capT(['Rinse with the solution it will hold', '(not just water), so the solution', 'is not diluted.'], 230, 80), 'Rinse'), cap: 'Rinse with a little of the solution you will use. Water left inside would dilute it and change its concentration.' },
+    { svg: SV(600, 260, bur(110, 40, 170, .02, false) + `<path d="M92,10 H128 L114,40 H106 Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:2"/><rect x="40" y="250" width="140" height="6" style="fill:var(--ink)"/>` + T(186, 248, 'floor', 'tiny') + capT(['Burette on the FLOOR (never pour', 'chemicals above your eyes).', 'Funnel in, fill above 0.00 mL,', 'then REMOVE the funnel.'], 230, 70), 'Fill'), cap: 'Fill with a funnel with the burette on the floor, above the 0.00 mL mark. Remove the funnel straight away: it can drip and change the reading.' },
+    { svg: SV(600, 260, bur(110, 20, 170, .04, true, true) + flask(110, 140, PINK0, false) + capT(['Open the tap briefly to fill the tip', 'and push out any AIR BUBBLES.', 'Then read the initial volume', 'at eye level (2 d.p.).'], 230, 70), 'Bubbles'), cap: 'Run a little out to clear air bubbles from the tip, then adjust to near 0.00 mL and record the initial reading.' }
+  ] },
+  titr: { title: 'The titration and the end point', frames: [
+    { svg: SV(600, 280, bur(110, 10, 150, .1, true, true) + flask(110, 180, PINK0) + capT(['Aliquot + 5 drops phenolphthalein:', 'colourless. White tile underneath', 'to see the colour change.', 'Open the tap; swirl continuously.'], 230, 70), 'Start'), cap: 'Place the flask on something white. Open the tap and <b>swirl continuously</b>.' },
+    { svg: SV(600, 280, bur(110, 10, 150, .35, true, true) + flask(110, 180, 'rgba(255,120,190,.45)') + capT(['Pink flashes that disappear when', 'you swirl: you are getting close.', 'SLOW DOWN to drop by drop.'], 230, 80), 'Close'), cap: 'Near the end point, pink appears where the drops land then vanishes on swirling. Slow right down.' },
+    { svg: SV(600, 280, bur(110, 10, 150, .38, false) + flask(110, 180, PALE) + capT(['END POINT: one drop turns the whole', 'flask a faint permanent pink.', 'Close the tap and read', 'the final volume.'], 230, 70), 'End point'), cap: 'The <b>end point</b>: the indicator has <i>just</i> changed colour. The difference should be one drop.' },
+    { svg: SV(600, 280, bur(110, 10, 150, .5, false) + flask(110, 180, HOT) + capT(['Hot pink? You OVERSHOT.', 'The titre is too big.', 'That is why the first one is a', '“rough” and we repeat.'], 230, 70), 'Overshoot'), cap: 'Bright pink means you went past the end point. The rough titration tells you roughly where to slow down next time.' }
+  ] },
+  table: { title: 'Building the data table', frames: [
+    { svg: tableSV(['Rough', 'Trial 1', 'Trial 2', 'Trial 3'], [['Initial volume / mL', '', '', '', ''], ['Final volume / mL', '', '', '', ''], ['Titre / mL', '', '', '', '']], 'The titration of 10.00 mL of 0.175 mol L⁻¹ H₂SO₄ against KOH'), cap: 'Title: both chemicals plus the fixed volume and concentration. Rows with units. Columns for a rough and several trials.' },
+    { svg: tableSV(['Rough', 'Trial 1', 'Trial 2', 'Trial 3'], [['Initial volume / mL', '0.00', '18.70', '0.00', '18.30'], ['Final volume / mL', '18.70', '37.20', '18.30', '36.60'], ['Titre / mL', '', '', '', '']], 'Readings: 2 d.p., ending in 0 or 5', (j, i) => j < 2), cap: 'Burette readings go in to <b>two decimal places</b>. The next initial can be the last final if there is enough left.' },
+    { svg: tableSV(['Rough', 'Trial 1', 'Trial 2', 'Trial 3'], [['Initial volume / mL', '0.00', '18.70', '0.00', '18.30'], ['Final volume / mL', '18.70', '37.20', '18.30', '36.60'], ['Titre / mL', '18.7', '18.5', '18.3', '18.3']], 'Titres: final − initial, 1 d.p.', (j, i) => j === 2), cap: 'Titres to <b>one decimal place</b>. Half the marks come from this table, so make it neat!' }
+  ] },
+  conc: { title: 'Concordant results and the average titre', frames: [
+    { svg: SV(600, 200, T(20, 44, 'Titres (mL): Rough 18.7, Trial 1 18.5, Trial 2 18.3, Trial 3 18.3', 'small') + T(20, 96, 'Which three are within 0.2 mL of each other?', 'note') + T(20, 136, '18.5, 18.3, 18.3: range = 18.5 − 18.3 = 0.2 ✓', 'green'), 'Concordant'), cap: '<b>Concordant</b>: three titres within a total range of 0.2 mL. The rough is usually left out.' },
+    { svg: SV(600, 200, T(20, 54, '(18.5 + 18.3 + 18.3) ÷ 3 = 18.366…', 'small') + T(20, 110, 'Average titre = 18.4 mL', 'green') + T(20, 160, 'Round to 1 d.p., the same as the titres.', 'note'), 'Average'), cap: 'Average only the three concordant titres, and round to 1 d.p. to match the data.' }
+  ] },
+  calc: { title: 'Titration calculation (worked example)', frames: [
+    { svg: SV(600, 200, T(20, 44, 'Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O', 'small') + T(20, 90, '14.2 mL of 0.0189 mol L⁻¹ Ba(OH)₂ neutralises', 'note') + T(20, 116, 'a 10 mL aliquot of HCl. c(HCl)?', 'note') + T(20, 164, '1) Known: Ba(OH)₂.   Unknown: HCl.', 'green'), 'Step 1'), cap: 'Step 1: identify the <b>known</b> (you know its concentration and volume) and the <b>unknown</b>.' },
+    { svg: SV(600, 200, T(20, 60, '2) n(Ba(OH)₂) = c × V', 'small') + T(20, 110, '= 0.0189 × 0.0142 = 2.68 × 10⁻⁴ mol') + T(20, 160, 'mL → L: 14.2 ÷ 1000 = 0.0142 L', 'note'), 'Step 2'), cap: 'Step 2: moles of the known with n = cV. Convert mL to L!' },
+    { svg: SV(600, 200, T(20, 60, '3) n(Ba(OH)₂) : n(HCl) = 1 : 2', 'small') + T(20, 110, 'n(HCl) = 2.68 × 10⁻⁴ × 2/1 = 5.37 × 10⁻⁴ mol') + T(20, 160, 'known moles × unknown coeff. ÷ known coeff.', 'note'), 'Step 3'), cap: 'Step 3: use the mole ratio from the balanced equation: known moles × (unknown coefficient ÷ known coefficient).' },
+    { svg: SV(600, 200, T(20, 60, '4) c(HCl) = n ÷ V', 'small') + T(20, 110, '= 5.37 × 10⁻⁴ ÷ 0.0100') + T(20, 160, '= 0.0537 mol L⁻¹', 'green'), 'Step 4'), cap: 'Step 4: convert to what is asked, here c = n ÷ V. Answer to 3 s.f. with units.' }
+  ] }
+};
+
+/* ===================== topics ===================== */
+const TOPICS = [
+{ id: 'intro', code: '§1', level: 'Basics', color: 'var(--oxygen)', title: 'Titration and key terms', blurb: 'What a titration is for, and the six words you must know.',
+  quick: `<ul>
+<li>A <b>titration</b> is an analytical technique: you use a solution of <b>known concentration</b> to find the concentration of another solution.</li>
+<li><b>Burette</b>: precise glassware for dispensing and measuring <b>variable</b> volumes of liquid.</li>
+<li><b>Titre</b>: the volume dispensed by the burette.</li>
+<li><b>Pipette</b>: precise glassware for dispensing a <b>specific (fixed)</b> volume.</li>
+<li><b>Aliquot</b>: the volume dispensed by the pipette.</li>
+<li><b>Indicator</b>: changes colour at a particular pH to show when the titration is complete. We often use <b>phenolphthalein</b>: colourless (acid) to pink (base).</li>
+<li><b>End point</b>: the point at which you stop titrating, when the indicator has just changed colour.</li></ul>`,
+  visual: `<div class="tablewrap"><table><tr><th>Glassware</th><th>Dispenses</th><th>The volume is called</th></tr><tr><td>Burette</td><td>a variable volume</td><td>the <b>titre</b></td></tr><tr><td>Pipette</td><td>a fixed volume</td><td>the <b>aliquot</b></td></tr></table></div><div data-mech="titr"></div>`,
+  simple: `Imagine you have a jug of mystery-strength cordial and a bottle whose strength you know exactly. You add the known one bit by bit until something visible happens (here, a colour change). How much you needed tells you how strong the mystery one was. The pipette measures out the mystery sample exactly; the burette measures how much of the known solution it took.`,
+  hooks: ['<b>Burette → titre</b> (both have a <b>t</b> for “top-up as you go”).', '<b>Pipette → aliquot</b>: a fixed little <b>a</b>mount.', 'Phenolphthalein: <b>colourless in acid, pink in base</b> (“pink when it’s basic”).', 'End point = indicator has <b>just</b> changed.', 'Joke: the burette told the pipette, “You’re so fixed in your ways.” The pipette replied, “At least I’m <b>consistent</b>.”'],
+  traps: ['Don’t swap titre and aliquot.', 'The burette volume varies; the pipette volume is fixed.', 'End point is when the colour just changes, not when it is bright.', 'Phenolphthalein is colourless (not white) in acid.', 'A titration finds a concentration; it doesn’t make a solution.'],
+  practice: [['Define titre.', 'The volume dispensed by the burette.'], ['Define aliquot.', 'The volume dispensed by the pipette.'], ['What colour change does phenolphthalein show as base is added to acid?', 'Colourless to pink.'], ['Define end point.', 'The point at which you stop titrating, when the indicator has just changed colour.']],
+  summary: 'Titration: known concentration → unknown concentration. Burette (variable, titre); pipette (fixed, aliquot); indicator shows the end point.' },
+
+{ id: 'pip', code: '§2', level: 'Skills', color: 'var(--nitrogen)', title: 'Using the pipette', blurb: 'Diji pipette steps: clear the air, fill, set the red line, dispense.',
+  quick: `<ul>
+<li>The full volume is dispensed when the <b>red line</b> starts on the graduation mark and finishes level with the <b>bottom (0) mark</b>.</li>
+<li><b>1.</b> Tip below the liquid surface, thumb on the piston rod: move the seal rapidly up and down to remove most of the air.</li>
+<li><b>2.</b> Once the bubbles are removed, fill to <b>just above</b> the volume you want.</li>
+<li><b>3.</b> Remove from the liquid, move the piston down to set the red line <b>exactly</b> on the volume, and wipe drops off the tip with a paper towel.</li>
+<li><b>4.</b> Dispense with the tip <b>touching the side</b> of the flask, close to the liquid surface, until the red line stops exactly on 0.</li>
+<li>Keep it <b>vertical</b>; use only your <b>thumb</b> to move the piston slowly. Clean with tap water then distilled water; report any leaks or faults to your teacher.</li></ul>`,
+  visual: `<div data-mech="pip"></div>`,
+  simple: `The Diji pipette is like a very fussy syringe. First you get rid of the air (air bubbles mean less liquid). Then you overfill slightly and nudge it back so the red line is exactly on the mark, like levelling off a cup of flour. Finally you empty it against the side of the flask so the last drop goes where it should.`,
+  hooks: ['<b>Bubbles out, fill high, set the line, touch and dispense.</b>', 'Red line <b>on the mark</b> → red line <b>on 0</b>.', '<b>Thumb only, keep it vertical.</b>', 'Clean: <b>tap water, then distilled water</b>.', 'Joke: why was the pipette never invited to parties? It only ever brought <b>exactly 10 mL</b>.'],
+  traps: ['Air bubbles in the pipette mean a smaller aliquot.', 'Set the volume after removing the tip from the liquid.', 'Wipe the outside of the tip, or extra drops get in.', 'Dispense until the red line is exactly on 0.', 'Don’t grab the piston rod with your whole hand.'],
+  practice: [['Why must air bubbles be removed from the pipette?', 'Air takes up volume, so less liquid would be delivered and the aliquot would be wrong.'], ['Why wipe the tip with a paper towel?', 'Drops on the outside would add extra liquid to the flask.'], ['How do you know the full aliquot has been dispensed?', 'The red line has moved from the graduation mark to exactly the 0 mark.'], ['How do you clean the Diji pipette?', 'Fill and empty with tap water, then distilled water.']],
+  summary: 'Clear the air, fill just above, set the red line exactly, wipe the tip, dispense against the side until the line is on 0. Vertical, thumb only.' },
+
+{ id: 'bur', code: '§3', level: 'Skills', color: 'var(--sulfur)', title: 'Setting up the burette', blurb: 'Rinse, fill safely, remove the funnel, clear bubbles, store properly.',
+  quick: `<ul>
+<li><b>Preparation</b>: it is stored inverted with the stopcock open. Turn it the right way up (pointy end down) and close the tap.</li>
+<li><b>Rinse</b> with the solution it will hold, to remove impurities and keep the concentration unchanged.</li>
+<li><b>Filling</b>: put the burette on the <b>floor</b> (never pour chemicals above eye level). Use a funnel to fill above 0.00 mL, then <b>remove the funnel immediately</b>.</li>
+<li><b>Air bubbles</b>: open the tap briefly so the solution fills the tip completely.</li>
+<li><b>Initial reading</b>: adjust to near 0.00 mL and read at eye level from the bottom of the meniscus (2 d.p.).</li>
+<li><b>After use</b>: rinse with distilled water, invert and leave the stopcock open.</li>
+<li>Check it doesn’t leak and the stopcock works.</li></ul>`,
+  visual: `<div data-mech="bur"></div>`,
+  simple: `Setting up the burette is like getting a petrol pump ready: make sure it’s full of the right fuel (rinse with the solution, not water), there’s no air in the hose (clear the tip), and the counter reads where you think it does (initial reading). Fill it on the floor so nothing splashes into your eyes.`,
+  hooks: ['<b>Flip, close, rinse, fill (on the floor), funnel out, bubbles out, read.</b>', 'Rinse with the <b>solution</b>, not water.', 'Funnel left in = <b>drips</b> = wrong reading.', 'Air bubble in the tip = titre looks <b>bigger</b> than it is.', 'Joke: the burette is the only thing in the lab that’s happiest <b>upside down</b> on the weekend.'],
+  traps: ['Rinsing with water dilutes the solution.', 'Leaving the funnel in can drip and change the reading.', 'An air bubble that escapes during the titration adds false volume to the titre.', 'Don’t fill the burette above your head.', 'Store it inverted with the tap open.'],
+  practice: [['Why rinse the burette with the solution rather than water?', 'Water would dilute the solution and change its concentration.'], ['Why remove the funnel before reading the initial volume?', 'It might drip, changing the volume.'], ['Why must air bubbles be removed from the tip?', 'If a bubble escapes during the titration the reading changes without liquid entering the flask, so the titre is wrong (too big).'], ['Why fill the burette on the floor?', 'So you are not pouring chemicals above your eyes.']],
+  summary: 'Flip and close, rinse with the solution, fill on the floor with a funnel then remove it, clear bubbles, read the initial volume. Store inverted, tap open.' },
+
+{ id: 'read', code: '§4', level: 'Skills', color: 'var(--chlorine)', title: 'Reading the burette', blurb: 'Bottom of the meniscus, eye level, two decimal places ending in 0 or 5.',
+  quick: `<ul>
+<li>Read the <b>bottom of the meniscus</b> at <b>eye level</b> to avoid parallax error.</li>
+<li>Burette numbers read <b>downwards</b>: 0 is at the top.</li>
+<li>Each small line is <b>0.1 mL</b>, the first decimal place.</li>
+<li>Record every reading to <b>two decimal places</b>. The second decimal is <b>0</b> if the meniscus is on a line and <b>5</b> if it is between two lines.</li>
+<li>Example: on the 4.5 line → 4.50 mL; between 17.8 and 17.9 → 17.85 mL.</li>
+<li><b>Titre = final − initial</b>, rounded to <b>one decimal place</b> (because each of the two readings carries some error). 17.85 − 4.50 = 13.35 → 13.4 mL.</li></ul>`,
+  visual: `<div data-mech="read"></div><div class="row" style="flex-wrap:wrap;gap:10px">${zoomSV(0.35, '0.35')}${zoomSV(12.6, '12.60')}${zoomSV(23.05, '23.05')}</div><p>Practise in the <a href="#games">Burette Reader</a> game, then for real in the <a href="#lab">Titration lab</a>.</p>`,
+  simple: `A burette is like a ruler hung upside down: the numbers get bigger as you go down. You only have lines every 0.1 mL, so you can’t see the second decimal place precisely. The rule keeps it honest: on a line, write 0; between lines, write 5.`,
+  hooks: ['<b>Bottom, eye level, two places, 0 or 5.</b>', '“<b>On the line, zero’s fine; in between, five is seen.</b>”', 'Numbers go <b>down</b> the burette.', 'Readings 2 d.p.; <b>titre 1 d.p.</b>', 'Joke: my eyes and the meniscus had a falling out. We just <b>didn’t see eye to eye</b> (parallax error).'],
+  traps: ['Writing 17.8 instead of 17.80 loses the second decimal place.', 'A reading like 17.83 is not allowed: the last digit must be 0 or 5.', 'Reading upwards gives nonsense: the scale reads downwards.', 'Read the bottom of the meniscus, not the top.', 'Don’t give the titre to 2 d.p.'],
+  practice: [['The meniscus sits exactly on the 9.3 line. Record the reading.', '9.30 mL.'], ['The meniscus is between the 21.4 and 21.5 lines. Record the reading.', '21.45 mL.'], ['Initial 0.35 mL, final 15.80 mL. Calculate the titre.', '15.45 → 15.5 mL (1 d.p.).'], ['What is parallax error and how do you avoid it?', 'A reading error from viewing the scale at an angle; read at eye level.']],
+  summary: 'Bottom of the meniscus at eye level. Readings: 2 d.p., ending in 0 (on a line) or 5 (between lines). Scale reads downwards. Titre to 1 d.p.' },
+
+{ id: 'proc', code: '§5', level: 'Skills', color: 'var(--hl)', title: 'Carrying out the titration', blurb: 'White tile, swirl, slow down near the end point, one drop.',
+  quick: `<ul>
+<li>Pipette the <b>aliquot</b> into a conical flask and add the indicator (e.g. <b>5 drops of phenolphthalein</b>).</li>
+<li>Place something <b>white</b> (filter paper or a tile) under the flask so the colour change is easy to see.</li>
+<li>Open the stopcock slowly; control the flow so you don’t overshoot.</li>
+<li><b>Swirl continuously</b> to mix.</li>
+<li>Near the end point (pink flashes that disappear on swirling), slow down to <b>drop by drop</b>. The difference between no colour and the colour change should be <b>one drop</b>.</li>
+<li>Close the stopcock at the end point and record the final reading.</li>
+<li>The first titration is a <b>rough</b> one; repeat until you have <b>three concordant</b> titres.</li>
+<li>Practise a steady hand: no splashing, no over-dispensing.</li></ul>`,
+  visual: `<div data-mech="titr"></div><p>Do a full titration yourself in the <a href="#lab">Titration lab</a>.</p>`,
+  simple: `Titrating is like parallel parking. You go quickly at first, then creep, then inch, and you stop the moment you’re in the spot. Go too fast at the end and you hit the car behind (overshoot: bright pink). The rough titration is your first go to find out roughly where the spot is.`,
+  hooks: ['<b>White under, swirl always, slow at the end, one drop.</b>', 'Pink flash then gone = <b>nearly there</b>.', 'Pale pink that stays = <b>end point</b>. Hot pink = <b>oops</b>.', 'Rough first, then <b>repeat for three concordant</b>.', 'Joke: phenolphthalein is the only thing in the lab that <b>blushes</b> when it’s had too much base.'],
+  traps: ['Not swirling gives local pink and a false end point.', 'Going fast all the way means overshooting.', 'Stopping at bright pink makes the titre too big.', 'Using the rough titre in the average.', 'Forgetting to add indicator!'],
+  practice: [['Why place a white tile under the flask?', 'To make the colour change easier to see.'], ['Why swirl the flask?', 'To mix the solutions so the indicator responds to the whole flask.'], ['How do you know you are close to the end point?', 'Pink colour appears where the drops land but disappears on swirling.'], ['Why is the first titration called a rough titration?', 'You don’t know what volume to expect, so the end point is often overshot; it shows you roughly where to slow down.']],
+  summary: 'Aliquot + indicator, white tile, swirl, slow to dropwise near the end point, stop at the first permanent faint pink. Rough first, then repeat.' },
+
+{ id: 'table', code: '§6', level: 'Results', color: 'var(--bromine)', title: 'The data table', blurb: 'Half the marks: title, units, 2 d.p. readings, 1 d.p. titres.',
+  quick: `<ul>
+<li><b>Half of the marks come from your data table.</b></li>
+<li>A <b>descriptive title</b> naming both chemicals and the fixed volume and concentration: “The titration of 10.00 mL of 0.175 mol L⁻¹ H₂SO₄ solution against KOH.”</li>
+<li>Rows: <b>Initial volume / mL</b>, <b>Final volume / mL</b>, <b>Titre / mL</b> (units in the headings).</li>
+<li>Columns: <b>Rough</b>, Trial 1, Trial 2, Trial 3, Trial 4.</li>
+<li>Initial and final readings to <b>two decimal places</b> (last digit 0 or 5).</li>
+<li>Titre = final − initial, to <b>one decimal place</b>.</li>
+<li>Neat and ruled. If there is enough solution left, the next initial can be the previous final.</li></ul>`,
+  visual: `<div data-mech="table"></div>`,
+  simple: `The table is your evidence. A marker who has never seen your experiment should be able to tell exactly what you titrated, how much and how strong, and every reading you took. Precise, consistent decimal places show you used the equipment properly.`,
+  hooks: ['<b>Title tells the story</b>: volume, concentration, both chemicals.', 'Units <b>in the headings</b>, not in every box.', '<b>2 d.p. in, 1 d.p. out</b>.', 'Rough, then trials.', 'Joke: my data table is so neat my teacher asked if a <b>ruler</b> wrote it.'],
+  traps: ['A title without the volume or concentration loses marks.', 'Readings like 18.7 (1 d.p.) in the volume rows.', 'Titres to 2 d.p.', 'Missing units.', 'Leaving out the rough titration.'],
+  practice: [['Write a suitable title for titrating a 10.00 mL aliquot of HNO₃ with 0.0775 mol L⁻¹ KOH.', 'The titration of 10.00 mL of HNO₃ solution against 0.0775 mol L⁻¹ KOH (or equivalent with both chemicals, the volume and the concentration).'], ['What is wrong with an initial reading of 0.0?', 'It must be recorded to two decimal places: 0.00 mL.'], ['Initial 18.70, final 37.20. Titre?', '18.5 mL.'], ['What fraction of the marks come from the data table?', 'Half.']],
+  summary: 'Title with both chemicals, volume and concentration. Rows with units; Rough + trials. Readings 2 d.p. (0 or 5); titres 1 d.p.' },
+
+{ id: 'avg', code: '§7', level: 'Results', color: 'var(--nitrogen)', title: 'Concordant results and averaging', blurb: 'Three titres within 0.2 mL, averaged to 1 d.p.',
+  quick: `<ul>
+<li>Repeat the titration until you have <b>three concordant results</b>: within a <b>total range of 0.2 mL</b> of each other.</li>
+<li>The <b>rough</b> titration is usually disregarded.</li>
+<li>Average <b>only the three concordant titres</b>.</li>
+<li>Round the average to <b>one decimal place</b>, matching the data: (10.1 + 10.1 + 10.2) ÷ 3 = 10.133… = <b>10.1 mL</b>.</li>
+<li>Show the calculation: it is part of the assessment.</li>
+<li>The final part of the assessment is how close your average is to the teachers’ average.</li></ul>`,
+  visual: `<div data-mech="conc"></div><div class="tablewrap"><table><tr><th>Titres / mL</th><th>Concordant set</th><th>Average</th></tr>
+<tr><td>Rough 15.5; 15.4; 15.5</td><td>15.5, 15.4, 15.5 (range 0.1)</td><td>15.466… = 15.5 mL</td></tr>
+<tr><td>Rough 18.7; 18.5; 18.3; 18.3</td><td>18.5, 18.3, 18.3 (range 0.2)</td><td>18.366… = 18.4 mL</td></tr>
+<tr><td>Rough 13.4; 12.9; 12.6; 12.7; 12.6</td><td>12.6, 12.7, 12.6 (12.9 is out)</td><td>12.633… = 12.6 mL</td></tr></table></div>`,
+  simple: `Concordant results are like three friends’ watches all showing the same time to within a minute: you can trust the average. If one is way off (usually the rough titration, where you overshot), you leave it out rather than letting it drag the average.`,
+  hooks: ['<b>Three within 0.2.</b>', '<b>Ditch the rough</b> (usually).', 'Average to <b>1 d.p.</b> like the titres.', '“<b>Concordant</b>” = they <b>agree</b> (like a <b>chord</b> in tune).', 'Joke: three titres walk into a bar, all within 0.2 mL. The barman says, “What is this, a <b>concordant</b> joke?”'],
+  traps: ['Including the rough titre in the average.', 'Averaging all trials when one isn’t concordant.', 'Giving the average to 2 or more d.p.', 'Range is largest − smallest, not the difference between two neighbours.', 'Stopping before you have three concordant titres.'],
+  practice: [['Titres: rough 22.4, 21.9, 21.8, 21.9. Average titre?', '(21.9 + 21.8 + 21.9) ÷ 3 = 21.866… = 21.9 mL.'], ['Are 14.2, 14.5 and 14.3 concordant?', 'No: range 0.3 mL is more than 0.2 mL.'], ['Titres: 10.1, 10.1, 10.2. Average?', '10.133… = 10.1 mL.'], ['Why is the rough titre usually left out?', 'It is usually overshot because you didn’t know what volume to expect.']],
+  summary: 'Three concordant titres (range ≤ 0.2 mL), usually not the rough. Average them and round to 1 d.p.' },
+
+{ id: 'calc', code: '§8', level: 'Calculations', color: 'var(--chlorine)', title: 'Titration calculations', blurb: 'Known → moles → mole ratio → unknown.',
+  quick: `<ul>
+<li><b>1.</b> Identify the <b>known</b> (you know its concentration) and the <b>unknown</b>.</li>
+<li><b>2.</b> Moles of the known: <b>n = c × V</b>. Convert mL to L!</li>
+<li><b>3.</b> Use the <b>mole ratio</b> from the balanced equation: state n(X) : n(Y), then <b>n(unknown) = n(known) × unknown coefficient ÷ known coefficient</b>.</li>
+<li><b>4.</b> Convert to what is asked, usually <b>c = n ÷ V</b> (3 s.f. with units).</li>
+<li>Formative 1 (KOH + HNO₃ → KNO₃ + H₂O): ratio 1 : 1.</li>
+<li>Formative 2 (2KOH + H₂SO₄ → K₂SO₄ + 2H₂O): n(H₂SO₄) : n(KOH) = 1 : 2.</li>
+<li>Use the <b>average titre</b> for the burette volume and the <b>aliquot</b> for the pipette volume.</li></ul>`,
+  visual: `<div data-mech="calc"></div><div class="tablewrap"><table><tr><th>Formative 2 (H₂SO₄ known, KOH unknown)</th><th>Working</th></tr>
+<tr><td>Average titre of KOH</td><td>(18.5 + 18.3 + 18.3) ÷ 3 = 18.4 mL</td></tr>
+<tr><td>n(H₂SO₄)</td><td>0.175 × 0.01000 = 1.75 × 10⁻³ mol</td></tr>
+<tr><td>Mole ratio</td><td>n(H₂SO₄) : n(KOH) = 1 : 2</td></tr>
+<tr><td>n(KOH)</td><td>1.75 × 10⁻³ × 2/1 = 3.50 × 10⁻³ mol</td></tr>
+<tr><td>c(KOH)</td><td>3.50 × 10⁻³ ÷ 0.0184 = <b>0.190 mol L⁻¹</b></td></tr></table></div>
+<div class="tablewrap"><table><tr><th>Formative 1 (KOH known, HNO₃ unknown)</th><th>Working</th></tr>
+<tr><td>Average titre of KOH</td><td>(15.5 + 15.4 + 15.5) ÷ 3 = 15.5 mL</td></tr>
+<tr><td>n(KOH)</td><td>0.0775 × 0.0155 = 1.20 × 10⁻³ mol</td></tr>
+<tr><td>Mole ratio</td><td>n(KOH) : n(HNO₃) = 1 : 1</td></tr>
+<tr><td>c(HNO₃)</td><td>1.20 × 10⁻³ ÷ 0.01000 = <b>0.120 mol L⁻¹</b></td></tr></table></div>`,
+  simple: `The known solution is your measuring stick. Count how many moles of it you used (n = cV). The balanced equation is the exchange rate: for sulfuric acid, one H₂SO₄ uses up two KOH. Convert to moles of the unknown, then divide by its volume to get its concentration.`,
+  hooks: ['<b>Known → n = cV → ratio → c = n/V.</b>', 'Ratio rule: <b>× unknown coefficient ÷ known coefficient</b>.', '<b>mL ÷ 1000</b> before every n = cV.', 'Answer: <b>3 s.f. + mol L⁻¹</b>.', 'Joke: H₂SO₄ is the friend who always brings <b>two</b> KOH to the party.'],
+  traps: ['Getting the ratio upside down (dividing instead of multiplying by 2).', 'Using mL in n = cV.', 'Using the titre volume for the flask solution (use the aliquot).', 'Using the rough titre instead of the average.', 'Forgetting units or significant figures.'],
+  practice: [['20.0 mL of 0.100 mol L⁻¹ NaOH neutralises a 10.00 mL aliquot of HCl (1 : 1). c(HCl)?', 'n(NaOH) = 2.00 × 10⁻³ mol; n(HCl) = 2.00 × 10⁻³ mol; c = 0.200 mol L⁻¹.'], ['15.0 mL of 0.200 mol L⁻¹ NaOH neutralises 10.00 mL of H₂SO₄. c(H₂SO₄)?', 'n(NaOH) = 3.00 × 10⁻³; n(H₂SO₄) = 1.50 × 10⁻³ (÷ 2); c = 0.150 mol L⁻¹.'], ['A 10.00 mL aliquot of 0.175 mol L⁻¹ H₂SO₄ needs 18.4 mL of KOH. c(KOH)?', 'n(H₂SO₄) = 1.75 × 10⁻³; n(KOH) = 3.50 × 10⁻³; c = 0.190 mol L⁻¹.'], ['Ba(OH)₂ + 2HCl: 14.2 mL of 0.0189 mol L⁻¹ Ba(OH)₂ and a 10 mL HCl aliquot. c(HCl)?', '0.0537 mol L⁻¹.']],
+  summary: 'n(known) = cV (L); n(unknown) = n(known) × unknown coeff ÷ known coeff; c(unknown) = n ÷ V. 3 s.f., mol L⁻¹.' }
+];
+
+const T20 = [
+  ['Terms', 'Define burette, titre, pipette and aliquot.', 'intro'],
+  ['Terms', 'Explain what an indicator does and the colour change of phenolphthalein.', 'intro'],
+  ['Terms', 'Define the end point.', 'intro'],
+  ['Pipette', 'Remove air and fill the Diji pipette correctly.', 'pip'],
+  ['Pipette', 'Set the red line exactly and dispense the full aliquot.', 'pip'],
+  ['Pipette', 'Clean and return the pipette correctly.', 'pip'],
+  ['Burette', 'Prepare and rinse the burette with the correct solution.', 'bur'],
+  ['Burette', 'Fill the burette safely, remove the funnel and clear air bubbles.', 'bur'],
+  ['Burette', 'Clean and store the burette (inverted, tap open).', 'bur'],
+  ['Reading', 'Read the bottom of the meniscus at eye level (avoid parallax).', 'read'],
+  ['Reading', 'Record readings to 2 d.p., ending in 0 or 5.', 'read'],
+  ['Reading', 'Calculate a titre and round it to 1 d.p.', 'read'],
+  ['Technique', 'Use a white tile, swirl, and slow to dropwise near the end point.', 'proc'],
+  ['Technique', 'Explain the purpose of the rough titration.', 'proc'],
+  ['Table', 'Write a descriptive title with both chemicals, the fixed volume and the concentration.', 'table'],
+  ['Table', 'Set out rows and columns with units (Rough, Trials 1–4).', 'table'],
+  ['Average', 'Identify three concordant titres (range ≤ 0.2 mL).', 'avg'],
+  ['Average', 'Calculate the average titre to 1 d.p., showing working.', 'avg'],
+  ['Calc', 'Calculate moles of the known solution with n = cV.', 'calc'],
+  ['Calc', 'Use the mole ratio from the balanced equation.', 'calc'],
+  ['Calc', 'Calculate the concentration of the unknown to 3 s.f. with units.', 'calc']
+];
+
+const CARDS = [
+ ['intro', 'What is a titration used for?', 'Finding the concentration of a solution using a solution of known concentration.'],
+ ['intro', 'Define burette.', 'Precise glassware for dispensing and measuring variable volumes of liquid.'],
+ ['intro', 'Define titre.', 'The volume dispensed by the burette.'],
+ ['intro', 'Define pipette.', 'Precise glassware for dispensing a specific (fixed) volume.'],
+ ['intro', 'Define aliquot.', 'The volume dispensed by the pipette.'],
+ ['intro', 'Define indicator.', 'A substance that changes colour at a particular pH, showing when the titration is complete.'],
+ ['intro', 'Phenolphthalein colour change?', 'Colourless (acid) to pink (base).'],
+ ['intro', 'Define end point.', 'The point at which you stop titrating, when the indicator has just changed colour.'],
+ ['pip', 'First step with the Diji pipette?', 'Tip below the surface, pump the piston to remove air from below the seal.'],
+ ['pip', 'How full do you first fill the pipette?', 'Just above the volume you want.'],
+ ['pip', 'Where should the red line be before dispensing?', 'Exactly on the volume you want.'],
+ ['pip', 'Where should the red line finish?', 'Exactly on the 0 mark.'],
+ ['pip', 'How should the tip touch the flask when dispensing?', 'Against the side, close to the liquid surface.'],
+ ['pip', 'How do you clean the pipette?', 'Fill and empty with tap water, then distilled water.'],
+ ['bur', 'How is the burette stored?', 'Inverted, stopcock open.'],
+ ['bur', 'What do you rinse the burette with before filling?', 'The solution it will hold.'],
+ ['bur', 'Where do you fill the burette?', 'On the floor, so you don’t pour chemicals above eye level.'],
+ ['bur', 'What must you do with the funnel after filling?', 'Remove it immediately (it can drip).'],
+ ['bur', 'Why run a little solution out before the initial reading?', 'To remove air bubbles from the tip.'],
+ ['read', 'Which part of the meniscus do you read?', 'The bottom, at eye level.'],
+ ['read', 'Which way do burette numbers go?', 'Downwards: 0 at the top.'],
+ ['read', 'Decimal places for burette readings?', 'Two, ending in 0 or 5.'],
+ ['read', 'When is the 2nd decimal place 5?', 'When the meniscus is between two lines.'],
+ ['read', 'Decimal places for a titre?', 'One.'],
+ ['read', 'What is parallax error?', 'Misreading a scale by viewing it from an angle.'],
+ ['proc', 'Why put white paper under the flask?', 'To see the colour change clearly.'],
+ ['proc', 'Why swirl the flask?', 'To mix thoroughly so the colour change is real.'],
+ ['proc', 'Sign that you are near the end point?', 'Pink appears then disappears on swirling.'],
+ ['proc', 'Difference in volume between no colour and the colour change?', 'One drop.'],
+ ['proc', 'What is the rough titration?', 'The first titration, done without knowing the expected volume; usually overshot and disregarded.'],
+ ['table', 'What fraction of the marks come from the data table?', 'Half.'],
+ ['table', 'What goes in the table title?', 'Both chemicals and the fixed volume and concentration.'],
+ ['table', 'The three rows of a titration table?', 'Initial volume / mL, final volume / mL, titre / mL.'],
+ ['table', 'The columns?', 'Rough, Trial 1, Trial 2, Trial 3, Trial 4.'],
+ ['avg', 'Define concordant results.', 'Three titres within a total range of 0.2 mL.'],
+ ['avg', 'Which titres do you average?', 'Only the three concordant ones.'],
+ ['avg', '(10.1 + 10.1 + 10.2) ÷ 3 = ?', '10.1 mL (1 d.p.).'],
+ ['calc', 'Four steps of a titration calculation?', 'Known/unknown; n = cV; mole ratio; c = n ÷ V.'],
+ ['calc', 'Mole ratio rule?', 'n(unknown) = n(known) × unknown coefficient ÷ known coefficient.'],
+ ['calc', 'n(H₂SO₄) : n(KOH) in 2KOH + H₂SO₄?', '1 : 2.'],
+ ['calc', 'Formative 2 answer: c(KOH)?', '0.190 mol L⁻¹.'],
+ ['calc', 'Worked example answer: c(HCl)?', '0.0537 mol L⁻¹.']
+];
+
+const JOKES = [
+ 'What did the burette say to the pipette? “You’re so fixed in your ways.” “At least I’m <b>consistent</b>.”',
+ 'Phenolphthalein: the only thing in the lab that <b>blushes</b> when it’s had too much base.',
+ 'I tried to tell a titration joke, but I couldn’t find the right <b>end point</b>.',
+ 'Three titres walk into a bar, all within 0.2 mL. The barman says, “What is this, a <b>concordant</b> joke?”',
+ 'My eyes and the meniscus had a falling out. We just <b>didn’t see eye to eye</b>.',
+ 'Why does the burette take weekends off upside down? It’s been <b>reading things backwards</b> all week.',
+ 'The rough titration: what happens in the rough titration <b>stays in the rough titration</b>.',
+ 'Why was the indicator so calm? It doesn’t react until the <b>very last drop</b>.',
+ 'H₂SO₄ is the friend who always brings <b>two KOH</b> to the party.',
+ 'My titration went so well, I was <b>pink with pride</b>. Faintly pink. Permanently.',
+ 'Why did the acid go to the titration? It wanted to be <b>neutralised</b> about its issues.',
+ 'Hot pink flask? Congratulations, you’ve made <b>art</b>. Not data, but art.',
+ 'Pipettes are great at parties: they always bring <b>exactly 10.00 mL</b>.',
+ 'Why did the funnel get kicked out of the burette? It kept <b>dripping in on the conversation</b>.'
+];
+
+const QUIZ = [
+ { t: 'intro', q: 'The volume dispensed by a burette is called the…', o: ['titre', 'aliquot', 'meniscus', 'end point'], a: 0, e: 'Burette → titre.' },
+ { t: 'intro', q: 'The volume dispensed by a pipette is called the…', o: ['aliquot', 'titre', 'graduation', 'standard'], a: 0, e: 'Pipette → aliquot.' },
+ { t: 'intro', q: 'Phenolphthalein changes colour from…', o: ['colourless to pink as base is added', 'pink to colourless as base is added', 'red to yellow', 'blue to green'], a: 0, e: 'Pink in base.' },
+ { t: 'intro', q: 'The end point is when…', o: ['the indicator has just changed colour', 'the flask is bright pink', 'the burette is empty', 'the solution boils'], a: 0, e: 'Just changed.' },
+ { t: 'pip', q: 'Why remove air from below the seal of the Diji pipette?', o: ['Air bubbles would make the aliquot too small', 'Air reacts with the acid', 'It makes the pipette lighter', 'To warm the solution'], a: 0, e: 'Air takes up volume.' },
+ { t: 'pip', q: 'When is the full aliquot dispensed?', o: ['When the red line is exactly on the 0 mark', 'When liquid stops dripping', 'After 10 seconds', 'When the flask is half full'], a: 0, e: 'Red line on 0.' },
+ { t: 'pip', q: 'How should you move the piston rod?', o: ['Slowly, with your thumb, keeping the pipette vertical', 'Quickly with your whole hand', 'Tilted at 45°', 'By shaking it'], a: 0, e: 'Thumb only, vertical.' },
+ { t: 'bur', q: 'The burette should be rinsed with…', o: ['the solution it will hold', 'tap water', 'distilled water only', 'the indicator'], a: 0, e: 'Water would dilute it.' },
+ { t: 'bur', q: 'Why remove the funnel before the initial reading?', o: ['It might drip and change the volume', 'It blocks the view of the flask', 'It is fragile', 'It contaminates the indicator'], a: 0, e: 'Drips change the reading.' },
+ { t: 'bur', q: 'An air bubble in the burette tip escapes during the titration. The titre will be…', o: ['too big', 'too small', 'unchanged', 'zero'], a: 0, e: 'The reading changes but no liquid went into the flask.' },
+ { t: 'bur', q: 'How is the burette stored after use?', o: ['Inverted with the stopcock open', 'Upright and full', 'Upright with the tap closed', 'Lying on the bench'], a: 0, e: 'Inverted, tap open.' },
+ { t: 'read', q: 'The meniscus sits exactly on the 12.4 line. The reading is…', o: ['12.40 mL', '12.4 mL', '12.45 mL', '12.04 mL'], a: 0, e: 'On the line: add a 0.' },
+ { t: 'read', q: 'The meniscus is between the 7.6 and 7.7 lines. The reading is…', o: ['7.65 mL', '7.6 mL', '7.66 mL', '7.70 mL'], a: 0, e: 'Between lines: add a 5.' },
+ { t: 'read', q: 'Which reading is NOT correctly recorded?', o: ['21.37 mL', '21.35 mL', '21.30 mL', '0.00 mL'], a: 0, e: 'The last digit must be 0 or 5.' },
+ { t: 'read', q: 'Initial 1.25 mL, final 19.10 mL. The titre is…', o: ['17.9 mL', '17.85 mL', '20.4 mL', '17.8 mL'], a: 0, e: '17.85 rounds to 17.9 (1 d.p.).' },
+ { t: 'read', q: 'Reading the meniscus from above causes…', o: ['parallax error', 'an air bubble', 'overshooting', 'a rough titre'], a: 0, e: 'Read at eye level.' },
+ { t: 'proc', q: 'Pink appears and then disappears on swirling. This means…', o: ['you are close to the end point', 'you have overshot', 'the indicator is faulty', 'you need more indicator'], a: 0, e: 'Slow to dropwise.' },
+ { t: 'proc', q: 'The difference between no colour change and the colour change should be…', o: ['one drop', '1 mL', '0.2 mL', '5 drops'], a: 0, e: 'One drop.' },
+ { t: 'table', q: 'What must the table title include?', o: ['Both chemicals and the fixed volume and concentration', 'Only the date', 'Your name and class', 'The average titre'], a: 0, e: 'A descriptive heading.' },
+ { t: 'table', q: 'Titres are recorded to…', o: ['1 decimal place', '2 decimal places', '3 significant figures', 'the nearest mL'], a: 0, e: 'Readings 2 d.p., titre 1 d.p.' },
+ { t: 'avg', q: 'Concordant results are within a total range of…', o: ['0.2 mL', '0.02 mL', '1.0 mL', '2 mL'], a: 0, e: 'Range ≤ 0.2 mL.' },
+ { t: 'avg', q: 'Titres: rough 18.7, 18.5, 18.3, 18.3. Average titre?', o: ['18.4 mL', '18.45 mL', '18.5 mL', '18.37 mL'], a: 0, e: '(18.5 + 18.3 + 18.3) ÷ 3 = 18.37 → 18.4.' },
+ { t: 'calc', q: '2KOH + H₂SO₄ → K₂SO₄ + 2H₂O. n(H₂SO₄) = 1.75 × 10⁻³ mol. n(KOH) = ?', o: ['3.50 × 10⁻³ mol', '8.75 × 10⁻⁴ mol', '1.75 × 10⁻³ mol', '1.75 mol'], a: 0, e: '× 2/1.' },
+ { t: 'calc', q: 'n(KOH) = 3.50 × 10⁻³ mol in 18.4 mL. c(KOH) = ?', o: ['0.190 mol L⁻¹', '1.90 × 10⁻⁴ mol L⁻¹', '6.44 × 10⁻⁵ mol L⁻¹', '0.0644 mol L⁻¹'], a: 0, e: '3.50 × 10⁻³ ÷ 0.0184.' }
+];
+
+const EXAM = [
+ { title: 'Key terms and equipment', stem: 'Answer in full sentences where needed.',
+   parts: [
+    { q: 'Define titre and aliquot.', m: 2, ms: ['Titre: the volume dispensed by the burette', 'Aliquot: the volume dispensed by the pipette'] },
+    { q: 'State the colour change of phenolphthalein when the end point is reached as KOH is added to HNO₃.', m: 1, ms: ['Colourless to (faint) pink'] },
+    { q: 'Explain why the burette is rinsed with the KOH solution rather than water before filling.', m: 1, ms: ['Water would dilute the KOH, changing its concentration'] },
+    { q: 'Give two reasons why air bubbles must be removed (one from the pipette, one from the burette tip).', m: 2, ms: ['Air in the pipette means a smaller aliquot', 'An air bubble escaping from the burette tip gives a false (larger) titre'] }
+   ] },
+ { title: 'Reading the burette and the data table', stem: 'A student’s burette readings are: rough 0.00 → 18.70; Trial 1 18.70 → 37.20; Trial 2 0.00 → 18.30; Trial 3 18.30 → 36.60.',
+   parts: [
+    { q: 'Write a suitable title for the data table (10.00 mL aliquot of 0.175 mol L⁻¹ H₂SO₄, KOH in the burette).', m: 1, ms: ['e.g. The titration of 10.00 mL of 0.175 mol L⁻¹ H₂SO₄ solution against KOH (both chemicals, volume and concentration)'] },
+    { q: 'Calculate the titre for each column, to the correct number of decimal places.', m: 2, ms: ['18.7, 18.5, 18.3, 18.3 mL', 'All to 1 d.p.'] },
+    { q: 'Explain why readings are recorded to two decimal places with the last digit 0 or 5.', m: 2, ms: ['Lines are every 0.1 mL; the second decimal is estimated', '0 if on a line, 5 if between lines'] },
+    { q: 'State how to avoid parallax error.', m: 1, ms: ['Read the bottom of the meniscus at eye level'] }
+   ] },
+ { title: 'Formative 2: KOH concentration', stem: 'A 10.00 mL aliquot of 0.175 mol L⁻¹ H₂SO₄ was titrated with KOH. 2KOH + H₂SO₄ → K₂SO₄ + 2H₂O. Titres (mL): rough 18.7, 18.5, 18.3, 18.3.',
+   parts: [
+    { q: 'Calculate the average of the concordant titres (1 d.p.).', m: 2, ms: ['Concordant: 18.5, 18.3, 18.3 (rough left out)', '(18.5 + 18.3 + 18.3) ÷ 3 = 18.4 mL'] },
+    { q: 'Calculate the moles of H₂SO₄ in the aliquot.', m: 1, ms: ['n = 0.175 × 0.01000 = 1.75 × 10⁻³ mol'] },
+    { q: 'Use the mole ratio to calculate the moles of KOH.', m: 2, ms: ['n(H₂SO₄) : n(KOH) = 1 : 2', 'n(KOH) = 1.75 × 10⁻³ × 2/1 = 3.50 × 10⁻³ mol'] },
+    { q: 'Calculate the concentration of KOH (3 s.f., with units).', m: 2, ms: ['c = 3.50 × 10⁻³ ÷ 0.0184', '= 0.190 mol L⁻¹'] }
+   ] },
+ { title: 'Formative 1: HNO₃ concentration', stem: 'A 50.00 mL burette was filled with 0.0775 mol L⁻¹ KOH. 10.00 mL aliquots of HNO₃ were titrated with phenolphthalein. KOH + HNO₃ → KNO₃ + H₂O. Titres (mL): rough 15.5, 15.4, 15.5.',
+   parts: [
+    { q: 'Calculate the average titre (1 d.p.).', m: 1, ms: ['(15.5 + 15.4 + 15.5) ÷ 3 = 15.466… = 15.5 mL'] },
+    { q: 'Calculate the moles of KOH used.', m: 1, ms: ['n = 0.0775 × 0.0155 = 1.20 × 10⁻³ mol'] },
+    { q: 'State the mole ratio and the moles of HNO₃.', m: 1, ms: ['1 : 1, so n(HNO₃) = 1.20 × 10⁻³ mol'] },
+    { q: 'Calculate the concentration of HNO₃ (3 s.f., with units).', m: 2, ms: ['c = 1.20 × 10⁻³ ÷ 0.01000', '= 0.120 mol L⁻¹'] }
+   ] },
+ { title: 'Worked example: Ba(OH)₂ and HCl', stem: 'Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O. An average titre of 14.2 mL of 0.0189 mol L⁻¹ Ba(OH)₂ neutralised a 10 mL aliquot of HCl.',
+   parts: [
+    { q: 'Identify the known and the unknown.', m: 1, ms: ['Known: Ba(OH)₂; unknown: HCl'] },
+    { q: 'Calculate n(Ba(OH)₂).', m: 1, ms: ['0.0189 × 0.0142 = 2.68 × 10⁻⁴ mol'] },
+    { q: 'Calculate n(HCl).', m: 2, ms: ['Ratio 1 : 2', '2.68 × 10⁻⁴ × 2/1 = 5.37 × 10⁻⁴ mol'] },
+    { q: 'Calculate c(HCl).', m: 1, ms: ['5.37 × 10⁻⁴ ÷ 0.0100 = 0.0537 mol L⁻¹'] }
+   ] }
+];
+
+/* ===================== games ===================== */
+const PAIRS = [['Burette', 'variable volume'], ['Pipette', 'fixed volume'], ['Titre', 'volume from the burette'], ['Aliquot', 'volume from the pipette'], ['Phenolphthalein', 'colourless → pink'], ['End point', 'indicator just changed'], ['Concordant', 'within 0.2 mL'], ['Rough titration', 'first go, usually overshot'], ['Meniscus', 'read the bottom'], ['Parallax error', 'not at eye level'], ['Reading', '2 d.p., 0 or 5'], ['Titre value', '1 d.p.'], ['n = cV', 'mL ÷ 1000 first'], ['White tile', 'see the colour change'], ['Air bubble', 'false titre']];
+
+const READQ = [0.35, 4.5, 7.65, 9.3, 12.85, 15.4, 17.85, 21.45, 23.1, 26.75, 30.05, 34.6, 38.95, 42.2, 45.55, 48.8, 1.15, 19.0].map(v => {
+  const right = v.toFixed(2), wrong = [v.toFixed(1), (v + 0.05).toFixed(2), (v - 0.05).toFixed(2), (2 * Math.floor(v) + 1 - v).toFixed(2), (v + 0.1).toFixed(2)];
+  const opts = [right].concat(shuffleArr([...new Set(wrong)].filter(x => x !== right && +x >= 0)).slice(0, 3));
+  return { q: `<div style="max-width:200px">${zoomSV(v)}</div><p class="bigq" style="margin:6px 0">What is the burette reading?</p>`, o: opts.map(x => x + ' mL'), a: 0, e: `${Math.round(v * 100) % 10 === 0 ? 'On a line, so the 2nd decimal place is 0' : 'Between lines, so the 2nd decimal place is 5'}: <b>${right} mL</b>. Remember the numbers read downwards.` };
+});
+
+const tbl = (cols, rows, title) => `<div class="tablewrap"><table>${title ? `<caption style="text-align:left;font-weight:700;padding-bottom:4px">${title}</caption>` : ''}<tr><th></th>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const DOC = [
+ [tbl(['Rough', 'Trial 1'], [['Initial volume / mL', '0.00', '15.50'], ['Final volume / mL', '15.5', '30.90'], ['Titre / mL', '15.5', '15.4']], 'The titration of 10.00 mL of HNO₃ against 0.0775 mol L⁻¹ KOH'), ['A reading (15.5) is only 1 d.p.', 'A titre is wrong', 'The title is missing a chemical', 'There are no units'], 'Every burette reading needs 2 d.p.: 15.50.'],
+ [tbl(['Rough', 'Trial 1'], [['Initial volume / mL', '0.00', '18.70'], ['Final volume / mL', '18.70', '37.20'], ['Titre / mL', '18.70', '18.50']], 'The titration of 10.00 mL of 0.175 mol L⁻¹ H₂SO₄ against KOH'), ['Titres are given to 2 d.p.', 'A reading is only 1 d.p.', 'The title is incomplete', 'The rough is missing'], 'Titres go to 1 d.p.: 18.7 and 18.5.'],
+ [tbl(['Rough', 'Trial 1'], [['Initial volume / mL', '0.00', '14.20'], ['Final volume / mL', '14.20', '28.33'], ['Titre / mL', '14.2', '14.1']], 'The titration of 10.00 mL of HCl against 0.0189 mol L⁻¹ Ba(OH)₂'), ['28.33 does not end in 0 or 5', 'A titre is 2 d.p.', 'No units', 'The title lacks a concentration'], 'The last digit of a reading is 0 or 5 only.'],
+ [tbl(['Rough', 'Trial 1'], [['Initial volume', '0.00', '15.50'], ['Final volume', '15.50', '30.90'], ['Titre', '15.5', '15.4']], 'The titration of 10.00 mL of HNO₃ against 0.0775 mol L⁻¹ KOH'), ['The row headings have no units (/ mL)', 'A reading is 1 d.p.', 'A titre is wrong', 'The title is incomplete'], 'Units belong in the headings: Initial volume / mL.'],
+ [tbl(['Rough', 'Trial 1'], [['Initial volume / mL', '0.00', '15.50'], ['Final volume / mL', '15.50', '30.90'], ['Titre / mL', '15.5', '15.4']], 'Titration results'), ['The title doesn’t name the chemicals, volume or concentration', 'A reading is 1 d.p.', 'A titre is 2 d.p.', 'Units are missing'], 'The title must describe the titration fully.'],
+ [tbl(['Rough', 'Trial 1'], [['Initial volume / mL', '0.00', '18.70'], ['Final volume / mL', '18.70', '37.20'], ['Titre / mL', '18.7', '18.3']], 'The titration of 10.00 mL of 0.175 mol L⁻¹ H₂SO₄ against KOH'), ['Trial 1 titre should be 18.5', 'A reading has the wrong decimal places', 'The title is incomplete', 'No units'], '37.20 − 18.70 = 18.50 → 18.5 mL.'],
+ [tbl(['Trial 1', 'Trial 2'], [['Initial volume / mL', '0.00', '12.60'], ['Final volume / mL', '12.60', '25.25'], ['Titre / mL', '12.6', '12.7']], 'The titration of 10.00 mL of 0.100 mol L⁻¹ HCl against NaOH'), ['There is no rough titration column', 'Titre 2 is wrong', 'A reading doesn’t end in 0 or 5', 'The title has no concentration'], 'Start with a Rough column (25.25 − 12.60 = 12.65 → 12.7 is correct).'],
+ [tbl(['Rough', 'Trial 1'], [['Initial volume / mL', '0.0', '13.40'], ['Final volume / mL', '13.40', '26.70'], ['Titre / mL', '13.4', '13.3']], 'The titration of 10.00 mL of 0.0500 mol L⁻¹ H₂SO₄ against NaOH'), ['0.0 should be 0.00', 'A titre is wrong', 'The title is missing a chemical', 'The units are wrong'], 'Even zero gets 2 d.p.: 0.00 mL.']
+].map(([t, o, e]) => ({ q: `${t}<p class="bigq" style="margin:6px 0 0">What is the main error?</p>`, o, a: 0, e }));
+
+const AVGQ = [
+ [[15.9, 15.5, 15.4, 15.5], 15.5], [[18.7, 18.5, 18.3, 18.3], 18.4], [[13.4, 12.9, 12.6, 12.7, 12.6], 12.6], [[22.4, 21.9, 21.8, 21.9], 21.9], [[10.6, 10.1, 10.1, 10.2], 10.1], [[16.9, 16.2, 16.4, 16.3], 16.3], [[25.0, 24.4, 24.8, 24.5, 24.6], 24.6], [[11.8, 11.3, 11.2, 11.4, 11.3], 11.3]
+].map(([t, ans]) => {
+  const tr = t.slice(1), all = t.reduce((a, b) => a + b, 0) / t.length, trAll = tr.reduce((a, b) => a + b, 0) / tr.length;
+  let best = null; for (let i = 0; i < tr.length; i++) for (let j = i + 1; j < tr.length; j++) for (let k = j + 1; k < tr.length; k++) { const s = [tr[i], tr[j], tr[k]]; if (Math.max(...s) - Math.min(...s) <= 0.2 + 1e-9 && !best) best = s; }
+  const mean = best.reduce((a, b) => a + b, 0) / 3;
+  const opts = [r1(mean).toFixed(1), r1(all).toFixed(1), mean.toFixed(2), r1(trAll).toFixed(1), (r1(mean) + 0.1).toFixed(1)].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4);
+  return { q: `<p class="bigq" style="margin:0 0 6px">Titres (mL): <b>rough ${t[0].toFixed(1)}</b>, ${tr.map(x => x.toFixed(1)).join(', ')}</p>Average titre?`, o: opts.map(x => x + ' mL'), a: 0, e: `Concordant: ${best.map(x => x.toFixed(1)).join(', ')}. (${best.map(x => x.toFixed(1)).join(' + ')}) ÷ 3 = ${mean.toFixed(3)} → <b>${r1(mean).toFixed(1)} mL</b>.` };
+});
+
+const EQS = [
+ { eq: 'NaOH + HCl → NaCl + H₂O', k: 'NaOH', u: 'HCl', kc: 1, uc: 1 },
+ { eq: 'KOH + HNO₃ → KNO₃ + H₂O', k: 'KOH', u: 'HNO₃', kc: 1, uc: 1 },
+ { eq: '2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O', k: 'NaOH', u: 'H₂SO₄', kc: 2, uc: 1 },
+ { eq: '2KOH + H₂SO₄ → K₂SO₄ + 2H₂O', k: 'H₂SO₄', u: 'KOH', kc: 1, uc: 2 },
+ { eq: 'Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O', k: 'Ba(OH)₂', u: 'HCl', kc: 1, uc: 2 },
+ { eq: 'Ca(OH)₂ + 2HNO₃ → Ca(NO₃)₂ + 2H₂O', k: 'HNO₃', u: 'Ca(OH)₂', kc: 2, uc: 1 },
+ { eq: 'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂', k: 'Na₂CO₃', u: 'HCl', kc: 1, uc: 2 },
+ { eq: 'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂', k: 'HCl', u: 'Na₂CO₃', kc: 2, uc: 1 },
+ { eq: '2NaOH + H₂C₂O₄ → Na₂C₂O₄ + 2H₂O', k: 'H₂C₂O₄', u: 'NaOH', kc: 1, uc: 2 },
+ { eq: '3NaOH + H₃PO₄ → Na₃PO₄ + 3H₂O', k: 'NaOH', u: 'H₃PO₄', kc: 3, uc: 1 }
+];
+const RATQ = EQS.map(d => ({ q: `<p class="bigq" style="margin:0 0 6px">${d.eq}</p>Known: <b>${d.k}</b>. n(${d.u}) = n(${d.k}) × ?`, o: [`${d.uc}/${d.kc}`, `${d.kc}/${d.uc}`].concat(shuffleArr(['1/1', '2/1', '1/2', '3/1', '1/3'].filter(x => x !== `${d.uc}/${d.kc}` && x !== `${d.kc}/${d.uc}`)).slice(0, d.uc === d.kc ? 3 : 2)).filter((v, i, a) => a.indexOf(v) === i), a: 0, e: `n(${d.k}) : n(${d.u}) = ${d.kc} : ${d.uc}, so multiply by unknown ÷ known = ${d.uc}/${d.kc}.` }));
+
+const CALCQ = [
+ [0, 0.100, 20.0, 10.0], [1, 0.0775, 15.5, 10.0], [2, 0.200, 15.0, 10.0], [3, 0.175, 10.0, 18.4], [4, 0.0189, 14.2, 10.0], [5, 0.150, 24.6, 20.0], [6, 0.0500, 10.0, 12.6], [7, 0.120, 16.3, 10.0], [8, 0.0800, 10.0, 21.9], [2, 0.105, 22.4, 25.0]
+].map(([i, c, vk, vu]) => {
+  const d = EQS[i], nk = c * vk / 1000, nu = nk * d.uc / d.kc, cu = nu / (vu / 1000);
+  const desc = (i === 3 || i === 8 || i === 6) ? `A ${vk.toFixed(2)} mL aliquot of ${c} mol L⁻¹ ${d.k} needs an average titre of ${vu} mL of ${d.u}.` : `An average titre of ${vk} mL of ${c} mol L⁻¹ ${d.k} neutralises a ${vu.toFixed(2)} mL aliquot of ${d.u}.`;
+  const wrong = [nk * d.kc / d.uc / (vu / 1000), nk / (vu / 1000), cu / 1000, cu * 1000, nu / vu];
+  return { q: `<p style="margin:0 0 6px">${d.eq}</p><p class="bigq" style="margin:0">${desc} c(${d.u})?</p>`, o: [sf(cu, 3)].concat(shuffleArr([...new Set(wrong.map(w => sf(w, 3)))].filter(x => x !== sf(cu, 3))).slice(0, 3)).map(x => x + ' mol L⁻¹'), a: 0, e: `n(${d.k}) = ${c} × ${(vk / 1000).toFixed(4)} = ${sf(nk, 3)} mol; × ${d.uc}/${d.kc} = ${sf(nu, 3)} mol ${d.u}; c = ${sf(nu, 3)} ÷ ${(vu / 1000).toFixed(4)} = <b>${sf(cu, 3)} mol L⁻¹</b>.` };
+});
+
+const ORDERQ = [
+ ['Burette: you have turned it the right way up and closed the tap. Next?', ['Rinse it with the solution it will hold', 'Read the initial volume', 'Remove the air bubbles', 'Add the indicator']],
+ ['Burette: rinsed with the solution. Next?', ['Put it on the floor and fill it above 0.00 mL with a funnel', 'Fill it at eye level', 'Read the final volume', 'Invert it']],
+ ['Burette: filled above 0.00 mL. Next?', ['Remove the funnel', 'Start titrating', 'Record the titre', 'Rinse with water']],
+ ['Burette: funnel removed. Next?', ['Run a little out to clear air bubbles from the tip', 'Read the final volume', 'Add phenolphthalein to the burette', 'Swirl the burette']],
+ ['Burette: bubbles cleared and level near 0. Next?', ['Read and record the initial volume at eye level', 'Calculate the average', 'Clean with distilled water', 'Open the tap fully']],
+ ['Pipette: air removed from below the seal. Next?', ['Fill to just above the volume you want', 'Dispense into the flask', 'Set the red line on 0', 'Wipe the flask']],
+ ['Pipette: filled to just above the volume. Next?', ['Lift out and set the red line exactly on the volume', 'Dispense straight away', 'Shake out the extra', 'Tilt it to read it']],
+ ['Pipette: red line set and tip wiped. Next?', ['Dispense with the tip touching the side of the flask until the red line is on 0', 'Blow out the last drop', 'Dispense from high above the flask', 'Rinse with tap water']],
+ ['Titration: aliquot in the flask. Next?', ['Add 5 drops of phenolphthalein and put the flask on white paper', 'Read the final volume', 'Fill the burette', 'Calculate n = cV']],
+ ['Titration: pink flashes appear and vanish on swirling. Next?', ['Slow down to drop by drop', 'Open the tap fully', 'Stop and record', 'Add more indicator']],
+ ['Titration: one drop gives a permanent faint pink. Next?', ['Close the tap and read the final volume', 'Keep going until bright pink', 'Add more acid', 'Empty the flask']],
+ ['Results: you have three concordant titres. Next?', ['Average them to 1 d.p.', 'Do five more', 'Average all titres including the rough', 'Round each to the nearest mL']],
+ ['After use: the burette has been emptied. Next?', ['Rinse with distilled water, invert, leave the tap open', 'Store upright and full', 'Put it in the oven', 'Leave it with the funnel in']]
+].map(([q, o]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e: `Next: ${o[0].toLowerCase()}.` }));
+
+const SPEED = [
+ ['Burette volume is called the…', ['titre', 'aliquot', 'meniscus', 'end point']], ['Pipette volume is called the…', ['aliquot', 'titre', 'reading', 'sample']], ['Phenolphthalein in base?', ['pink', 'colourless', 'yellow', 'blue']],
+ ['Burette reading decimal places?', ['2', '1', '3', '0']], ['Titre decimal places?', ['1', '2', '3', '0']], ['Last digit of a reading?', ['0 or 5', 'any', 'odd', 'even']],
+ ['On the 6.2 line reads…', ['6.20', '6.2', '6.25', '6.02']], ['Between 9.3 and 9.4 reads…', ['9.35', '9.3', '9.34', '9.40']], ['Concordant range?', ['≤ 0.2 mL', '≤ 2 mL', '≤ 0.02 mL', '≤ 1 mL']],
+ ['Read which part of the meniscus?', ['bottom', 'top', 'middle', 'edge']], ['Rinse the burette with…', ['its solution', 'tap water', 'indicator', 'acetone']], ['Store the burette…', ['inverted, tap open', 'upright, full', 'on its side', 'tap closed']],
+ ['Fill the burette…', ['on the floor', 'above your head', 'on a stool', 'in the sink']], ['Near the end point, add…', ['drop by drop', 'quickly', '5 mL at a time', 'nothing']], ['18.70 − 0.00 = titre…', ['18.7', '18.70', '18.07', '19']],
+ ['n = c × V needs V in…', ['L', 'mL', 'cm', 'g']], ['2KOH + H₂SO₄: KOH:H₂SO₄', ['2 : 1', '1 : 2', '1 : 1', '2 : 2']], ['Ba(OH)₂ + 2HCl: n(HCl) = n(Ba(OH)₂) ×', ['2', '½', '1', '4']],
+ ['White tile is for…', ['seeing the colour', 'safety', 'catching drips', 'warming']], ['First titration is the…', ['rough', 'final', 'average', 'blank']]
+].map(([q, o]) => ({ q: `<p class="bigq" style="margin:0 0 6px">${q}</p>`, o, a: 0, e: `Answer: ${o[0]}.` }));
+
+const SYNTH = [
+ { start: 'Formative 2: 10.00 mL of 0.175 mol L⁻¹ H₂SO₄; KOH titres rough 18.7, 18.5, 18.3, 18.3', target: 'c(KOH)', steps: [
+   { product: 'Average titre = 18.4 mL', o: ['(18.5 + 18.3 + 18.3) ÷ 3', '(18.7 + 18.5 + 18.3 + 18.3) ÷ 4', '(18.7 + 18.5 + 18.3) ÷ 3', '18.7 − 18.3'], a: 0, e: 'Concordant titres only.' },
+   { product: 'n(H₂SO₄) = 1.75 × 10⁻³ mol', o: ['0.175 × 0.01000', '0.175 × 10.00', '0.175 ÷ 0.01000', '0.175 × 0.0184'], a: 0, e: 'n = cV with the aliquot in L.' },
+   { product: 'n(KOH) = 3.50 × 10⁻³ mol', o: ['1.75 × 10⁻³ × 2/1', '1.75 × 10⁻³ × 1/2', '1.75 × 10⁻³ × 1/1', '1.75 × 10⁻³ ÷ 0.0184'], a: 0, e: 'Ratio 1 : 2.' },
+   { product: 'c(KOH) = 0.190 mol L⁻¹', o: ['3.50 × 10⁻³ ÷ 0.0184', '3.50 × 10⁻³ × 0.0184', '3.50 × 10⁻³ ÷ 18.4', '0.0184 ÷ 3.50 × 10⁻³'], a: 0, e: 'c = n ÷ V.' } ] },
+ { start: 'Formative 1: 0.0775 mol L⁻¹ KOH titres rough 15.5, 15.4, 15.5; 10.00 mL HNO₃', target: 'c(HNO₃)', steps: [
+   { product: 'Average titre = 15.5 mL', o: ['(15.5 + 15.4 + 15.5) ÷ 3 = 15.47', '(15.4 + 15.4 + 15.5) ÷ 3', '15.5 + 15.4', '(15.5 + 15.4) ÷ 3'], a: 0, e: 'Range 0.1: all three concordant.' },
+   { product: 'n(KOH) = 1.20 × 10⁻³ mol', o: ['0.0775 × 0.0155', '0.0775 × 15.5', '0.0775 ÷ 0.0155', '0.100 × 0.0155'], a: 0, e: 'Use the KOH concentration you were given.' },
+   { product: 'n(HNO₃) = 1.20 × 10⁻³ mol', o: ['× 1/1 (KOH : HNO₃ = 1 : 1)', '× 2/1', '× 1/2', '÷ 0.0100'], a: 0, e: '1 : 1.' },
+   { product: 'c(HNO₃) = 0.120 mol L⁻¹', o: ['1.20 × 10⁻³ ÷ 0.01000', '1.20 × 10⁻³ × 0.01000', '1.20 × 10⁻³ ÷ 0.0155', '1.20 × 10⁻³ ÷ 10.00'], a: 0, e: 'Divide by the aliquot volume in L.' } ] },
+ { start: 'Worked example: 14.2 mL of 0.0189 mol L⁻¹ Ba(OH)₂; 10 mL HCl', target: 'c(HCl)', steps: [
+   { product: 'n(Ba(OH)₂) = 2.68 × 10⁻⁴ mol', o: ['0.0189 × 0.0142', '0.0189 × 14.2', '0.0189 ÷ 0.0142', '0.0142 ÷ 0.0189'], a: 0, e: 'n = cV.' },
+   { product: 'n(HCl) = 5.37 × 10⁻⁴ mol', o: ['2.68 × 10⁻⁴ × 2/1', '2.68 × 10⁻⁴ × 1/2', '2.68 × 10⁻⁴ × 1/1', '2.68 × 10⁻⁴ × 2/2'], a: 0, e: 'Ba(OH)₂ : HCl = 1 : 2.' },
+   { product: 'c(HCl) = 0.0537 mol L⁻¹', o: ['5.37 × 10⁻⁴ ÷ 0.0100', '5.37 × 10⁻⁴ ÷ 0.0142', '5.37 × 10⁻⁴ × 0.0100', '5.37 × 10⁻⁴ ÷ 10'], a: 0, e: 'Divide by the HCl aliquot in L.' } ] },
+ { start: 'Burette readings: initial 4.50, final 17.85', target: 'a correct titre entry', steps: [
+   { product: 'Initial recorded as 4.50', o: ['On the line: add 0', 'Write 4.5', 'Write 4.55', 'Write 4'], a: 0, e: '2 d.p.' },
+   { product: 'Final recorded as 17.85', o: ['Between lines: add 5', 'Write 17.8', 'Write 17.9', 'Write 17.83'], a: 0, e: '0 or 5.' },
+   { product: 'Titre = 13.4 mL', o: ['17.85 − 4.50 = 13.35 → 1 d.p.', '17.85 + 4.50', '13.35 written as is', '17.85 − 4.50 = 13.35 → 13'], a: 0, e: 'Titre to 1 d.p.' } ] }
+];
+
+(function () {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('db_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('db_' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const fmt = s => String(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const topicById = id => TOPICS.find(t => t.id === id);
+const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+function sci(x, sf) {
+  sf = sf || 3; if (!isFinite(x) || x === 0) return '–';
+  let e = Math.floor(Math.log10(Math.abs(x))), m = (x / Math.pow(10, e)).toPrecision(sf);
+  if (Math.abs(parseFloat(m)) >= 10) { e++; m = (x / Math.pow(10, e)).toPrecision(sf); }
+  return e === 0 ? m : `${m} × 10${String(e).split('').map(c => SUP[c]).join('')}`;
+}
+
+/* ---------- theme ---------- */
+function applyTheme(t) { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme(store.get('theme', null));
+$('#themeBtn').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const t = dark ? 'light' : 'dark'; applyTheme(t); store.set('theme', t);
+});
+
+/* ---------- routing ---------- */
+const VIEWS = ['home', 'notes', 'lab', 'flashcards', 'games', 'test', 'exam'];
+const rendered = {};
+function route() {
+  let h = location.hash.replace('#', '') || 'home';
+  if (!VIEWS.includes(h)) h = 'home';
+  VIEWS.forEach(v => $('#v-' + v).classList.toggle('on', v === h));
+  $$('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (h === 'home') renderHome();
+  if (!rendered[h]) { rendered[h] = true; ({ notes: renderNotes, lab: renderTitrLab, flashcards: initFlash, games: renderGameMenu, test: startTest, exam: renderExam })[h]?.(); }
+  if (h === 'notes') renderNote();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+let jokeI = Math.floor(Math.random() * JOKES.length);
+function showJoke() { $('#joke').innerHTML = JOKES[jokeI % JOKES.length] + '<small>Phenny says: swirl, slow down, one drop at a time. And always read at eye level!</small>'; }
+$('#jokeBtn').addEventListener('click', () => { jokeI++; showJoke(); });
+function renderHome() {
+  showJoke();
+  const revised = store.get('revised', {});
+  const known = store.get('known', []);
+  const best = store.get('quizBest', null);
+  const exam = store.get('examScore', {});
+  const got = Object.values(exam).reduce((a, b) => a + b, 0);
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  const t20 = store.get('t20', {});
+  $('#progress').innerHTML = `
+    <div><b>${Object.values(revised).filter(Boolean).length}/${TOPICS.length}</b><span>topics marked revised</span></div>
+    <div><b>${known.length}/${CARDS.length}</b><span>flashcards known</span></div>
+    <div><b>${best === null ? '–' : best + '/' + QUIZ.length}</b><span>best quiz score</span></div>
+    <div><b>${got}/${total}</b><span>test practice marks ticked</span></div>
+    <div><b>${Object.values(t20).filter(Boolean).length}/${T20.length}</b><span>checklist statements ticked</span></div>`;
+  const syl = $('#syl');
+  syl.innerHTML = TOPICS.map(t => `<button class="topic" style="--c:${t.color}" data-t="${t.id}">
+    ${revised[t.id] ? '<span class="done-tick">✓ revised</span>' : ''}
+    <span class="code">${t.code}</span> <span class="badge hl">${t.level}</span>
+    <h4>${fmt(t.title)}</h4><p>${t.blurb}</p></button>`).join('');
+  $$('.topic', syl).forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; curMethod = 'quick'; location.hash = 'notes'; }));
+  let box = $('#t20box');
+  if (!box) { box = document.createElement('div'); box.id = 't20box'; $('#syl').before(box); }
+  box.innerHTML = `<div class="panel" style="margin-bottom:22px"><h3 style="margin-bottom:.3em">Titration skills checklist</h3>
+    <p class="lead" style="margin-bottom:.8em">Everything in your Titration Skills notes and formative tasks. Tick each one when you can do it without looking, or open the matching notes.</p>
+    ${T20.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)">
+      <input type="checkbox" data-i="${i}" ${t20[i] ? 'checked' : ''} style="margin-top:5px;width:18px;height:18px;flex:none">
+      <span style="flex:1"><span class="badge">${s[0]}</span> ${fmt(s[1])}</span>
+      <a href="#notes" data-t="${s[2]}" style="font-size:.9rem;white-space:nowrap">Notes</a></label>`).join('')}</div>`;
+  $$('input', box).forEach(c => c.addEventListener('change', () => { const v = store.get('t20', {}); v[c.dataset.i] = c.checked; store.set('t20', v); renderHome(); }));
+  $$('a[data-t]', box).forEach(a => a.addEventListener('click', () => { curTopic = a.dataset.t; curMethod = 'quick'; }));
+}
+
+/* ---------- Cornell notes → Word (.docx), built in the browser with no libraries ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  files.forEach(([name, text]) => {
+    const n = enc.encode(name), d = enc.encode(text), crc = crc32(d);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint16(10, 0, true); h.setUint16(12, 0x21, true);
+    h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, n.length, true);
+    parts.push(new Uint8Array(h.buffer), n, d);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + d.length;
+  });
+  const cdSize = central.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const xesc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function wRuns(html, base) {
+  base = base || {}; const out = []; const st = { b: !!base.b, i: false, sub: false, sup: false };
+  String(html).replace(/<br\s*\/?>/g, ' ').split(/(<\/?(?:b|strong|i|em|sub|sup)>|<[^>]+>)/).forEach(tok => {
+    if (!tok) return;
+    const m = tok.match(/^<(\/?)(b|strong|i|em|sub|sup)>$/);
+    if (m) { const k = { strong: 'b', em: 'i' }[m[2]] || m[2]; st[k] = !m[1]; return; }
+    if (tok[0] === '<') return;
+    const txt = tok.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    out.push(`<w:r><w:rPr>${st.b ? '<w:b/>' : ''}${st.i ? '<w:i/>' : ''}${base.color ? `<w:color w:val="${base.color}"/>` : ''}${base.sz ? `<w:sz w:val="${base.sz}"/>` : ''}${st.sub ? '<w:vertAlign w:val="subscript"/>' : st.sup ? '<w:vertAlign w:val="superscript"/>' : ''}</w:rPr><w:t xml:space="preserve">${xesc(txt)}</w:t></w:r>`);
+  });
+  return out.join('');
+}
+const wP = (runs, ppr) => `<w:p>${ppr ? `<w:pPr>${ppr}</w:pPr>` : ''}${runs}</w:p>`;
+const wCell = (w, content, shade, span) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span ? `<w:gridSpan w:val="${span}"/>` : ''}${shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${shade}"/>` : ''}</w:tcPr>${content}</w:tc>`;
+function cornellDocx(topics, blank) {
+  const CW = 3200, NW = 6000;
+  const body = topics.map((t, ti) => {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    const rows = cards.map(c => `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1100"/>' : ''}</w:trPr>${wCell(CW, wP(wRuns(fmt(c[1]), { b: true })), 'EEF3F8')}${wCell(NW, wP(blank ? '' : wRuns(fmt(c[2]))))}</w:tr>`).join('');
+    return (ti ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : '') +
+      wP(wRuns('Drop by Drop · Y11 Titration Skills revision', { color: '56637A', sz: 18 })) +
+      wP(wRuns(`Cornell notes: ${fmt(t.title)}`, { b: true, sz: 36 }), '<w:spacing w:after="60"/>') +
+      wP(wRuns(`${t.code} · ${t.level}        Name: ______________________        Date: ____________`, { color: '56637A', sz: 20 }), '<w:spacing w:after="200"/>') +
+      `<w:tbl><w:tblPr><w:tblW w:w="${CW + NW}" w:type="dxa"/><w:tblBorders>${['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="6" w:color="17233B"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${CW}"/><w:gridCol w:w="${NW}"/></w:tblGrid>` +
+      `<w:tr><w:trPr><w:tblHeader/></w:trPr>${wCell(CW, wP(wRuns('Cues and questions', { b: true })), 'D3DCE8')}${wCell(NW, wP(wRuns('Notes', { b: true })), 'D3DCE8')}</w:tr>` + rows +
+      `<w:tr><w:trPr><w:cantSplit/>${blank ? '<w:trHeight w:val="1600"/>' : ''}</w:trPr>${wCell(CW + NW, wP(wRuns('Summary: ', { b: true }) + (blank ? '' : wRuns(fmt(t.summary)))), 'F1EAFF', 2)}</w:tr></w:tbl>`;
+  }).join('');
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-NZ"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  return zipStore([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', doc], ['word/styles.xml', styles]
+  ]);
+}
+async function saveFile(filename, blob, statusEl) {
+  const say = m => { if (statusEl) statusEl.textContent = m; };
+  try {
+    const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename, data: blob }); say('Saved: ' + filename); return; }
+  } catch (err) { if (err && err.code === 'declined') { say('Download cancelled.'); return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  say('Downloaded: ' + filename + ' (check your Downloads folder).');
+}
+const slug = s => s.replace(/<[^>]+>/g, '').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+
+/* ---------- notes ---------- */
+let curTopic = 'intro', curMethod = 'quick';
+const METHODS = [['quick', 'Quick notes'], ['cornell', 'Cornell'], ['visual', 'Visual'], ['simple', 'Explain it simply'], ['hooks', 'Memory hooks'], ['practice', 'Try it'], ['traps', 'Exam traps']];
+function renderNotes() {
+  $('#toc').innerHTML = TOPICS.map(t => `<button role="tab" data-t="${t.id}" style="--c:${t.color}"><span class="dot"></span><span>${fmt(t.title)}</span></button>`).join('');
+  $$('#toc button').forEach(b => b.addEventListener('click', () => { curTopic = b.dataset.t; renderNote(); if (innerWidth < 900) $('#notePanel').scrollIntoView({ behavior: 'smooth' }); }));
+}
+function renderNote() {
+  const t = topicById(curTopic);
+  $$('#toc button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === curTopic));
+  const revised = store.get('revised', {});
+  const p = $('#notePanel');
+  p.style.setProperty('--c', t.color);
+  let body = '';
+  if (curMethod === 'quick') body = t.quick;
+  else if (curMethod === 'visual') body = t.visual;
+  else if (curMethod === 'simple') body = `<p class="simple">${t.simple}</p>`;
+  else if (curMethod === 'hooks') body = t.hooks.map(h => `<div class="hook">${h}</div>`).join('');
+  else if (curMethod === 'traps') body = t.traps.map(h => `<div class="trap">${h}</div>`).join('');
+  else if (curMethod === 'practice') body = `<p class="lead">Answer in your head or on paper first, then reveal.</p>` + t.practice.map((q, i) => `<div class="figure"><b>${i + 1}. ${q[0]}</b><div class="row" style="margin-top:8px"><button class="btn small" data-rev="${i}">Show answer</button></div><p class="ans" id="pa${i}" hidden style="margin-top:8px">${q[1]}</p></div>`).join('');
+  else if (curMethod === 'cornell') {
+    const cards = CARDS.filter(c => c[0] === t.id);
+    body = `<p class="lead">Cover the right-hand column and quiz yourself from the cues. Tap a striped box to reveal it.</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn small" id="revAll">Reveal all</button><button class="btn small" id="hideAll">Hide all</button></div>
+      <div class="figure" style="margin-bottom:14px"><b>Save these Cornell notes to Word</b><div class="row" style="margin-top:8px"><button class="btn small primary" id="dlTopic">⬇ Download this topic (.docx)</button><button class="btn small" id="dlAll">⬇ Download all topics (.docx)</button></div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.92rem"><input type="checkbox" id="dlBlank" style="width:18px;height:18px"> Leave the notes and summary blank, so I can fill them in myself</label>
+        <p id="dlMsg" aria-live="polite" style="margin:6px 0 0;font-size:.88rem;color:var(--muted)">Opens in Microsoft Word, Google Docs or Pages.</p></div>
+      <div class="cornell">${cards.map(c => `<div class="cue">${c[1]}</div><div class="ans hidden" tabindex="0">${c[2]}</div>`).join('')}<div class="sum"><b>Summary:</b> ${t.summary}</div></div>`;
+  }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><div><span class="badge hl">${t.code} · ${t.level}</span></div>
+    <label style="font-weight:700;font-size:.92rem"><input type="checkbox" id="revChk" ${revised[t.id] ? 'checked' : ''}> Mark as revised</label></div>
+    <h3 style="margin-top:10px">${fmt(t.title)}</h3>
+    <div class="methods" role="tablist">${METHODS.map(m => `<button role="tab" data-m="${m[0]}" aria-selected="${m[0] === curMethod}">${m[1]}</button>`).join('')}</div>
+    <div class="note-body">${fmt(body)}</div>`;
+  $$('.methods button', p).forEach(b => b.addEventListener('click', () => { curMethod = b.dataset.m; renderNote(); }));
+  $('#revChk').addEventListener('change', e => { const r = store.get('revised', {}); r[t.id] = e.target.checked; store.set('revised', r); });
+  $$('.cornell .ans', p).forEach(a => { const f = () => a.classList.toggle('hidden'); a.addEventListener('click', f); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  if ($('#dlTopic')) {
+    $('#dlTopic').onclick = () => saveFile(`Cornell-notes-${slug(t.title)}.docx`, cornellDocx([t], $('#dlBlank').checked), $('#dlMsg'));
+    $('#dlAll').onclick = () => saveFile('Cornell-notes-Y11-Titration-Skills-all-topics.docx', cornellDocx(TOPICS, $('#dlBlank').checked), $('#dlMsg'));
+  }
+  if ($('#revAll')) { $('#revAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.remove('hidden')); $('#hideAll').onclick = () => $$('.cornell .ans', p).forEach(a => a.classList.add('hidden')); }
+  $$('[data-rev]', p).forEach(b => b.addEventListener('click', () => { const el = $('#pa' + b.dataset.rev); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Show answer' : 'Hide answer'; }));
+  $$('[data-mech]', p).forEach(mountMech);
+}
+function mountMech(el) {
+  const m = MECH[el.dataset.mech]; let i = 0, timer = null;
+  el.className = 'mech';
+  el.innerHTML = `<div class="mhead"><h4>${fmt(m.title)}</h4><div class="row"><div class="dots">${m.frames.map(() => '<i></i>').join('')}</div>
+    <button class="btn small" data-a="prev" aria-label="Previous step">◀</button><button class="btn small" data-a="play">Play</button><button class="btn small" data-a="next" aria-label="Next step">▶</button></div></div>
+    <div class="stage"></div><div class="cap" aria-live="polite"></div>`;
+  const draw = () => { $('.stage', el).innerHTML = m.frames[i].svg; $('.cap', el).innerHTML = fmt(m.frames[i].cap); $$('.dots i', el).forEach((d, k) => d.classList.toggle('on', k <= i)); };
+  const stop = () => { clearInterval(timer); timer = null; $('[data-a=play]', el).textContent = 'Play'; };
+  $('[data-a=prev]', el).onclick = () => { stop(); i = Math.max(0, i - 1); draw(); };
+  $('[data-a=next]', el).onclick = () => { stop(); i = Math.min(m.frames.length - 1, i + 1); draw(); };
+  $('[data-a=play]', el).onclick = () => {
+    if (timer) return stop();
+    if (i === m.frames.length - 1) { i = 0; draw(); }
+    $('[data-a=play]', el).textContent = 'Pause';
+    timer = setInterval(() => { if (i < m.frames.length - 1) { i++; draw(); } else stop(); }, 3600);
+  };
+  draw();
+}
+
+/* ---------- titration lab ---------- */
+function renderTitrLab() {
+  const SC = [
+    { id: 'f1', name: 'Formative 1: find c(HNO₃)', bur: { f: 'KOH', c: 0.0775 }, fl: { f: 'HNO₃', c: null, v: 10.00 }, eq: 'KOH + HNO₃ → KNO₃ + H₂O', bc: 1, fc: 1, unk: 'fl', range: [0.112, 0.128], keys: [['koh', 'potassium hydroxide'], ['hno3', 'nitric']] },
+    { id: 'f2', name: 'Formative 2: find c(KOH)', bur: { f: 'KOH', c: null }, fl: { f: 'H₂SO₄', c: 0.175, v: 10.00 }, eq: '2KOH + H₂SO₄ → K₂SO₄ + 2H₂O', bc: 2, fc: 1, unk: 'bur', range: [0.182, 0.198], keys: [['koh', 'potassium hydroxide'], ['h2so4', 'sulfuric', 'sulphuric']] },
+    { id: 'we', name: 'Worked example: find c(HCl)', bur: { f: 'Ba(OH)₂', c: 0.0189 }, fl: { f: 'HCl', c: null, v: 10.00 }, eq: 'Ba(OH)₂ + 2HCl → BaCl₂ + 2H₂O', bc: 1, fc: 2, unk: 'fl', range: [0.050, 0.056], keys: [['ba(oh)2', 'barium'], ['hcl', 'hydrochloric']] }
+  ];
+  const COLS = ['Rough', 'Trial 1', 'Trial 2', 'Trial 3', 'Trial 4', 'Trial 5'];
+  const norm = s => s.toLowerCase().replace(/[₀-₉]/g, c => '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)]).replace(/\s+/g, ' ');
+  const num = s => { s = String(s).trim().replace(/\s/g, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.includes(c) ? '0123456789'['⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)] : '-').replace(/(×|x|\*)10\^?/i, 'e').replace(/−/g, '-'); const v = parseFloat(s); return isFinite(v) ? v : NaN; };
+  let S, raf = null, last = 0;
+  $('#labTabs').innerHTML = SC.map((s, i) => `<button class="chip" data-i="${i}">${s.name}</button>`).join('');
+  $$('#labTabs .chip').forEach(b => b.addEventListener('click', () => start(+b.dataset.i)));
+
+  function start(i) {
+    const sc = SC[i]; const cU = +(sc.range[0] + Math.random() * (sc.range[1] - sc.range[0])).toPrecision(3);
+    const cB = sc.unk === 'bur' ? cU : sc.bur.c, cF = sc.unk === 'fl' ? cU : sc.fl.c;
+    const titre = cF * sc.fl.v / 1000 * sc.bc / sc.fc / cB * 1000;
+    S = { i, sc, cU, cB, cF, titre, teach: r1(titre), level: 50.6, start: 0, col: 0, phase: 'fill', cols: [], E: 0, flash: 0, flow: 0, swirl: 0, tries: 0, avg: null };
+    $$('#labTabs .chip').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    const known = sc.unk === 'fl' ? `${sc.bur.c} mol L⁻¹ ${sc.bur.f} in the burette; a ${sc.fl.v.toFixed(2)} mL aliquot of ${sc.fl.f} (unknown concentration) in the flask` : `${sc.bur.f} (unknown concentration) in the burette; a ${sc.fl.v.toFixed(2)} mL aliquot of ${sc.fl.c} mol L⁻¹ ${sc.fl.f} in the flask`;
+    $('#labTool').innerHTML = `<p style="margin-top:0"><b>${sc.eq}</b><br>${known}, with 5 drops of phenolphthalein.</p>
+    <div class="tlab"><div class="tl-left"><div id="tView"></div>
+      <div class="tctl"><button class="btn small" id="tFill">Fill burette</button><button class="btn small hold" id="tFast" aria-label="Hold to pour quickly">Hold: fast</button><button class="btn small hold" id="tSlow" aria-label="Hold to pour slowly">Hold: slow</button><button class="btn small" id="tDrop">1 drop</button><button class="btn small" id="tSwirl">Swirl</button></div></div>
+      <div class="tl-right"><div class="zoomwrap"><div id="tZoom"></div><p class="tiny" style="margin:4px 0 0;text-align:center">Eye-level close-up of the meniscus</p></div>
+      <div class="tmsg" id="tMsg" role="status" aria-live="polite"></div><div class="row" id="tAct" style="gap:8px;flex-wrap:wrap"></div></div></div>
+    <h3 style="margin-top:20px">Your data table</h3>
+    <div class="lrow"><div style="flex:1 1 100%"><label for="tTitle">Table title</label><input id="tTitle" placeholder="The titration of ___ mL of ___ mol L⁻¹ ___ solution against ___"></div></div>
+    <div class="row" style="margin:-4px 0 10px;gap:8px;align-items:center"><button class="btn small" id="tTitleChk">Check title</button><span id="tTitleMsg" class="tiny"></span></div>
+    <div class="tablewrap"><table class="ttab"><tr><th></th>${COLS.map(c => `<th>${c}</th>`).join('')}</tr>
+      ${[['i', 'Initial volume / mL'], ['f', 'Final volume / mL'], ['t', 'Titre / mL']].map(([r, lab]) => `<tr><td>${lab}</td>${COLS.map((c, k) => `<td><input id="t${r}${k}" inputmode="decimal" autocomplete="off" aria-label="${lab}, ${c}" disabled></td>`).join('')}</tr>`).join('')}</table></div>
+    <div id="tAvg"></div><div id="tCalc"></div>`;
+    hold('#tFast', 1.6); hold('#tSlow', 0.25);
+    $('#tDrop').onclick = () => { if (S.phase !== 'pour') return; S.level += 0.05; nearFlash(0.6); draw(); };
+    $('#tSwirl').onclick = () => { S.swirl = 1.2; loop(); };
+    $('#tFill').onclick = () => { S.level = +(Math.random() * 0.9).toFixed(2); S.phase = 'initial'; S.tries = 0; msg(`Burette filled (on the floor, funnel removed, bubbles cleared). Read the <b>initial volume</b> in the close-up and type it into the <b>${COLS[S.col]}</b> column.`); draw(); };
+    $('#tTitleChk').onclick = checkTitle;
+    msg('Start by filling the burette. Then read the initial volume, titrate to the end point, and record the final volume and titre.');
+    draw();
+  }
+  function hold(sel, rate) {
+    const b = $(sel); const on = e => { if (S.phase !== 'pour') return; e.preventDefault(); S.flow = rate; loop(); }, off = () => { S.flow = 0; };
+    b.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => b.addEventListener(t, off));
+    b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) on(e); }); b.addEventListener('keyup', off);
+    b.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  const delivered = () => S.level - S.start;
+  function nearFlash(k) { if (S.E - delivered() < 1.2 && delivered() < S.E) S.flash = Math.min(1, S.flash + k); }
+  function loop() { if (raf) return; last = performance.now(); raf = requestAnimationFrame(tick); }
+  function tick(t) {
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    if (S.flow && S.phase === 'pour') { S.level += S.flow * dt; nearFlash(dt * S.flow * 1.6); if (S.level >= 50.6) { S.level = 50.6; S.flow = 0; msg('The burette is empty! Refill it and use a fresh aliquot.'); } }
+    S.flash = Math.max(0, S.flash - dt * (S.swirl > 0 ? 2.2 : 0.5)); S.swirl = Math.max(0, S.swirl - dt);
+    draw();
+    if (S.flow || S.flash > 0 || S.swirl > 0) raf = requestAnimationFrame(tick); else raf = null;
+  }
+  function colour() {
+    if (S.phase !== 'pour' && S.phase !== 'final' && S.phase !== 'next') return 'rgba(127,184,255,.18)';
+    const d = delivered();
+    if (d >= S.E) { const ex = d - S.E; return ex < 0.12 ? '#FFC2DD' : ex < 0.45 ? '#FF8CC6' : '#FF3EA5'; }
+    return S.flash > 0.02 ? `rgba(255,120,190,${(S.flash * 0.55).toFixed(3)})` : 'rgba(127,184,255,.18)';
+  }
+  function view() {
+    const y0 = 30, k = 6, yl = y0 + Math.min(S.level, 50.6) * k, x = 132;
+    let s = `<rect x="70" y="10" width="8" height="440" style="fill:#9AA6B8"/><rect x="40" y="446" width="80" height="10" rx="2" style="fill:#9AA6B8"/><rect x="74" y="120" width="${x - 86}" height="8" style="fill:#9AA6B8"/><rect x="${x - 16}" y="114" width="12" height="20" rx="3" style="fill:#6E7B90"/>`;
+    s += `<rect x="${x - 12}" y="18" width="24" height="${y0 + 50.6 * k - 18 + 6}" rx="4" style="fill:var(--paper);stroke:var(--ink);stroke-width:2.5"/>`;
+    if (S.level < 50.6) s += `<rect x="${x - 10}" y="${yl}" width="20" height="${y0 + 50.6 * k + 4 - yl}" style="fill:#7FB8FF;opacity:.75"/>`;
+    for (let v = 0; v <= 50; v++) { const y = y0 + v * k; s += `<line x1="${x + 12}" y1="${y}" x2="${x + 12 - (v % 10 ? (v % 5 ? 5 : 8) : 12)}" y2="${y}" style="stroke:var(--ink);stroke-width:${v % 10 ? 0.8 : 1.6}"/>`; if (v % 10 === 0) s += `<text x="${x + 18}" y="${y + 4}" style="font-size:11px;fill:var(--ink)">${v}</text>`; }
+    const yb = y0 + 50.6 * k + 10;
+    s += `<path d="M${x - 7},${yb} L${x - 2},${yb + 30} H${x + 2} L${x + 7},${yb} Z" style="fill:${S.level < 50.6 ? '#BFDBFF' : 'var(--paper)'};stroke:var(--ink);stroke-width:2"/>`;
+    s += `<rect x="${x - 17}" y="${yb + 8}" width="34" height="8" rx="3" transform="rotate(${S.flow ? 0 : 90} ${x} ${yb + 12})" style="fill:var(--sulfur);stroke:var(--ink);stroke-width:1.5"/>`;
+    if (S.flow) { const ph = (performance.now() / 300) % 1; s += `<circle cx="${x}" cy="${yb + 36 + ph * 22}" r="3" style="fill:#2F6FED"/>`; if (S.flow > 1) s += `<line x1="${x}" y1="${yb + 32}" x2="${x}" y2="${yb + 58}" style="stroke:#7FB8FF;stroke-width:3"/>`; }
+    const fy = yb + 28, rot = S.swirl > 0 ? Math.sin(performance.now() / 70) * 6 : 0;
+    s += `<g transform="rotate(${rot.toFixed(1)} ${x} ${fy + 90})">${flask(x, fy, colour())}</g>`;
+    return `<svg class="mol" viewBox="0 0 220 ${fy + 112}" role="img" aria-label="Burette above a conical flask">${s}</svg>`;
+  }
+  function draw() {
+    $('#tView').innerHTML = view();
+    $('#tZoom').innerHTML = S.level >= 50.6 ? `<div class="tiny" style="padding:40px 10px;text-align:center">Burette empty</div>` : zoomSV(S.level);
+    const pour = S.phase === 'pour';
+    ['#tFast', '#tSlow', '#tDrop'].forEach(id => $(id).disabled = !pour); $('#tFill').disabled = !(S.phase === 'fill' || S.phase === 'initial' && S.cols.length === S.col);
+    COLS.forEach((c, k) => ['i', 'f', 't'].forEach(r => { const el = $('#t' + r + k); el.disabled = !(k === S.col && (r === 'i' ? S.phase === 'initial' : S.phase === 'final')); }));
+    acts();
+  }
+  function msg(h, cls) { const m = $('#tMsg'); m.innerHTML = h; m.className = 'tmsg' + (cls ? ' ' + cls : ''); }
+  let lastActs = '';
+  function acts() {
+    const key = S.phase + S.tries + S.col; if (key === lastActs) return; lastActs = key;
+    const A = $('#tAct'); let h = '';
+    if (S.phase === 'initial') h = `<button class="btn small primary" id="aStart">Recorded: start titrating</button>` + (S.tries >= 2 ? `<button class="btn small" id="aShow">Show me the reading</button>` : '');
+    if (S.phase === 'pour') h = `<button class="btn small primary" id="aStop">End point reached: stop</button>`;
+    if (S.phase === 'final') h = `<button class="btn small primary" id="aChk">Check final volume and titre</button>` + (S.tries >= 2 ? `<button class="btn small" id="aShow">Show me the reading</button>` : '');
+    if (S.phase === 'next' && S.col < COLS.length - 1) h = `<button class="btn small primary" id="aNext">Next titration (fresh aliquot)</button>`;
+    A.innerHTML = h;
+    if ($('#aStart')) $('#aStart').onclick = recInitial;
+    if ($('#aStop')) $('#aStop').onclick = stop;
+    if ($('#aChk')) $('#aChk').onclick = recFinal;
+    if ($('#aNext')) $('#aNext').onclick = next;
+    if ($('#aShow')) $('#aShow').onclick = () => { const el = $(S.phase === 'initial' ? '#ti' + S.col : '#tf' + S.col); el.value = f2(S.level); el.classList.remove('bad'); msg(`The reading is <b>${f2(S.level)} mL</b>. Compare it with the close-up: find the bottom of the meniscus, count the small lines (0.1 mL each) and add 0 (on a line) or 5 (between).`); };
+  }
+  function readErr(s) {
+    s = s.trim(); if (!s) return 'Type the reading into the table first.';
+    if (!/^\d{1,2}\.\d{2}$/.test(s)) return 'Burette readings need <b>two decimal places</b>, e.g. 0.35 or 12.60.';
+    if (!/[05]$/.test(s)) return 'The last digit must be <b>0</b> (meniscus on a line) or <b>5</b> (between lines).';
+    if (Math.abs(+s - S.level) > 0.0501) return 'Not quite. Look again at the <b>bottom of the meniscus</b> in the close-up. Remember the numbers read <b>downwards</b>.';
+    return '';
+  }
+  function recInitial() {
+    const el = $('#ti' + S.col), e = readErr(el.value);
+    if (e) { S.tries++; el.classList.add('bad'); msg(e, 'warn'); draw(); return; }
+    el.classList.remove('bad'); el.classList.add('ok'); S.start = S.level; S.tries = 0; S.flash = 0;
+    S.E = S.titre + (Math.random() - 0.5) * 0.06 + (S.col === 0 ? 0 : 0);
+    if (50 - S.level < S.titre + 1) { msg('There isn’t enough solution left for a full titration. Refill the burette.', 'warn'); S.phase = 'fill'; draw(); return; }
+    S.phase = 'pour';
+    msg(S.col === 0 ? 'Rough titration: you don’t know where the end point is yet. Hold <b>fast</b> to run solution in, then use <b>slow</b> and <b>1 drop</b> when pink flashes appear. Press <b>Swirl</b> to mix.' : `Last time the end point was near <b>${S.cols[S.col - 1].t} mL</b>. Run in fast to about 1 mL short (a reading of about ${(S.start + +S.cols[S.col - 1].t - 1).toFixed(1)} mL), then drop by drop.`);
+    draw();
+  }
+  function stop() {
+    const d = delivered();
+    if (d < S.E) { msg('The flask is still colourless after swirling, so you haven’t reached the end point. Keep going, drop by drop.', 'warn'); return; }
+    S.flow = 0; S.phase = 'final'; S.tries = 0; S.over = d - S.E;
+    msg(`Tap closed. Read the <b>final volume</b> in the close-up, type it in, then work out the <b>titre</b> (final − initial, to 1 d.p.).${S.over > 0.45 ? ' <br>Hmm, that’s hot pink: you overshot, so this titre will be too big.' : S.over > 0.12 ? ' <br>A little darker than faint pink: you went slightly past the end point.' : ' <br>Faint permanent pink: a beautiful end point!'}`);
+    draw();
+  }
+  function recFinal() {
+    const ef = $('#tf' + S.col), et = $('#tt' + S.col), e = readErr(ef.value);
+    if (e) { S.tries++; ef.classList.add('bad'); msg(e, 'warn'); draw(); return; }
+    ef.classList.remove('bad'); ef.classList.add('ok');
+    const ini = +$('#ti' + S.col).value, fin = +ef.value, want = r1(fin - ini), ts = et.value.trim();
+    if (!/^\d{1,2}\.\d$/.test(ts)) { et.classList.add('bad'); msg('Write the titre to <b>one decimal place</b> (e.g. 15.4).', 'warn'); return; }
+    if (Math.abs(+ts - want) > 1e-6) { et.classList.add('bad'); msg(`Check your subtraction: ${fin.toFixed(2)} − ${ini.toFixed(2)} = ${(fin - ini).toFixed(2)}, then round to 1 d.p.`, 'warn'); return; }
+    et.classList.remove('bad'); et.classList.add('ok');
+    S.cols.push({ t: ts, v: +ts, over: S.over }); S.phase = 'next'; S.tries = 0;
+    const n = S.cols.length;
+    msg(`${COLS[S.col]} recorded: titre <b>${ts} mL</b>.${S.over > 0.3 ? ' This one was overshot; it may not be concordant.' : ''} ${n < 3 ? 'Keep going: you need three concordant titres.' : 'Check below whether you have three concordant titres.'}${S.col === COLS.length - 1 ? ' That’s the last column.' : ''}`, 'good');
+    draw(); avgPanel();
+  }
+  function next() {
+    S.col++; S.phase = 'initial'; S.flash = 0; S.tries = 0;
+    if (50 - S.level < S.titre + 1) { S.phase = 'fill'; msg('Fresh aliquot in the flask. Not enough left in the burette for another titration: press <b>Fill burette</b>.'); }
+    else msg(`Fresh aliquot and indicator in the flask. Read the <b>initial volume</b> for ${COLS[S.col]}. (If you didn’t refill, it’s the same as your last final reading.)`);
+    draw();
+  }
+  function checkTitle() {
+    const t = norm($('#tTitle').value), sc = S.sc, out = [];
+    const kn = sc.unk === 'fl' ? String(sc.bur.c) : String(sc.fl.c);
+    if (!sc.keys.every(g => g.some(k => t.includes(k)))) out.push(`name both chemicals (${sc.bur.f} and ${sc.fl.f})`);
+    if (!/10(\.0+)? ?ml/.test(t)) out.push('give the aliquot volume (10.00 mL)');
+    if (!t.includes(kn) || !t.includes('mol')) out.push(`give the known concentration (${kn} mol L⁻¹)`);
+    $('#tTitleMsg').innerHTML = out.length ? '✗ Add: ' + out.join('; ') + '.' : '✓ Great title: both chemicals, the fixed volume and the concentration.';
+    $('#tTitleMsg').style.color = out.length ? 'var(--bad)' : 'var(--good)';
+  }
+  function concSet(vals) { for (let i = 0; i < vals.length; i++) for (let j = i + 1; j < vals.length; j++) for (let k = j + 1; k < vals.length; k++) { const s = [vals[i], vals[j], vals[k]]; if (Math.max(...s.map(x => x.v)) - Math.min(...s.map(x => x.v)) <= 0.2 + 1e-9) return s; } return null; }
+  function avgPanel() {
+    if (S.cols.length < 3 || S.avg !== null) return;
+    const P = $('#tAvg');
+    P.innerHTML = `<div class="panel" style="margin-top:14px"><h3>Average titre</h3><p class="lead">Tick the <b>three concordant</b> titres (within 0.2 mL), then type their average to 1 d.p.</p>
+      <div class="row" style="flex-wrap:wrap;gap:12px">${S.cols.map((c, k) => `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-k="${k}"> ${COLS[k]}: ${c.t} mL</label>`).join('')}</div>
+      <div class="lrow" style="margin-top:10px"><div style="max-width:220px"><label for="tAvgIn">Average titre / mL</label><input id="tAvgIn" inputmode="decimal"></div><div><button class="btn small primary" id="tAvgChk">Check average</button></div></div><div id="tAvgMsg"></div></div>`;
+    $('#tAvgChk').onclick = () => {
+      const ks = $$('#tAvg input[type=checkbox]').filter(c => c.checked).map(c => +c.dataset.k), M = $('#tAvgMsg');
+      const say = (h, ok) => { M.innerHTML = `<p class="${ok ? '' : 'err'}" style="margin:8px 0 0">${h}</p>`; };
+      if (!concSet(S.cols)) return say('None of your titres are concordant yet (no three within 0.2 mL). Do another trial: aim for a faint pink, one drop at a time.');
+      if (ks.length !== 3) return say('Tick exactly three titres.');
+      const vs = ks.map(k => S.cols[k].v), rg = Math.max(...vs) - Math.min(...vs);
+      if (rg > 0.2 + 1e-9) return say(`Those aren’t concordant: the range is ${rg.toFixed(1)} mL (more than 0.2 mL).`);
+      const mean = vs.reduce((a, b) => a + b, 0) / 3, s = $('#tAvgIn').value.trim();
+      if (!/^\d{1,2}\.\d$/.test(s)) return say('Give the average to <b>1 d.p.</b>, the same as your titres.');
+      if (Math.abs(+s - r1(mean)) > 1e-6) return say(`Check: (${vs.map(v => v.toFixed(1)).join(' + ')}) ÷ 3 = ${mean.toFixed(3)}…, then round to 1 d.p.`);
+      S.avg = r1(mean); const diff = Math.abs(S.avg - S.teach);
+      M.innerHTML = `<p style="margin:8px 0 0">✓ Average titre = <b>${S.avg.toFixed(1)} mL</b>.${ks.includes(0) ? ' (You used the rough titre; that’s allowed when it is concordant, but usually it’s left out.)' : ''}</p><p style="margin:6px 0 0">The teachers’ average for this solution is <b>${S.teach.toFixed(1)} mL</b>. ${diff <= 0.1 ? 'Ka pai! Spot on.' : diff <= 0.3 ? 'Close. Tighter end points will get you closer.' : 'Quite a way off: were some end points overshot?'}</p>`;
+      $$('#tAvg input, #tAvg button').forEach(x => x.disabled = true); calcPanel();
+    };
+  }
+  function calcPanel() {
+    const sc = S.sc, burK = sc.unk === 'fl', kF = burK ? sc.bur.f : sc.fl.f, uF = burK ? sc.fl.f : sc.bur.f;
+    const kc = burK ? sc.bur.c : sc.fl.c, kV = burK ? S.avg : sc.fl.v, uV = burK ? sc.fl.v : S.avg, kCo = burK ? sc.bc : sc.fc, uCo = burK ? sc.fc : sc.bc;
+    const nK = kc * kV / 1000, nU = nK * uCo / kCo, cU = nU / (uV / 1000);
+    $('#tCalc').innerHTML = `<div class="panel" style="margin-top:14px"><h3>Calculate c(${uF})</h3><p style="margin-top:0">${sc.eq}. Known: <b>${kF}</b> (${kc} mol L⁻¹, ${kV.toFixed(burK ? 1 : 2)} mL). Unknown: <b>${uF}</b> (${uV.toFixed(burK ? 2 : 1)} mL). You can type 1.20e-3 or 0.00120.</p>
+      <div class="lrow"><div><label for="c1">n(${kF}) / mol</label><input id="c1"></div><div><label for="c2">n(${uF}) / mol</label><input id="c2"></div><div><label for="c3">c(${uF}) / mol L⁻¹</label><input id="c3"></div></div>
+      <div class="row" style="gap:8px"><button class="btn small primary" id="cChk">Check</button><button class="btn small" id="cShow">Show working</button></div><div id="cMsg"></div></div>`;
+    const ok = (id, v) => { const x = num($('#' + id).value), g = isFinite(x) && Math.abs(x - v) / v < 0.015; $('#' + id).classList.toggle('ok', g); $('#' + id).classList.toggle('bad', !g); return g; };
+    const work = `<ol style="margin:8px 0 0"><li>n(${kF}) = c × V = ${kc} × ${(kV / 1000).toFixed(4)} = <b>${sf(nK, 3)} mol</b></li><li>n(${kF}) : n(${uF}) = ${kCo} : ${uCo}, so n(${uF}) = ${sf(nK, 3)} × ${uCo}/${kCo} = <b>${sf(nU, 3)} mol</b></li><li>c(${uF}) = n ÷ V = ${sf(nU, 3)} ÷ ${(uV / 1000).toFixed(4)} = <b>${sf(cU, 3)} mol L⁻¹</b></li></ol>`;
+    $('#cChk').onclick = () => { const a = ok('c1', nK), b = ok('c2', nU), c = ok('c3', cU); $('#cMsg').innerHTML = a && b && c ? `<p style="margin:8px 0 0">✓ All correct! c(${uF}) = <b>${sf(cU, 3)} mol L⁻¹</b>. The concentration actually made up was ${S.cU} mol L⁻¹. Pick a scenario above to go again.</p>` : `<p class="err" style="margin:8px 0 0">${!a ? 'Step 1: n = c × V, with V in litres (mL ÷ 1000). ' : ''}${a && !b ? `Step 2: multiply by ${uCo}/${kCo} (unknown coefficient ÷ known coefficient). ` : ''}${a && b && !c ? `Step 3: c = n ÷ V, using the ${uF} volume in litres.` : ''}</p>`; };
+    $('#cShow').onclick = () => { $('#cMsg').innerHTML = work; };
+  }
+  start(0);
+}
+
+/* ---------- flashcards ---------- */
+let fc = { deck: 'all', order: [], i: 0 };
+function initFlash() {
+  $('#fcChips').innerHTML = [['all', 'All topics']].concat(TOPICS.map(t => [t.id, t.title])).map(d => `<button class="chip" data-d="${d[0]}" aria-pressed="${d[0] === 'all'}">${fmt(d[1])}</button>`).join('');
+  $$('#fcChips .chip').forEach(c => c.addEventListener('click', () => { fc.deck = c.dataset.d; $$('#fcChips .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); buildDeck(); }));
+  const flip = () => $('#flash').classList.toggle('flipped');
+  $('#flash').addEventListener('click', flip); $('#fcFlip').onclick = flip;
+  $('#fcNext').onclick = () => move(1); $('#fcPrev').onclick = () => move(-1);
+  $('#fcGot').onclick = () => mark(true); $('#fcAgain').onclick = () => mark(false);
+  $('#fcShuffle').onclick = () => { fc.order = shuffle(fc.order); fc.i = 0; showCard(); };
+  $('#fcHide').onchange = buildDeck;
+  $('#fcReset').onclick = () => { if (confirm('Reset all flashcard progress?')) { store.set('known', []); buildDeck(); } };
+  document.addEventListener('keydown', e => {
+    if (!$('#v-flashcards').classList.contains('on') || e.target.matches('input,textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); flip(); } else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1); else if (e.key.toLowerCase() === 'g') mark(true);
+  });
+  buildDeck();
+}
+function buildDeck() {
+  const known = store.get('known', []);
+  fc.order = CARDS.map((c, i) => i).filter(i => (fc.deck === 'all' || CARDS[i][0] === fc.deck) && !($('#fcHide').checked && known.includes(i)));
+  fc.i = 0; showCard();
+}
+function showCard() {
+  const known = store.get('known', []);
+  const inDeck = CARDS.map((c, i) => i).filter(i => fc.deck === 'all' || CARDS[i][0] === fc.deck);
+  const k = inDeck.filter(i => known.includes(i)).length;
+  $('#fcCount').textContent = `${k} of ${inDeck.length} known in this deck`;
+  $('#fcMeter').style.width = (inDeck.length ? k / inDeck.length * 100 : 0) + '%';
+  $('#flash').classList.remove('flipped');
+  if (!fc.order.length) { $('#fcQ').innerHTML = 'Deck cleared. Ka pai!'; $('#fcA').innerHTML = 'Untick “Hide cards I’ve got” to review them again, or pick another deck.'; $('#fcTagF').textContent = $('#fcTagB').textContent = ''; return; }
+  const c = CARDS[fc.order[fc.i]], t = topicById(c[0]);
+  $('#fcTagF').textContent = `${t.title} · ${fc.i + 1}/${fc.order.length}`; $('#fcTagB').textContent = 'Answer';
+  setTimeout(() => { $('#fcQ').innerHTML = fmt(c[1]); $('#fcA').innerHTML = fmt(c[2]); }, 120);
+}
+function move(d) { if (!fc.order.length) return; fc.i = (fc.i + d + fc.order.length) % fc.order.length; showCard(); }
+function mark(got) {
+  if (!fc.order.length) return;
+  const id = fc.order[fc.i]; let known = store.get('known', []);
+  if (got) { if (!known.includes(id)) known.push(id); } else known = known.filter(x => x !== id);
+  store.set('known', known);
+  if (got && $('#fcHide').checked) { fc.order.splice(fc.i, 1); if (fc.i >= fc.order.length) fc.i = 0; showCard(); }
+  else if (!got) { const x = fc.order.splice(fc.i, 1)[0]; fc.order.splice(Math.min(fc.order.length, fc.i + 3), 0, x); showCard(); }
+  else move(1);
+}
+
+/* ---------- games ---------- */
+const ICON = body => `<svg viewBox="0 0 44 44">${body}</svg>`;
+const GAMES = [
+ { id: 'match', name: 'Pair Up', desc: 'Memory match: equipment, terms and rules.', icon: ICON('<rect x="3" y="6" width="17" height="24" rx="4" fill="#2F6FED"/><rect x="24" y="14" width="17" height="24" rx="4" fill="#E5383B"/>'), run: () => gameMatch() },
+ { id: 'read', name: 'Burette Reader', desc: 'Read the meniscus: 2 d.p., ending in 0 or 5.', icon: ICON('<rect x="16" y="2" width="12" height="40" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17,22 Q22,27 27,22 V40 H17 Z" fill="#7FB8FF"/><path d="M4,22 H40" stroke="#E5383B" stroke-width="2" stroke-dasharray="3 3"/>'), run: () => roundGame({ key: 'read', title: 'Burette Reader', intro: 'Bottom of the meniscus. Numbers read downwards. On a line: 0. Between lines: 5.', items: READQ }) },
+ { id: 'doc', name: 'Table Doctor', desc: 'Spot the mistake in each data table.', icon: ICON('<rect x="4" y="8" width="36" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4,18 H40 M4,27 H40 M18,8 V36" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="31" r="7" fill="#E5383B"/>'), run: () => roundGame({ key: 'doc', title: 'Table Doctor', intro: 'Half your marks are the table. Find what would lose marks.', items: DOC }) },
+ { id: 'avg', name: 'Concordant Crew', desc: 'Pick the concordant titres and average them.', icon: ICON('<path d="M6,34 V20 M16,34 V12 M26,34 V13 M36,34 V12" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M12,11 H40" stroke="#169C5B" stroke-width="2"/>'), run: () => roundGame({ key: 'avg', title: 'Concordant Crew', intro: 'Three titres within 0.2 mL, average to 1 d.p.', items: AVGQ }) },
+ { id: 'ratio', name: 'Ratio Rescue', desc: 'Use the balanced equation to get the mole ratio.', icon: ICON('<text x="4" y="30" font-size="22" font-weight="800" fill="currentColor">2:1</text>'), run: () => roundGame({ key: 'ratio', title: 'Ratio Rescue', intro: 'n(unknown) = n(known) × unknown coefficient ÷ known coefficient.', items: RATQ }) },
+ { id: 'calc', name: 'Calculation Station', desc: 'Full titration calculations.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="12" y="8" width="20" height="8" fill="#7FB8FF"/><circle cx="16" cy="24" r="2.5" fill="currentColor"/><circle cx="28" cy="24" r="2.5" fill="currentColor"/><circle cx="16" cy="32" r="2.5" fill="currentColor"/><circle cx="28" cy="32" r="2.5" fill="#E5383B"/>'), run: () => roundGame({ key: 'calc', title: 'Calculation Station', intro: 'n = cV (in L) → mole ratio → c = n ÷ V.', items: CALCQ }) },
+ { id: 'order', name: 'What’s Next?', desc: 'Put the pipette, burette and titration steps in order.', icon: ICON('<path d="M6,10 H30 M6,22 H30 M6,34 H30" stroke="currentColor" stroke-width="3"/><path d="M34,8 L40,12 L34,16" fill="none" stroke="#E5383B" stroke-width="3"/>'), run: () => roundGame({ key: 'order', title: 'What’s Next?', intro: 'Pick the next correct step.', items: ORDERQ }) },
+ { id: 'speed', name: 'Titration Sprint', desc: '60 seconds of quick-fire questions.', icon: ICON('<circle cx="22" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22,24 V14 M22,24 L29,28" stroke="#E5383B" stroke-width="3"/><path d="M18,5 h8" stroke="currentColor" stroke-width="3"/>'), run: () => roundGame({ key: 'speed', title: 'Titration Sprint', intro: 'Quick-fire questions. You have 60 seconds: go!', items: SPEED, timed: 60 }) },
+ { id: 'synth', name: 'Calculation Escape Room', desc: 'Pick the right working to unlock each door.', icon: ICON('<rect x="8" y="4" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="29" cy="22" r="2.5" fill="#F2B705"/>'), run: () => gameSynth() }
+];
+let curGame = null;
+function renderGameMenu() {
+  const best = store.get('gameBest', {});
+  $('#gameMenu').innerHTML = GAMES.map(g => `<button class="gamecard" data-g="${g.id}" aria-pressed="false"><div class="gi">${g.icon}</div><h4>${fmt(g.name)}</h4><p>${g.desc}</p>${best[g.id] !== undefined ? `<p style="margin-top:6px"><b>Best: ${best[g.id]}</b></p>` : ''}</button>`).join('');
+  $$('#gameMenu .gamecard').forEach(b => b.addEventListener('click', () => openGame(b.dataset.g)));
+  if (!curGame) $('#gameStage').innerHTML = '<h3>Pick a game</h3><p class="lead">Every game takes two to five minutes. Try to beat your best score.</p>';
+}
+function openGame(id) { curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); clearInterval(window.__gt); GAMES.find(g => g.id === id).run(); $('#gameStage').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function saveBest(key, score, higherBetter = true) {
+  const b = store.get('gameBest', {});
+  const better = b[key] === undefined || (higherBetter ? score > b[key] : score < b[key]);
+  if (better) { b[key] = score; store.set('gameBest', b); }
+  renderGameMenuBest(); return better;
+}
+function renderGameMenuBest() { const id = curGame; renderGameMenu(); curGame = id; $$('#gameMenu .gamecard').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === id)); }
+const cheers = ['Ka pai!', 'Tino pai!', 'Perfect end point!', 'Pink with pride!', 'Concordant and correct!', 'One drop of genius!'];
+const groans = ['Not quite.', 'Overshot! Try again.', 'Check: 0 or 5?', 'Read it at eye level.'];
+
+function roundGame(cfg) {
+  const S = $('#gameStage');
+  const mix = it => { if (it.keep) return it; const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  let items = shuffle(cfg.items).map(mix), i = 0, score = 0, streak = 0, bestStreak = 0, left = cfg.timed || 0, done = false;
+  const finish = () => {
+    if (done) return; done = true; clearInterval(window.__gt);
+    const total = cfg.timed ? i : items.length;
+    const nb = saveBest(cfg.key, score);
+    S.innerHTML = `<h3>${fmt(cfg.title)}: finished</h3><p class="bigq">${score} ${cfg.timed ? 'correct in 60 seconds' : 'out of ' + total}</p>
+      <p>Best streak: ${bestStreak}. ${nb ? '🎉 New personal best!' : ''}</p><p>${score / Math.max(total, 1) >= .8 ? 'Excellent: this one is locked in.' : 'Have another go, or revisit the notes for this topic.'}</p>
+      <div class="row"><button class="btn primary" id="again">Play again</button></div>`;
+    $('#again').onclick = () => roundGame(cfg);
+  };
+  const ask = () => {
+    if (i >= items.length) { if (cfg.timed) { items = items.concat(shuffle(cfg.items).map(mix)); } else return finish(); }
+    const it = items[i];
+    S.innerHTML = `<h3>${fmt(cfg.title)}</h3><p class="lead">${cfg.intro}</p>
+      <div class="statbar"><span>Score <b>${score}</b></span><span>Streak <b>${streak}</b></span>${cfg.timed ? `<span>Time <b class="timer" id="tleft">${left}</b>s</span>` : `<span>Question <b>${i + 1}/${items.length}</b></span>`}</div>
+      <div class="bigq">${fmt(it.q)}</div><div class="opts">${it.o.map((o, k) => `<button class="opt" data-k="${k}">${fmt(o)}</button>`).join('')}</div>
+      <div class="feedback" aria-live="polite"></div><div class="row" style="margin-top:12px" id="nx"></div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === it.a;
+      $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      score += ok; streak = ok ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak);
+      const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+      fb.innerHTML = `<b>${ok ? cheers[Math.floor(Math.random() * cheers.length)] : groans[Math.floor(Math.random() * groans.length)]}</b> ${fmt(it.e)}`;
+      i++;
+      if (cfg.timed) setTimeout(() => { if (!done) ask(); }, ok ? 450 : 1400);
+      else { $('#nx').innerHTML = `<button class="btn primary">${i >= items.length ? 'See score' : 'Next'}</button>`; $('#nx button').onclick = ask; $('#nx button').focus(); }
+    }));
+  };
+  if (cfg.timed) { clearInterval(window.__gt); window.__gt = setInterval(() => { left--; const el = $('#tleft'); if (el) el.textContent = left; if (left <= 0) finish(); }, 1000); }
+  ask();
+}
+
+function gameMatch() {
+  const S = $('#gameStage');
+  const pairs = shuffle(PAIRS).slice(0, 8);
+  let cards = shuffle(pairs.flatMap((p, i) => [{ t: p[0], id: i }, { t: p[1], id: i }]));
+  let up = [], moves = 0, matched = 0, t0 = Date.now(), lock = false;
+  S.innerHTML = `<h3>Pair Up</h3><p class="lead">Turn over two cards at a time. Match each term, formula or unit with its partner in as few moves as you can.</p>
+    <div class="statbar"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0</b>/8</span></div><div class="memory">${cards.map((c, i) => `<button class="mcard" data-i="${i}" aria-label="Hidden card"><span class="back-hex">💧</span></button>`).join('')}</div><div class="feedback" style="margin-top:14px" aria-live="polite">Like electrons in an orbital, these cards are happiest in pairs.</div>`;
+  $$('.mcard', S).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i; if (lock || b.classList.contains('up') || b.classList.contains('matched')) return;
+    b.classList.add('up'); b.innerHTML = fmt(cards[i].t); b.setAttribute('aria-label', cards[i].t); up.push(b);
+    if (up.length === 2) {
+      moves++; $('#mv').textContent = moves;
+      const [a, c] = up;
+      if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+        a.classList.add('matched'); c.classList.add('matched'); up = []; matched++; $('#pr').textContent = matched;
+        $('.feedback', S).innerHTML = `<b>${cheers[matched % cheers.length]}</b>`;
+        if (matched === 8) { const secs = Math.round((Date.now() - t0) / 1000); const nb = saveBest('match', moves, false); $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>All matched in ${moves} moves (${secs} s).</b> ${nb ? '🎉 New best!' : ''} <button class="btn small" id="again" style="margin-left:8px">Play again</button>`; $('#again').onclick = gameMatch; }
+      } else {
+        lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = '<span class="back-hex">💧</span>'; x.setAttribute('aria-label', 'Hidden card'); }); up = []; lock = false; }, 900);
+      }
+    }
+  }));
+}
+
+function gameSynth() {
+  const S = $('#gameStage');
+  let rooms = shuffle(SYNTH).slice(0, 5), r = 0, s = 0, mistakes = 0;
+  const draw = () => {
+    if (r >= rooms.length) { const nb = saveBest('synth', mistakes, false); S.innerHTML = `<h3>You escaped!</h3><p class="bigq">${rooms.length} rooms, ${mistakes} wrong turn${mistakes === 1 ? '' : 's'}.</p><p>${nb ? '🎉 New best (fewest wrong turns)!' : ''}</p><div class="row"><button class="btn primary" id="again">New escape room</button></div>`; $('#again').onclick = gameSynth; return; }
+    const room = rooms[r], st = room.steps[s];
+    const chain = [`<span class="cmpd got">${room.start}</span>`];
+    room.steps.forEach((x, k) => { chain.push(`<span class="ar">→</span>`); chain.push(`<span class="cmpd ${k < s ? 'got' : 'target'}">${k < s ? x.product : '?'}</span>`); });
+    const opts = shuffle(st.o.map((o, k) => [o, k]));
+    S.innerHTML = `<h3>Calculation Escape Room</h3><div class="statbar"><span>Room <b>${r + 1}/${rooms.length}</b></span><span>Wrong turns <b>${mistakes}</b></span></div>
+      <p class="bigq">Get from <b>${room.start}</b> to <b>${room.target}</b>.</p><div class="steps">${chain.join('')}</div>
+      <p><b>Step ${s + 1}:</b> choose the working that gives <b>${st.product}</b>.</p>
+      <div class="opts">${opts.map(([o, k]) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="feedback" aria-live="polite">The door is locked. Only the right step of working opens it.</div>`;
+    $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.k === st.a) {
+        b.classList.add('right'); $$('.opt', S).forEach(x => x.disabled = true);
+        $('.feedback', S).className = 'feedback good'; $('.feedback', S).innerHTML = `<b>Click: the lock opens.</b> ${st.e}`;
+        setTimeout(() => { s++; if (s >= room.steps.length) { r++; s = 0; } draw(); }, 1300);
+      } else { b.classList.add('wrong'); b.disabled = true; mistakes++; $('.feedback', S).className = 'feedback badf'; $('.feedback', S).innerHTML = '<b>Locked.</b> That working wouldn’t give the value you need. Try another.'; $$('.statbar b', S)[1].textContent = mistakes; }
+    }));
+  };
+  draw();
+}
+
+/* ---------- quiz ---------- */
+let qz;
+function startTest(onlyWrong) {
+  const prep = it => { const idx = shuffle(it.o.map((_, k) => k)); return Object.assign({}, it, { o: idx.map(k => it.o[k]), a: idx.indexOf(it.a) }); };
+  const pool = onlyWrong && qz ? qz.wrong.map(i => qz.items[i]) : shuffle(QUIZ).map(prep);
+  qz = { items: pool, i: 0, score: 0, wrong: [], log: [], t0: Date.now() };
+  clearInterval(window.__qt); window.__qt = setInterval(() => { const el = $('#qtime'); if (el) { const s = Math.round((Date.now() - qz.t0) / 1000); el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 1000);
+  drawQ();
+}
+function drawQ() {
+  const S = $('#testStage'), it = qz.items[qz.i];
+  if (!it) return endTest();
+  const letters = 'ABCD';
+  S.innerHTML = `<div class="statbar"><span class="qnum">Question <b>${qz.i + 1}</b> of ${qz.items.length}</span><span>Score <b>${qz.score}</b></span><span>Time <b class="timer" id="qtime">0:00</b></span><span>${fmt(topicById(it.t).title)}</span></div>
+    <div class="meter" style="margin-bottom:16px"><i style="width:${qz.i / qz.items.length * 100}%"></i></div>
+    <div class="bigq">${fmt(it.q)}</div><div class="opts mcq" style="grid-template-columns:1fr">${it.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${letters[k]}</b><span>${fmt(o)}</span></button>`).join('')}</div>
+    <div class="feedback" aria-live="polite">Choose one answer.</div><div class="row" style="margin-top:12px" id="qnx"></div>`;
+  $$('.opt', S).forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    $$('.opt', S).forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add('right'); });
+    if (!ok) { b.classList.add('wrong'); qz.wrong.push(qz.i); } else qz.score++;
+    qz.log.push({ it, k, ok });
+    const fb = $('.feedback', S); fb.className = 'feedback ' + (ok ? 'good' : 'badf');
+    fb.innerHTML = `<b>${ok ? 'Correct.' : 'The answer is ' + letters[it.a] + '.'}</b> ${fmt(it.e)}`;
+    $('#qnx').innerHTML = `<button class="btn primary">${qz.i + 1 >= qz.items.length ? 'See results' : 'Next question'}</button>`;
+    $('#qnx button').onclick = () => { qz.i++; drawQ(); }; $('#qnx button').focus();
+  }));
+}
+function endTest() {
+  clearInterval(window.__qt);
+  const S = $('#testStage'), n = qz.items.length, pct = Math.round(qz.score / n * 100), letters = 'ABCD';
+  if (n === QUIZ.length) { const b = store.get('quizBest', null); if (b === null || qz.score > b) store.set('quizBest', qz.score); }
+  const verdict = pct >= 85 ? 'Outstanding. You’re ready for the test.' : pct >= 65 ? 'Solid. Review the ones you missed, then go again.' : 'Good start. Revisit the notes for the topics below, then retry.';
+  S.innerHTML = `<h3>Results</h3><p class="bigq">${qz.score}/${n} (${pct}%)</p><p>${verdict}</p>
+    <div class="row" style="margin-bottom:16px"><button class="btn primary" id="qAgain">New quiz</button>${qz.wrong.length ? '<button class="btn" id="qWrong">Retry the ones I missed</button>' : ''}</div>
+    <ul class="reviewlist">${qz.log.map((l, i) => `<li class="${l.ok ? 'r' : 'w'}"><b>${i + 1}.</b> ${fmt(l.it.q)}<br><span style="color:var(--muted)">You chose ${letters[l.k]}. Correct: ${letters[l.it.a]} (${fmt(l.it.o[l.it.a])}). ${fmt(l.it.e)}</span></li>`).join('')}</ul>`;
+  $('#qAgain').onclick = () => startTest(false);
+  if ($('#qWrong')) $('#qWrong').onclick = () => startTest(true);
+}
+
+/* ---------- paper 2 ---------- */
+function renderExam() {
+  const ticks = store.get('examTicks', {}), answers = store.get('examAns', {});
+  const total = EXAM.reduce((a, q) => a + q.parts.reduce((s, p) => s + p.m, 0), 0);
+  $('#examStage').innerHTML = `<div class="panel" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><span>Total self-marked: <span class="scorepill" id="exTotal">0/${total}</span></span><button class="btn small" id="exReset">Clear all answers and ticks</button></div>
+    <p style="margin:10px 0 0;font-size:.92rem;color:var(--muted)">Your answers save in this browser as you type. Award a mark only if your answer clearly contains the point.</p></div>` +
+    EXAM.map((Q, qi) => `<div class="panel exq"><h3>Question ${qi + 1}: ${fmt(Q.title)} <span class="scorepill" id="qs${qi}" style="font-size:.85rem;vertical-align:middle"></span></h3><div class="stem">${fmt(Q.stem)}</div>
+      ${Q.parts.map((p, pi) => { const key = qi + '_' + pi; return `<div class="part"><div class="ph"><span>(${'abcdefgh'[pi]}) ${fmt(p.q)}</span><span class="mk">[${p.m}]</span></div>
+        <textarea data-key="${key}" aria-label="Your answer to part ${'abcdefgh'[pi]}" placeholder="Write your answer here first…">${(answers[key] || '').replace(/</g, '&lt;')}</textarea>
+        <button class="btn small" data-show="${key}">Show markscheme</button>
+        <div class="ms" id="ms${key}">${p.ms.map((m, mi) => `<label><input type="checkbox" data-tick="${key}_${mi}" ${ticks[key + '_' + mi] ? 'checked' : ''}> ${fmt(m)}</label>`).join('')}
+        <div class="note">Award up to [${p.m}]. ${p.ms.length > p.m ? 'Any ' + p.m + ' of the points above.' : ''}</div></div></div>`; }).join('')}</div>`).join('');
+  const recalc = () => {
+    const t = store.get('examTicks', {}); let grand = 0; const per = {};
+    EXAM.forEach((Q, qi) => { let s = 0; Q.parts.forEach((p, pi) => { let c = 0; p.ms.forEach((m, mi) => { if (t[`${qi}_${pi}_${mi}`]) c++; }); s += Math.min(c, p.m); }); per[qi] = s; grand += s; $('#qs' + qi).textContent = `${s}/${Q.parts.reduce((a, p) => a + p.m, 0)}`; });
+    $('#exTotal').textContent = `${grand}/${total}`; store.set('examScore', per);
+  };
+  $$('[data-show]').forEach(b => b.addEventListener('click', () => { const m = $('#ms' + b.dataset.show); m.classList.toggle('show'); b.textContent = m.classList.contains('show') ? 'Hide markscheme' : 'Show markscheme'; }));
+  $$('[data-tick]').forEach(c => c.addEventListener('change', () => { const t = store.get('examTicks', {}); t[c.dataset.tick] = c.checked; store.set('examTicks', t); recalc(); }));
+  $$('textarea[data-key]').forEach(ta => ta.addEventListener('input', () => { const a = store.get('examAns', {}); a[ta.dataset.key] = ta.value; store.set('examAns', a); }));
+  $('#exReset').onclick = () => { if (confirm('Clear all your test practice answers and ticks?')) { store.set('examTicks', {}); store.set('examAns', {}); store.set('examScore', {}); renderExam(); } };
+  recalc();
+}
+
+route();
+})();
+</script>
+</body>
+</html>
